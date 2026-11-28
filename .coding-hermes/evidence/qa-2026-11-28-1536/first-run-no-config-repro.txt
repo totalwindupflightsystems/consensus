@@ -1,0 +1,42 @@
+First-run `consensus serve` with NO config file and NO LLM key: boots a dead server
+====================================================================================
+Measured 2026-11-28 by tick consensus-qa-2026-11-28-15-36-34 on the canonical checkout
+at 8dc7d358, binary built from HEAD (`go build -o /tmp/consensus-probe-head ./cmd/consensus/`).
+
+Root cause under test: internal/config/config.go:222-226 Defaults() sets
+  LLM: { Provider: "openai", APIKey: <non-empty dummy> }   // "DF-CONSENSUS-58: non-empty so tests reach compression/hostname paths"
+and ApplyStartupValidations (internal/config/config.go:573-578) only refuses when
+  cfg.LLM.APIKey == "" || strings.HasPrefix(cfg.LLM.APIKey, "${")
+so the defaults' dummy key satisfies the predicate and runServer (cmd/consensus/main.go:120)
+never refuses on the no-config-file path.
+
+ARM A — no config file at all, empty environment, empty HOME, empty cwd  => rc=124 (server ran to timeout)
+  $ cd <empty dir> && env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=<empty> \
+      timeout 15 consensus-probe-head serve --port 18996
+  consensus: schema migrations applied
+  consensus: first_admin_key created=true key_prefix=cs_ak_85 ...
+  level=ERROR msg="LLM AUTH FAILED for key ...-key ... provider=openai base_url=https://api.openai.com/v1 status=401"
+  level=INFO msg="consensus: starting" addr=127.0.0.1:8090 backend=sqlite
+  level=INFO msg="api: starting" addr=127.0.0.1:8090
+  RC=124   (grep: "api: starting"=1, "startup failed"=0, "LLM AUTH FAILED"=1)  [probe-f-noconfig-boot.log]
+
+ARM B — the shipped consensus.yaml (api_key: ${DEEPSEEK_API_KEY}), same empty env  => rc=1, refuses
+  $ env -i PATH=... HOME=<empty> CONSENSUS_CONFIG=<repo>/consensus.yaml \
+      timeout 15 consensus-probe-head serve --port 18998
+  consensus: startup failed: LLM API key not configured (set DEEPSEEK_API_KEY, CONSENSUS_API_KEY,
+    or set llm.provider=mock together with the CONSENSUS_MOCK_LLM=1 env var); an empty key silently
+    burns auth-fail iterations before the harness PAUSE
+  RC=1                                                                       [probe-h-shipped-config-refusal.log]
+
+ARM C — explicit missing config path  => rc=1, refuses
+  $ timeout 25 consensus-probe-head serve --config /nonexistent-abc.yaml
+  config: config: config file not found: /nonexistent-abc.yaml ; RC=1   [probe-a-missing-config-refusal.log]
+
+So the pinned contract of QA-CONSENSUS-10 ("a serve start with no config and no API key
+exits non-zero with the reason on stderr") holds for arms B and C and is VIOLATED for arm A:
+a first-run server comes up, mints an admin key, serves HTTP on 8090, and every LLM call 401s —
+the exact failure mode DF-CONSENSUS-58 exists to prevent, reached through the defaults.
+
+This is also why the battery's chaos-errorpath cell grades INFO/UNVERIFIED with
+"missing-config start probe timed out (rc=124)": the cell probes this shape, the process
+legitimately keeps running, and the cell reads the timeout as an unverifiable error path.

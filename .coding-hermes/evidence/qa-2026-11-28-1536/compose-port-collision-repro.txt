@@ -1,0 +1,37 @@
+docker-deploy / chaos-shutdown port collision — controller transcript
+=====================================================================
+Agent 72fb72aa @ bunker-mvp (cycle 2), after the cell's own docker-deploy FAIL.
+The cell's compose.log was 0 bytes, so the failure text existed only inside the evidence
+detail (truncated mid-pull). Reproduced by hand on the same live agent:
+
+$ bunker exec 72fb72aa --server bunker-mvp -- 'cd ~/qa-consensus && timeout 200 docker compose up -d --build 2>&1 | tail -25'
+Network qa-consensus_default Creating
+Network qa-consensus_default Created
+Container qa-consensus-postgres-1 Creating
+Container qa-consensus-postgres-1 Created
+Container qa-consensus-postgres-1 Starting
+Container qa-consensus-postgres-1 Error response from daemon: failed to set up container networking:
+  driver failed programming external connectivity on endpoint qa-consensus-postgres-1 (...):
+  Bind for 127.0.0.1:5432 failed: port is already allocated
+
+Who holds the port — in the SAME agent dockerd:
+
+$ bunker exec 72fb72aa --server bunker-mvp -- 'docker ps -a --format "{{.Names}} {{.Status}} {{.Ports}}"'
+qa-consensus-postgres-1 Created
+consensus-postgres Up 11 minutes (healthy) 0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+
+Host side (bunker agents share the host network namespace, so this is a global port):
+
+$ ssh bunker-mvp 'ss -lntp | grep 5432'
+LISTEN 0 4096 0.0.0.0:5432 0.0.0.0:* users:(("rootlesskit",pid=906229,fd=22))
+LISTEN 0 4096    [::]:5432    [::]:* users:(("rootlesskit",pid=906229,fd=23))
+
+After both agents were destroyed the host port is free again (ss grep count 0), so the
+collision is agent-local leakage, not a host service.
+
+Attribution: this is the mechanism QA-CONSENSUS-36 already owns — the docker-deploy cell must
+detect an occupied 127.0.0.1:5432 (or export CONSENSUS_PG_PORT to a free port) and record
+SKIPPED-with-reason instead of FAIL, and it must not leave a `consensus-postgres` container
+publishing 127.0.0.1:5432 behind for the next cell to collide with. chaos-shutdown's FAIL
+("compose up failed before the stop/kill chain — rc=1 ... UP=1|STOP=0|...") is downstream of
+the same collision and is not an independent defect.

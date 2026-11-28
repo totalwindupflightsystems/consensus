@@ -1,0 +1,48 @@
+QA tick consensus-qa-2026-11-28-15-36-34 — clean-machine battery summary
+=======================================================================
+Target: consensus. Tree bound by launch: commit 8dc7d35817281ba2d6940e97f77346616579e737
+(main, source tree af3d7385c6b53e9840b1144d014ee54a2a6ca21c) — the sync ships a frozen
+`git archive HEAD`, so the graded tree is exactly that commit. origin/main was the same
+sha at launch and at closeout.
+
+Cycle 1 — agent 1a3cf015 @ bunker-mvp, evidence sha256 9b5d6245248c67c1e36ecf92774016cf8d3059c7e71c465361a5c6a86e7b2ee6
+(28 merged rows / 24 agent rows), persisted at ~/.hermes/qa/evidence/consensus/qa-20261128T172355Z
+(VERIFY=MATCH). Cells:
+  fresh-install      OK    go build ./... (deps downloaded)
+  lint               OK    `golangci-lint run ./...` -> "0 issues." (real binary, not the Makefile skip arm)
+  tests              OK    `go test ./... -count=1` rc=0, every package ok (demo 4.989s, internal/api 88.378s)
+  docker_build       OK    docker build -f ./Dockerfile .
+  compose_config     OK    docker compose -f docker-compose.prod.yml config
+  ci-pass            FAIL  act replay: job "GoReleaser Config" failed (see QA-CONSENSUS-041)
+  ci-act             UNVERIFIED  same act run
+  upgrade            N/A   no release tags in repo
+  docker-deploy      SKIPPED  safety gate (compose lifecycle not opted in — my launch env)
+  ui-probe           INFO  go-native start: "startup failed: LLM API key not configured" (see QA-CONSENSUS-31)
+  chaos-disconnect   OK    NETWORK_CUT_APPLIED, suite green under the cut
+  chaos-shutdown     SKIPPED  safety gate (same launch env as docker-deploy)
+  chaos-corruption   FAIL  "next start HANGS (>20s) after truncating ./.coding-hermes/board/board.db
+                            (not referenced by any source file)" — the run's own corr.log shows a clean
+                            boot + migrations + admin key + `api: starting 127.0.0.1:8090`, killed by the
+                            cell's 20s wait; vacuous target + hang misclassification (see QA-CONSENSUS-31)
+  chaos-resource     UNVERIFIED  cap artifact: ulimit -v 3G; packages lost under the cap reported, no verdict
+  chaos-errorpath    INFO  missing-config start probe timed out rc=124 — cell expects an exit, gets a
+                            long-running server (see QA-CONSENSUS-045, which is why)
+
+Cycle 2 — agent 72fb72aa @ bunker-mvp, launched with the documented disposable-remote override
+(BUNKER_QA_DOCKER_LIFECYCLE_HOST_BLOCK=0 BUNKER_QA_ENABLE_DOCKER_LIFECYCLE=1) so the two compose
+cells genuinely execute. Evidence sha256 900d4840e5fa37723a090803518f159db0409488143ef497430d89f86afa49b4
+(28 merged rows / 24 agent rows), persisted at ~/.hermes/qa/evidence/consensus/qa-20261128T180918Z
+(VERIFY=MATCH). Same verdicts as cycle 1 for every shared cell, plus:
+  docker-deploy      FAIL  rc=1 `docker compose up -d --build` — "Bind for 127.0.0.1:5432 failed:
+                            port is already allocated". Reproduced by hand on the same agent:
+                            a container `consensus-postgres` (Up, healthy, 0.0.0.0:5432->5432/tcp)
+                            left in the agent's dockerd holds the port. Owned by QA-CONSENSUS-36
+                            (cell must detect the occupied port / export CONSENSUS_PG_PORT).
+  chaos-shutdown     FAIL  downstream of the same collision: "compose up failed before the
+                            stop/kill chain — rc=1" UP=1|STOP=0|RESTART=0|KILL=0|KILLRECOVER=0.
+
+Both agents were destroyed after harvest; `bunker list --server bunker-mvp --status all` shows
+neither 1a3cf015 nor 72fb72aa, and host port 5432 is free again after teardown.
+
+Neither agent's evidence source is the checked-in suite: the cells ran the deployed driver on a
+fresh clone on a clean host (2 agents on the host, load 0.2 at launch, 53% root disk).
