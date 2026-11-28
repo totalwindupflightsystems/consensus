@@ -1,0 +1,99 @@
+NETWORK_CUT_APPLIED
+?   	github.com/wojons/consensus	[no test files]
+?   	github.com/wojons/consensus/chronicle	[no test files]
+ok  	github.com/wojons/consensus/cmd/consensus	0.025s
+ok  	github.com/wojons/consensus/demo	10.278s
+ok  	github.com/wojons/consensus/internal/api	89.700s
+ok  	github.com/wojons/consensus/internal/billing	0.027s
+ok  	github.com/wojons/consensus/internal/bootstrap	0.842s
+ok  	github.com/wojons/consensus/internal/chronicle	10.420s
+ok  	github.com/wojons/consensus/internal/cli	0.180s
+ok  	github.com/wojons/consensus/internal/compression	0.091s
+ok  	github.com/wojons/consensus/internal/config	0.060s
+ok  	github.com/wojons/consensus/internal/crier	0.049s
+ok  	github.com/wojons/consensus/internal/db	0.033s
+ok  	github.com/wojons/consensus/internal/db/driver	0.066s
+ok  	github.com/wojons/consensus/internal/db/dynamic	0.085s
+ok  	github.com/wojons/consensus/internal/db/jsonschema	0.025s
+ok  	github.com/wojons/consensus/internal/db/postgres	0.010s
+ok  	github.com/wojons/consensus/internal/db/sqlite	0.063s
+ok  	github.com/wojons/consensus/internal/harness	50.598s
+ok  	github.com/wojons/consensus/internal/hitl	0.050s
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:37397/v1/messages system_blocks=0 messages=1 tools=0 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: anthropic response received model=deepseek-flash elapsed_ms=8 input_tokens=25 output_tokens=42 cache_creation=0 cache_read=0 tool_calls=0
+2026/11/28 18:01:07 WARN llm: anthropic provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply) model=deepseek-flash content_len=43
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:34627/v1/messages system_blocks=0 messages=1 tools=1 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: anthropic response received model=deepseek-flash elapsed_ms=1 input_tokens=25 output_tokens=99 cache_creation=0 cache_read=0 tool_calls=1
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:40015/v1/messages system_blocks=0 messages=1 tools=0 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: anthropic response received model=deepseek-flash elapsed_ms=0 input_tokens=25 output_tokens=42 cache_creation=0 cache_read=0 tool_calls=0
+2026/11/28 18:01:07 INFO llm: calling anthropic model=deepseek-flash url=http://127.0.0.1:43147/v1/messages system_blocks=0 messages=1 tools=0 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: anthropic response received model=deepseek-flash elapsed_ms=0 input_tokens=25 output_tokens=42 cache_creation=0 cache_read=0 tool_calls=0
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:41491/v1/messages system_blocks=0 messages=1 tools=0 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:36185/v1/messages system_blocks=0 messages=1 tools=0 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:39643/v1/messages system_blocks=0 messages=1 tools=0 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:46485/v1/messages system_blocks=0 messages=1 tools=0 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:41915/v1/messages system_blocks=0 messages=1 tools=0 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:36527/v1/messages system_blocks=0 messages=1 tools=0 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:44255/v1/messages system_blocks=0 messages=1 tools=0 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:45855/v1/messages system_blocks=0 messages=1 tools=0 cache_enabled=false
+2026/11/28 18:01:07 ERROR llm: HTTP 401 — LLM auth failed: check your API key (e.g. DEEPSEEK_API_KEY or OPENAI_API_KEY env var) (invalid x-api-key) status=401 detail="{Message:invalid x-api-key Type:authentication_error Code: Raw:{\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"}}}"
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:44293/v1/messages system_blocks=0 messages=1 tools=0 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: anthropic response received model=deepseek-flash elapsed_ms=0 input_tokens=25 output_tokens=99 cache_creation=0 cache_read=0 tool_calls=1
+2026/11/28 18:01:07 INFO llm: calling anthropic model=deepseek-flash url=http://127.0.0.1:37001/anthropic/v1/messages system_blocks=0 messages=1 tools=0 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: anthropic response received model=deepseek-flash elapsed_ms=0 input_tokens=40 output_tokens=139 cache_creation=0 cache_read=0 tool_calls=0
+2026/11/28 18:01:07 WARN llm: anthropic provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply) model=deepseek-flash content_len=277
+2026/11/28 18:01:07 INFO llm: calling anthropic model=deepseek-flash url=http://127.0.0.1:36763/anthropic/v1/messages system_blocks=0 messages=1 tools=1 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: anthropic response received model=deepseek-flash elapsed_ms=0 input_tokens=149 output_tokens=36 cache_creation=0 cache_read=128 tool_calls=1
+2026/11/28 18:01:07 INFO llm: calling anthropic model=deepseek-flash url=http://127.0.0.1:41595/anthropic/v1/messages system_blocks=0 messages=1 tools=1 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: anthropic response received model=deepseek-flash elapsed_ms=0 input_tokens=149 output_tokens=36 cache_creation=0 cache_read=128 tool_calls=1
+2026/11/28 18:01:07 INFO llm: calling anthropic model=deepseek-flash url=http://127.0.0.1:41273/anthropic/v1/messages system_blocks=0 messages=3 tools=1 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: anthropic response received model=deepseek-flash elapsed_ms=0 input_tokens=323 output_tokens=14 cache_creation=0 cache_read=0 tool_calls=0
+2026/11/28 18:01:07 WARN llm: anthropic provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply) model=deepseek-flash content_len=37
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:32793/v1/messages system_blocks=0 messages=1 tools=1 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: anthropic response received model=deepseek-flash elapsed_ms=0 input_tokens=25 output_tokens=99 cache_creation=0 cache_read=0 tool_calls=1
+2026/11/28 18:01:07 INFO llm: calling anthropic (streaming) model=deepseek-flash url=http://127.0.0.1:32793/v1/messages system_blocks=0 messages=3 tools=1 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: anthropic response received model=deepseek-flash elapsed_ms=0 input_tokens=63 output_tokens=42 cache_creation=0 cache_read=0 tool_calls=0
+2026/11/28 18:01:07 WARN llm: anthropic provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply) model=deepseek-flash content_len=32
+2026/11/28 18:01:07 INFO llm: calling anthropic model=deepseek-flash url=http://127.0.0.1:40537/anthropic/v1/messages system_blocks=0 messages=1 tools=1 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: anthropic response received model=deepseek-flash elapsed_ms=0 input_tokens=40 output_tokens=139 cache_creation=0 cache_read=0 tool_calls=0
+2026/11/28 18:01:07 WARN llm: anthropic provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply) model=deepseek-flash content_len=277
+2026/11/28 18:01:07 INFO llm: calling anthropic model=deepseek-flash url=http://127.0.0.1:42079/anthropic/v1/messages system_blocks=0 messages=1 tools=1 cache_enabled=false
+2026/11/28 18:01:07 INFO llm: anthropic response received model=deepseek-flash elapsed_ms=0 input_tokens=40 output_tokens=139 cache_creation=0 cache_read=0 tool_calls=0
+2026/11/28 18:01:07 WARN llm: anthropic provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply) model=deepseek-flash content_len=277
+2026/11/28 18:01:07 INFO llm: calling provider url=http://127.0.0.1:39985/chat/completions model=deepseek-flash messages=6
+2026/11/28 18:01:07 WARN llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply) model=deepseek-flash content_len=19
+2026/11/28 18:01:07 INFO llm: response received model=deepseek-flash elapsed_ms=3 prompt_tokens=393 completion_tokens=6 cached_tokens=256 reasoning_promoted=false
+2026/11/28 18:01:07 INFO llm: calling provider url=http://127.0.0.1:36965/chat/completions model=deepseek-flash messages=6
+2026/11/28 18:01:07 WARN llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply) model=deepseek-flash content_len=19
+2026/11/28 18:01:07 INFO llm: response received model=deepseek-flash elapsed_ms=0 prompt_tokens=393 completion_tokens=6 cached_tokens=256 reasoning_promoted=false
+2026/11/28 18:01:07 INFO llm: calling provider url=http://127.0.0.1:36539/chat/completions model=deepseek-flash messages=1
+2026/11/28 18:01:07 INFO llm: response received model=deepseek-flash elapsed_ms=0 prompt_tokens=44 completion_tokens=24 cached_tokens=0 reasoning_promoted=false
+2026/11/28 18:01:07 INFO llm: calling provider url=http://127.0.0.1:36539/chat/completions model=deepseek-flash messages=1
+2026/11/28 18:01:07 INFO llm: response received model=deepseek-flash elapsed_ms=0 prompt_tokens=44 completion_tokens=24 cached_tokens=0 reasoning_promoted=false
+2026/11/28 18:01:07 INFO llm: calling provider url=http://127.0.0.1:36539/chat/completions model=deepseek-flash messages=1
+2026/11/28 18:01:07 INFO llm: response received model=deepseek-flash elapsed_ms=0 prompt_tokens=44 completion_tokens=24 cached_tokens=0 reasoning_promoted=false
+--- FAIL: TestLLMClient_FastFailOnInvalidKey (7.00s)
+    fastfail_test.go:44: expected HTTP 401 in error, got: llm: all retries exhausted (4 attempts): llm: http request failed: Post "https://api.deepseek.com/v1/chat/completions": proxyconnect tcp: dial tcp 127.0.0.1:9: connect: connection refused
+    fastfail_test.go:47: expected actionable key hint in error, got: llm: all retries exhausted (4 attempts): llm: http request failed: Post "https://api.deepseek.com/v1/chat/completions": proxyconnect tcp: dial tcp 127.0.0.1:9: connect: connection refused
+FAIL
+FAIL	github.com/wojons/consensus/internal/llm	7.248s
+ok  	github.com/wojons/consensus/internal/llmcompat	0.018s
+ok  	github.com/wojons/consensus/internal/mcp	0.194s
+ok  	github.com/wojons/consensus/internal/memory	0.017s
+ok  	github.com/wojons/consensus/internal/migrate	2.572s
+ok  	github.com/wojons/consensus/internal/modelsync	0.129s
+ok  	github.com/wojons/consensus/internal/quarantine	0.135s
+ok  	github.com/wojons/consensus/internal/recoverydiag	0.050s
+ok  	github.com/wojons/consensus/internal/secrets	0.006s
+ok  	github.com/wojons/consensus/internal/security	0.008s
+ok  	github.com/wojons/consensus/internal/session	0.019s
+ok  	github.com/wojons/consensus/internal/shim/h3	0.011s
+ok  	github.com/wojons/consensus/internal/shim/opencode	16.650s
+ok  	github.com/wojons/consensus/internal/subagent	0.026s
+ok  	github.com/wojons/consensus/internal/tools	0.286s
+ok  	github.com/wojons/consensus/internal/web	0.008s
+ok  	github.com/wojons/consensus/internal/webhook	0.888s
+ok  	github.com/wojons/consensus/pkg/client	0.015s
+ok  	github.com/wojons/consensus/scripts/loadprobe	0.008s
+?   	github.com/wojons/consensus/specs	[no test files]
+FAIL
