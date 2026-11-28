@@ -160,7 +160,11 @@ logging:
 	sendMsg(t, serverURL, adminKey, s4, "Commit the crash test task and its memory record now.")
 	fmt.Printf("   Session %s created — waiting for one committed agent artifact...\n", s4[:20]+"...")
 	if !waitForStatus(t, serverURL, adminKey, s4, []string{"completed", "idle", "failed"}, 30*time.Second) {
-		t.Fatal("crash recovery setup did not reach a terminal status")
+		// INT-CI-016: name the session and its last observed status — under
+		// host load the setup stall was a paused session, and the bare
+		// message burned the remaining budgets with no attribution.
+		t.Fatalf("crash recovery setup did not reach a terminal status: session %s last observed in %q (INT-CI-016 attribution)",
+			s4, sessionStatus(t, serverURL, adminKey, s4))
 	}
 
 	// Establish committed progress before the crash. User input alone is not
@@ -368,6 +372,15 @@ func waitForStatus(t *testing.T, url, key, sid string, targets []string, timeout
 				if status == tgt {
 					return true
 				}
+			}
+			// INT-CI-016: a paused session never reaches a terminal target by
+			// polling — the circuit-breaker / HITL pause wall holds it until an
+			// operator resumes. Return early with attribution instead of burning
+			// the caller's full budget (the tier-1 reds of 2026-11-28 waited out
+			// sequential 30s budgets here on a paused session).
+			if status == "paused" {
+				t.Logf("waitForStatus: session %s is 'paused' — the pause wall holds it; no terminal status will be reached (INT-CI-016 fail-fast)", sid)
+				return false
 			}
 			time.Sleep(2 * time.Second)
 		}
