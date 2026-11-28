@@ -72,14 +72,23 @@ func TestSmokeKeyless(t *testing.T) {
 		fmt.Printf("smoke: LLM request received by mock (#%d)\n", n)
 		w.Header().Set("Content-Type", "application/json")
 		// Minimal valid chat.completions body; content is a JSON AgentOutput
-		// with no tool requests — the harness finishes the iteration idle.
+		// that answers with a terminal respond action (INT-CI-016). The
+		// previous fixture returned an all-empty output, which the planner
+		// classifies as a no-op every turn: max-turns-no-productive-work then
+		// ROLLS BACK the transaction holding the turn-1 user-message
+		// consumption stamps, requeueArrivedUserMessages re-wakes the session
+		// on the "unconsumed" message, and the loop re-plans forever —
+		// 250-440 mocked calls per smoke run (live-probed 2026-11-28). A
+		// respond output commits the consumption stamps with the iteration,
+		// so the loop converges on turn 1 and the smoke measures the real
+		// harness loop instead of racing a churn window.
 		_ = json.NewEncoder(w).Encode(map[string]any{
 			"id":    "smoke-1",
 			"model": "smoke-model",
 			"choices": []map[string]any{{
 				"message": map[string]any{
 					"role":    "assistant",
-					"content": `{"internal_monologue":"keyless smoke ok","memory_state_changes":[],"system_actions":[],"tool_requests":[],"sub_agent_spawns":[]}`,
+					"content": `{"internal_monologue":"keyless smoke ok","memory_state_changes":[],"system_actions":["respond"],"message_to_user":"keyless smoke: loop complete","tool_requests":[],"sub_agent_spawns":[]}`,
 				},
 			}},
 			"usage": map[string]int64{"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
@@ -143,30 +152,74 @@ compression:
 	fmt.Println("smoke: session woken — waiting for heartbeat + mocked LLM calls...")
 
 	// ---- Phase 5: poll until the mock answered and the session is done ----
-	deadline := time.Now().Add(45 * time.Second)
+	callsFn := func() int { mu.Lock(); defer mu.Unlock(); return llmCalls }
+	passed, status, failMsg := pollSmokeOutcome(t, serverURL, adminKey, sid, callsFn,
+		45*time.Second, func() string { return logTail(serverLog, 40) })
+	if !passed {
+		t.Fatalf("smoke: %s", failMsg)
+	}
+	fmt.Printf("smoke: session reached status %q after %d mocked LLM call(s)\n", status, callsFn())
+	fmt.Println("smoke: PASS — keyless end-to-end harness loop works")
+
+	// INT-CI-016 churn regression guard: the respond fixture converges the
+	// planning loop on turn 1, so a healthy run spends a handful of mocked
+	// calls at most. A double-digit count means the no-op requeue churn is
+	// back (DF-CONSENSUS-084 requeue × rolled-back consumption stamps) and
+	// the smoke is riding a transient idle window again — the load amplifier
+	// behind the 2026-11-28 tier-1 pause stalls.
+	if got := callsFn(); got > smokePassBudget {
+		t.Fatalf("smoke: loop spent %d mocked LLM call(s), budget %d — the no-op requeue churn is back; see docs/testing/INT-CI-016.md", got, smokePassBudget)
+	}
+}
+
+// smokePassBudget bounds the mocked-LLM calls one converged keyless smoke
+// loop may spend (INT-CI-016). The mocked respond output ends planning on
+// turn 1, so a healthy run lands in 1 call; the headroom covers client
+// retries and a second dispatch.
+const smokePassBudget = 6
+
+// pollSmokeOutcome is the poll loop of TestSmokeKeyless (INT-CI-016).
+//
+// It returns passed=true when the mocked loop reaches a terminal status
+// within budget with at least one mocked call. On failure it returns a fully
+// attributed failMsg. Three verdicts:
+//
+//   - paused (fail fast): the consecutive-error circuit breaker parked the
+//     session — two consecutive pre-LLM dispatch failures (claim / context
+//     read) under host load, or repeated LLM errors. A paused session never
+//     recovers by polling, so the verdict is decided the moment the pause is
+//     observable and names the paused session; pre-fix, the test polled a
+//     paused session for the full 45s budget ("session stuck in \"paused\"
+//     with 0 mocked LLM call(s)" — tier-1 reds of 2026-11-28).
+//   - pass: status completed/idle with calls >= 1 (unchanged contract).
+//   - timeout: no terminal status in budget; the message names the session,
+//     its stuck status, the mocked-call count and the server log tail.
+func pollSmokeOutcome(t *testing.T, url, key, sid string, callsFn func() int, budget time.Duration, logTailFn func() string) (passed bool, lastStatus string, failMsg string) {
+	t.Helper()
+	started := time.Now()
+	deadline := started.Add(budget)
 	for time.Now().Before(deadline) {
-		mu.Lock()
-		calls := llmCalls
-		mu.Unlock()
-		status := sessionStatus(t, serverURL, adminKey, sid)
-		if calls >= 1 && (status == "completed" || status == "idle") {
-			fmt.Printf("smoke: session reached status %q after %d mocked LLM call(s)\n", status, calls)
-			fmt.Println("smoke: PASS — keyless end-to-end harness loop works")
-			return
+		status := sessionStatus(t, url, key, sid)
+		if status == "paused" {
+			return false, status, fmt.Sprintf(
+				"FAIL FAST after %s — paused session %s with %d mocked LLM call(s): the consecutive-error "+
+					"circuit breaker parked it (pre-LLM dispatch failures under load, or repeated LLM errors), "+
+					"and polling cannot resume a paused session.\nSession state: %s\nServer log tail:\n%s",
+				time.Since(started).Round(time.Millisecond), sid, callsFn(),
+				sessionJSON(t, url, key, sid), logTailFn(),
+			)
+		}
+		if calls := callsFn(); calls >= 1 && (status == "completed" || status == "idle") {
+			return true, status, ""
 		}
 		time.Sleep(2 * time.Second)
 	}
-
-	// ---- Timeout: clear diagnostic — no raw goroutine dumps ----
-	mu.Lock()
-	calls := llmCalls
-	mu.Unlock()
-	t.Fatalf(
-		"smoke: TIMEOUT after 45s — session stuck in %q with %d mocked LLM call(s).\n"+
+	status := sessionStatus(t, url, key, sid)
+	return false, status, fmt.Sprintf(
+		"TIMEOUT after %s — session %s stuck in %q with %d mocked LLM call(s).\n"+
 			"Session state: %s\nServer log tail:\n%s",
-		sessionStatus(t, serverURL, adminKey, sid), calls,
-		sessionJSON(t, serverURL, adminKey, sid),
-		logTail(serverLog, 40),
+		time.Since(started).Round(time.Millisecond), sid, status, callsFn(),
+		sessionJSON(t, url, key, sid), logTailFn(),
 	)
 }
 
