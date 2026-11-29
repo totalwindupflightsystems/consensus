@@ -1316,3 +1316,5 @@
 {"id":1307,"timestamp":"2026-11-29 18:54:13.153392","event_type":"task_completed","task_id":"SCN-CONSENSUS-025","actor":"foreman","detail":"{\"status\":\"complete\"}","tick_number":null}
 {"id":1308,"timestamp":"2026-11-29 20:21:09.541495","event_type":"task_completed","task_id":"SCN-CONSENSUS-028","actor":"foreman","detail":"{\"status\":\"complete\"}","tick_number":null}
 {"id":1309,"timestamp":"2026-11-29 20:29:31.411101","event_type":"task_created","task_id":"INT-CI-CONSENSUS-004","actor":"foreman","detail":"{\"id\":\"INT-CI-CONSENSUS-004\",\"status\":\"pending\"}","tick_number":null}
+{"id":1310,"timestamp":"2026-11-29 23:25:16.576536","event_type":"task_updated","task_id":"RELEASE-CONSENSUS-3","actor":"foreman","detail":"{\"status\":\"pending\"}","tick_number":null}
+{"id":1311,"timestamp":"2026-11-29 23:25:46.652052","event_type":"task_updated","task_id":"RELEASE-CONSENSUS-3","actor":"owner-rulings-apply","detail":"rulings-apply:RELEASE-CONSENSUS-3 OWNER-AUTHORIZED TO CUT 2026-11-29 annotation appended; owner cut authorization recorded (Bane 2026-11-29)","tick_number":null}
