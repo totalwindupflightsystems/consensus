@@ -411,8 +411,8 @@ func plausibleSQLContinuation(stmt string, from int) bool {
 		return true // end of statement
 	}
 	c := stmt[j]
-	switch {
-	case c == ',':
+	switch c {
+	case ',':
 		k := skipWS(j + 1)
 		if k >= n {
 			return true
@@ -420,9 +420,9 @@ func plausibleSQLContinuation(stmt string, from int) bool {
 		nc := stmt[k]
 		return nc == '\'' || nc == '(' || nc == '-' ||
 			(nc >= '0' && nc <= '9') || sqlKeywordAt(stmt, k)
-	case c == ';':
+	case ';':
 		return true
-	case c == '|', c == '+', c == '-', c == '*', c == '/', c == '=', c == '<', c == '>', c == '%', c == '~', c == '&':
+	case '|', '+', '-', '*', '/', '=', '<', '>', '%', '~', '&':
 		return true
 	default:
 		return sqlKeywordAt(stmt, j)
