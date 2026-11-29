@@ -1,0 +1,9 @@
+SCN-CONSENSUS-025 window run 1 (port 20701) — captured live in the foreman session
+2026-11-29 ~18:36:2x UTC, rc=0 (no per-run log file; see docs/testing/scn-025-s2-window-2026-11-29.md)
+--- s8_restart_durability (not selected)
+--- s13_concurrent_sessions (not selected)
+=== summary ===
+s2_read_file=PASS
+scenarios run: 1
+failures: 0
+RC=0

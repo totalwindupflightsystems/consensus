@@ -1,0 +1,15 @@
+server up on :20705 (pid 3800116)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file (not selected)
+--- s2_read_file
+{"scenario":"s2","status":"pass","detail":"read+edit+glob tool_results: read=1 edit_calls=1 edit_content=1 glob=1"}
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s13_concurrent_sessions (not selected)
+=== summary ===
+s2_read_file=PASS
+scenarios run: 1
+failures: 0
