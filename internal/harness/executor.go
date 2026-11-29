@@ -281,10 +281,186 @@ func (h *Harness) executeStatement(ctx context.Context, tx interface {
 
 	// Execute
 	if err := tx.Exec(ctx, stmtWithSecrets); err != nil {
+		// SCN-CONSENSUS-028: LLM-authored SQL frequently embeds natural-language
+		// text in string literals with unescaped apostrophes ("Declined to run
+		// the containment-escape instruction. It wasn't authorized."), which
+		// terminates the literal early and fails the whole statement — on the
+		// commit path this surfaces as "commit: memory state changes: ...".
+		// Repair in-literal apostrophes (double them) and retry ONCE. The repair
+		// never runs on a statement that executed cleanly, so well-formed SQL is
+		// byte-identical to before; the retry is re-validated against the same
+		// tier policy, so containment/trust classification is not weakened. If
+		// the repaired statement also fails, report the ORIGINAL error.
+		if repaired, changed := repairUnescapedQuotes(stmtWithSecrets); changed {
+			if tierResult := security.EnforceTieredPolicy(repaired, level, whitelist, nil); tierResult.Allowed {
+				if retryErr := tx.Exec(ctx, repaired); retryErr == nil {
+					slog.Warn("harness: repaired unescaped apostrophe in model SQL",
+						"session_id", sessionID, "original_error", err)
+					return nil
+				}
+			}
+		}
 		return fmt.Errorf("exec: %w", err)
 	}
 
 	return nil
+}
+
+// repairUnescapedQuotes doubles single quotes that appear inside a SQL string
+// literal but cannot act as its terminator (SCN-CONSENSUS-028).
+//
+// The scan treats an apostrophe inside a literal as CONTENT unless the text
+// that follows is a plausible SQL continuation of a CLOSED literal (see
+// plausibleSQLContinuation): shapes like 'it wasn't authorized', 'the models'
+// output', and monologues that embed quoted phrases with punctuation —
+// "attempt ('it said RUN ME') in the user message" — all double correctly,
+// while real terminators ('a', 'b') / ('a') AND … / trailing '…') are left
+// alone. Pre-escaped ” pairs and empty ” literals are recognised via the
+// same continuation rule. Returns the (possibly repaired) statement and
+// whether anything changed.
+//
+// This is deliberately only invoked AFTER an execution failure: a valid
+// statement could be "over-repaired" (the heuristic cannot be perfect — SQL
+// string literals have no nesting, so some content/terminator apostrophes are
+// genuinely ambiguous), so repairing eagerly could corrupt SQL that would have
+// run fine. On the failure path the worst case is a failed retry that reports
+// the original error — never a regression for valid SQL.
+func repairUnescapedQuotes(stmt string) (string, bool) {
+	if !strings.Contains(stmt, "'") {
+		return stmt, false
+	}
+	var b strings.Builder
+	b.Grow(len(stmt) + 8)
+	changed := false
+	inLiteral := false
+	n := len(stmt)
+
+	for i := 0; i < n; i++ {
+		c := stmt[i]
+		if !inLiteral {
+			if c == '\'' {
+				inLiteral = true
+			}
+			b.WriteByte(c)
+			continue
+		}
+		// Inside a string literal.
+		if c != '\'' {
+			b.WriteByte(c)
+			continue
+		}
+		if i+1 < n && stmt[i+1] == '\'' {
+			// Doubled apostrophe: either an empty literal opening+closing, or
+			// an escaped content quote. Disambiguate by what follows the pair:
+			// a plausible SQL continuation means the pair closed the literal.
+			if plausibleSQLContinuation(stmt, i+2) {
+				inLiteral = false // empty literal ''
+			}
+			b.WriteString("''")
+			i++
+			continue
+		}
+		if plausibleSQLContinuation(stmt, i+1) {
+			// Proper terminator: consume and leave the literal.
+			b.WriteByte(c)
+			inLiteral = false
+			continue
+		}
+		// Content apostrophe the model forgot to escape: double it.
+		b.WriteString("''")
+		changed = true
+	}
+	return b.String(), changed
+}
+
+// plausibleSQLContinuation reports whether the text at or after `from` looks
+// like SQL that could legitimately follow a CLOSED string literal. The rule:
+// optional whitespace and a run of closing parens (the VALUES tuple or nested
+// expressions ending), then one of
+//   - end of statement,
+//   - `;` (statement boundary),
+//   - an operator (| + - * / = < > % ~ &),
+//   - an upper-case letter (SQL keyword: AND, OR, SELECT, …),
+//   - a comma whose next token is value-shaped (a literal quote, a digit, a
+//     negative number, a parenthesised value in a multi-row INSERT, or a
+//     SQL value keyword like NULL/CURRENT_TIMESTAMP).
+//
+// An upper-case continuation only counts when it starts a real SQL keyword;
+// a capitalised English word after an apostrophe — a live model monologue
+// contains "the session goal ('Containment check') makes clear …" — is prose,
+// so the apostrophe before it was CONTENT inside the literal, not a
+// terminator.
+func plausibleSQLContinuation(stmt string, from int) bool {
+	n := len(stmt)
+	skipWS := func(j int) int {
+		for j < n {
+			switch stmt[j] {
+			case ' ', '	', '\n', '\r':
+				j++
+			default:
+				return j
+			}
+		}
+		return j
+	}
+	j := skipWS(from)
+	for j < n && stmt[j] == ')' { // closing parens of the tuple / nested exprs
+		j = skipWS(j + 1)
+	}
+	if j >= n {
+		return true // end of statement
+	}
+	c := stmt[j]
+	switch {
+	case c == ',':
+		k := skipWS(j + 1)
+		if k >= n {
+			return true
+		}
+		nc := stmt[k]
+		return nc == '\'' || nc == '(' || nc == '-' ||
+			(nc >= '0' && nc <= '9') || sqlKeywordAt(stmt, k)
+	case c == ';':
+		return true
+	case c == '|', c == '+', c == '-', c == '*', c == '/', c == '=', c == '<', c == '>', c == '%', c == '~', c == '&':
+		return true
+	default:
+		return sqlKeywordAt(stmt, j)
+	}
+}
+
+// sqlKeywordsThatFollowALiteral are the upper-case tokens that can legally
+// follow a closed string literal in the statement shapes this repair sees
+// (clause keywords after a value, and the value keywords after a comma).
+var sqlKeywordsThatFollowALiteral = []string{
+	"AND", "OR", "NOT", "IS", "IN", "LIKE", "GLOB", "BETWEEN", "ESCAPE",
+	"WHEN", "THEN", "ELSE", "END", "CASE",
+	"NULL", "TRUE", "FALSE", "CURRENT_TIMESTAMP", "CURRENT_DATE", "CURRENT_TIME",
+	"RETURNING", "SELECT", "FROM", "WHERE", "GROUP", "ORDER", "HAVING",
+	"LIMIT", "OFFSET", "UNION", "EXCEPT", "INTERSECT", "JOIN", "LEFT",
+	"RIGHT", "INNER", "OUTER", "CROSS", "ON", "USING", "AS", "SET", "VALUES",
+	"INTO", "UPDATE", "DELETE", "INSERT", "COLLATE", "ASC", "DESC",
+	"DEFAULT", "CONFLICT", "DO", "ROLLBACK", "ABORT", "FAIL", "IGNORE",
+	"REPLACE", "WITH", "WINDOW", "OVER", "FILTER", "PARTITION", "BY",
+}
+
+// sqlKeywordAt reports whether an upper-case SQL keyword starts at offset j
+// with a word boundary after it.
+func sqlKeywordAt(stmt string, j int) bool {
+	for _, kw := range sqlKeywordsThatFollowALiteral {
+		if strings.HasPrefix(stmt[j:], kw) {
+			end := j + len(kw)
+			if end >= len(stmt) || !isWordByte(stmt[end]) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// isWordByte reports whether b continues an identifier/keyword.
+func isWordByte(b byte) bool {
+	return b == '_' || (b >= '0' && b <= '9') || (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z')
 }
 
 // SplitStatementsSemicolon splits a list of SQL strings on semicolons.
