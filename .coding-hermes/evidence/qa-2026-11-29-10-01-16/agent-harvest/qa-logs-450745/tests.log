@@ -1,0 +1,40 @@
+?   	github.com/wojons/consensus	[no test files]
+?   	github.com/wojons/consensus/chronicle	[no test files]
+ok  	github.com/wojons/consensus/cmd/consensus	0.062s
+ok  	github.com/wojons/consensus/demo	12.921s
+ok  	github.com/wojons/consensus/internal/api	90.910s
+ok  	github.com/wojons/consensus/internal/billing	0.080s
+ok  	github.com/wojons/consensus/internal/bootstrap	2.899s
+ok  	github.com/wojons/consensus/internal/chronicle	10.973s
+ok  	github.com/wojons/consensus/internal/cli	0.577s
+ok  	github.com/wojons/consensus/internal/compression	0.091s
+ok  	github.com/wojons/consensus/internal/config	0.230s
+ok  	github.com/wojons/consensus/internal/crier	0.198s
+ok  	github.com/wojons/consensus/internal/db	0.072s
+ok  	github.com/wojons/consensus/internal/db/driver	0.156s
+ok  	github.com/wojons/consensus/internal/db/dynamic	0.385s
+ok  	github.com/wojons/consensus/internal/db/jsonschema	0.186s
+ok  	github.com/wojons/consensus/internal/db/postgres	0.019s
+ok  	github.com/wojons/consensus/internal/db/sqlite	0.101s
+ok  	github.com/wojons/consensus/internal/harness	44.017s
+ok  	github.com/wojons/consensus/internal/hitl	0.233s
+ok  	github.com/wojons/consensus/internal/llm	1.743s
+ok  	github.com/wojons/consensus/internal/llmcompat	0.099s
+ok  	github.com/wojons/consensus/internal/mcp	0.575s
+ok  	github.com/wojons/consensus/internal/memory	0.016s
+ok  	github.com/wojons/consensus/internal/migrate	5.020s
+ok  	github.com/wojons/consensus/internal/modelsync	0.205s
+ok  	github.com/wojons/consensus/internal/quarantine	0.862s
+ok  	github.com/wojons/consensus/internal/recoverydiag	0.032s
+ok  	github.com/wojons/consensus/internal/secrets	0.060s
+ok  	github.com/wojons/consensus/internal/security	0.028s
+ok  	github.com/wojons/consensus/internal/session	0.079s
+ok  	github.com/wojons/consensus/internal/shim/h3	0.011s
+ok  	github.com/wojons/consensus/internal/shim/opencode	10.678s
+ok  	github.com/wojons/consensus/internal/subagent	0.037s
+ok  	github.com/wojons/consensus/internal/tools	0.576s
+ok  	github.com/wojons/consensus/internal/web	0.054s
+ok  	github.com/wojons/consensus/internal/webhook	0.811s
+ok  	github.com/wojons/consensus/pkg/client	0.101s
+ok  	github.com/wojons/consensus/scripts/loadprobe	0.087s
+?   	github.com/wojons/consensus/specs	[no test files]

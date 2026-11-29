@@ -1,0 +1,112 @@
+PARENT_CAP=unlimited
+SUBSHELL_CAP=3145728
+CAP_EFFECTIVE=3145728 CAP_REQUESTED=3145728
+?   	github.com/wojons/consensus	[no test files]
+?   	github.com/wojons/consensus/chronicle	[no test files]
+ok  	github.com/wojons/consensus/cmd/consensus	0.110s
+ok  	github.com/wojons/consensus/demo	20.419s
+ok  	github.com/wojons/consensus/internal/api	108.776s
+ok  	github.com/wojons/consensus/internal/billing	0.097s
+ok  	github.com/wojons/consensus/internal/bootstrap	3.764s
+--- FAIL: TestOpenCodeUpstreamRunnerSelfTest (2.07s)
+    opencode_upstream_runner_test.go:208: runner self-test: exit status 1
+        TAP version 13
+        # Subtest: redirectURL preserves the upstream path and query on the shim origin
+        ok 1 - redirectURL preserves the upstream path and query on the shim origin
+          ---
+          duration_ms: 4.901702
+          type: 'test'
+          ...
+        # Subtest: redirectURL leaves non-local URLs untouched
+        ok 2 - redirectURL leaves non-local URLs untouched
+          ---
+          duration_ms: 0.795101
+          type: 'test'
+          ...
+        # Subtest: redirectURL leaves the LLM transport path (/v1/*) untouched
+        ok 3 - redirectURL leaves the LLM transport path (/v1/*) untouched
+          ---
+          duration_ms: 0.575901
+          type: 'test'
+          ...
+        # Subtest: redirectURL still redirects protocol paths on the same host/port
+        ok 4 - redirectURL still redirects protocol paths on the same host/port
+          ---
+          duration_ms: 4.248171
+          type: 'test'
+          ...
+        # Subtest: installFetchRedirect preserves method, headers, and body
+        ok 5 - installFetchRedirect preserves method, headers, and body
+          ---
+          duration_ms: 377.578928
+          type: 'test'
+          ...
+        # Subtest: installFetchRedirect adds test auth only when the request has none
+        ok 6 - installFetchRedirect adds test auth only when the request has none
+          ---
+          duration_ms: 4.461999
+          type: 'test'
+          ...
+        # Subtest: installFetchRedirect does not add auth to the LLM transport path
+        ok 7 - installFetchRedirect does not add auth to the LLM transport path
+          ---
+          duration_ms: 2.756472
+          type: 'test'
+          ...
+        # Error: Test "installFetchRedirect preserves method, headers, and body" at ../../../home/bunker-6f9183df/qa-consensus/scripts/opencode-upstream/preload.test.mjs:43:1 generated asynchronous activity after the test ended. This activity created the error "RangeError: WebAssembly.instantiate(): Out of memory: Cannot allocate Wasm memory for new instance" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+        # Subtest: /home/bunker-6f9183df/qa-consensus/scripts/opencode-upstream/preload.test.mjs
+        not ok 1 - /home/bunker-6f9183df/qa-consensus/scripts/opencode-upstream/preload.test.mjs
+          ---
+          duration_ms: 1318.402323
+          type: 'test'
+          location: '/home/bunker-6f9183df/qa-consensus/scripts/opencode-upstream/preload.test.mjs:1:1'
+          failureType: 'testCodeFailure'
+          exitCode: 1
+          signal: ~
+          error: 'test failed'
+          code: 'ERR_TEST_FAILURE'
+          ...
+        1..8
+        # tests 8
+        # suites 0
+        # pass 7
+        # fail 1
+        # cancelled 0
+        # skipped 0
+        # todo 0
+        # duration_ms 1487.929228
+FAIL
+FAIL	github.com/wojons/consensus/internal/chronicle	27.110s
+ok  	github.com/wojons/consensus/internal/cli	0.607s
+ok  	github.com/wojons/consensus/internal/compression	0.168s
+ok  	github.com/wojons/consensus/internal/config	0.124s
+ok  	github.com/wojons/consensus/internal/crier	0.186s
+ok  	github.com/wojons/consensus/internal/db	0.008s
+ok  	github.com/wojons/consensus/internal/db/driver	0.032s
+ok  	github.com/wojons/consensus/internal/db/dynamic	0.090s
+ok  	github.com/wojons/consensus/internal/db/jsonschema	0.016s
+ok  	github.com/wojons/consensus/internal/db/postgres	0.008s
+ok  	github.com/wojons/consensus/internal/db/sqlite	0.035s
+ok  	github.com/wojons/consensus/internal/harness	53.961s
+ok  	github.com/wojons/consensus/internal/hitl	0.277s
+ok  	github.com/wojons/consensus/internal/llm	2.181s
+ok  	github.com/wojons/consensus/internal/llmcompat	0.083s
+ok  	github.com/wojons/consensus/internal/mcp	0.519s
+ok  	github.com/wojons/consensus/internal/memory	0.111s
+ok  	github.com/wojons/consensus/internal/migrate	13.225s
+ok  	github.com/wojons/consensus/internal/modelsync	0.210s
+ok  	github.com/wojons/consensus/internal/quarantine	1.011s
+ok  	github.com/wojons/consensus/internal/recoverydiag	0.102s
+ok  	github.com/wojons/consensus/internal/secrets	0.009s
+ok  	github.com/wojons/consensus/internal/security	0.097s
+ok  	github.com/wojons/consensus/internal/session	0.161s
+ok  	github.com/wojons/consensus/internal/shim/h3	0.076s
+ok  	github.com/wojons/consensus/internal/shim/opencode	14.347s
+ok  	github.com/wojons/consensus/internal/subagent	0.209s
+ok  	github.com/wojons/consensus/internal/tools	0.764s
+ok  	github.com/wojons/consensus/internal/web	0.092s
+ok  	github.com/wojons/consensus/internal/webhook	1.009s
+ok  	github.com/wojons/consensus/pkg/client	0.092s
+ok  	github.com/wojons/consensus/scripts/loadprobe	0.012s
+?   	github.com/wojons/consensus/specs	[no test files]
+FAIL

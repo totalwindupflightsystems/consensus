@@ -1,0 +1,80 @@
+QA tick consensus-qa-2026-11-29-10-01-16 — clean-machine battery summary
+========================================================================
+Target: consensus. Tree bound by launch: commit 1c2cc7b82452861e655bbb9496060fda7ac02961
+(origin/main, clean checkout — the sync ships a frozen `git archive HEAD`). origin/main was
+the same sha at launch and at closeout. Product delta vs the previous battery (8dc7d358,
+qa-2026-11-28-1536): fc640e73 only — demo test files (pause_hardening_test.go new,
+demo_test.go/smoke_test.go hardened, +290/-22). A fresh battery was therefore required.
+
+Run — agent 6f9183df @ bunker-drs-01 (fresh JIT host, first consensus battery there:
+root disk 1%, /tmp 1%, 8 cores, load 0.15 at launch, 0/20 agents). Launched 10:07Z with the
+disposable-remote lifecycle override so the compose cells genuinely execute.
+  controller evidence: /tmp/bunker-qa-evidence-20261129T100743Z-1038615.jsonl (launch row)
+  durable collect dir: ~/.hermes/qa/evidence/consensus/qa-20261129T104909Z
+  merged evidence:     evidence.jsonl, 29 rows, sha256
+                       82c45d06fb920b80364845440dd402a0c4f4685aa886253354181ec2d53cd966
+  agent copy:          agent-evidence.jsonl (25 rows) + agent-harvest/qa-logs-450745/ (30
+                       per-cell logs) + qa-run.finished + qa-run.log, pulled BEFORE collect
+  pre-collect receipt: bunker exec -- true → RECV OK; teardown proven after collect:
+                       bunker list --server bunker-drs-01 --status all omits 6f9183df (0),
+                       bunker exec 6f9183df → not_found. Wall time launch→finished: ~28m.
+
+Cells (merged evidence, toolchain-bootstrap excluded):
+  fresh-install      OK      go build ./... (deps downloaded)
+  lint               FAIL    rc=2 `make lint` — golangci-lint v2.12.2 (CI pin, built with
+                              go1.26.2) PANICS "file requires newer Go version go1.27
+                              (application built with go1.26)" under the agent's ambient
+                              go1.27.4. LIVE A/B REPRODUCED on the agent: GOTOOLCHAIN=local
+                              → panic; GOTOOLCHAIN=go1.26.11 (the go.mod pin) → "0 issues."
+                              go1.26.11 vet+build of the whole module is clean, so no file
+                              actually requires go1.27 — the ceiling is the analyzer
+                              binary's own go/types. The lint gate is ambient-toolchain-
+                              sensitive: green on go1.26 boxes (bunker-mvp, yesterday),
+                              red on go1.27 boxes (drs-01, today). NEW ROW QA-CONSENSUS-047.
+  tests              OK      go test ./... -count=1 rc=0 — includes fc640e73's new
+                              pause-hardening suite (INT-CI-016 fix verified on a clean
+                              machine at the tip).
+  docker_build       OK      buildx, rc=0
+  compose_config     INFO    probe `docker compose version` rc=1 at 10:13:54.13Z (plugin
+                              not executable YET); toolchain-bootstrap installed the
+                              compose plugin at 10:13:56.44 and HARNESS-COMPOSE=ok at
+                              10:14:00 — cell never re-probed; docker-compose.prod.yml
+                              UNVALIDATED this cycle (OK yesterday when the bootstrap
+                              landed earlier). NEW HARNESS ROW QA-CONSENSUS-048.
+  ci-pass            FAIL    act rc=1 — act-environment-only red (class row
+                              QA-CONSENSUS-041): GoReleaser Config + Docker Build & Push
+                              failed again; NEW step: actions/setup-go@v5 fails
+                              `/bin/sh: 1: version: not found` in all 5 Build matrix jobs;
+                              Postgres Integration succeeded. Real GitHub CI at 1c2cc7b8
+                              is GREEN (run 46201761996, success 2026-11-28T23:28:27Z).
+  ci-act             UNVERIFIED  same act run
+  upgrade            N/A     no release tags in repo
+  docker-deploy      FAIL    rc=1 `docker compose up -d --build` — "Bind for 127.0.0.1:5432
+                              failed: port is already allocated" (dc.log). RECURRENCE of
+                              QA-CONSENSUS-35 on a SECOND host: pre-launch probes were
+                              CLEAN (ss 5432 empty, docker ps empty at 10:07Z); the
+                              occupant appeared mid-battery on the shared host network
+                              namespace — ANY co-tenant grabbing 5432 breaks deploy.
+                              compose.log is 0 bytes while dc.log carries the error (the
+                              cell's log-split gap). Battery still exports no
+                              CONSENSUS_PG_PORT (harness arm = QA-CONSENSUS-36).
+                              FILED AS QA-CONSENSUS-35-R2.
+  ui-probe           INFO    keyless boot refusal (mock env still not exported) —
+                              verbatim recurrence of QA-CONSENSUS-31's mechanism.
+  chaos-disconnect   OK      NETWORK_CUT_APPLIED, suite green under the cut, fails fast
+  chaos-shutdown     FAIL    downstream of the same 5432 collision: UP=1|STOP=0|RESTART=0|
+                              KILL=0|KILLRECOVER=0 (annotated on QA-CONSENSUS-37)
+  chaos-corruption   FAIL    same vacuous "HANG >20s" misclassification as QA-CONSENSUS-31:
+                              corr.log shows clean boot + migrations + admin key, killed by
+                              the cell's 20s wait (annotated on 31)
+  chaos-resource     UNVERIFIED  ulimit -v 3G cap artifact; NOW ATTRIBUTED: cap killed
+                              internal/chronicle TestOpenCodeUpstreamRunnerSelfTest + the
+                              preload.test.mjs async leg (cap 3145728KB effective, parent
+                              unlimited) — the exact package QA-CONSENSUS-9 asked to
+                              identify (annotated on 9)
+  chaos-errorpath    INFO    missing-config probe rc=124 — consistent with QA-CONSENSUS-045
+
+Filing: QA-CONSENSUS-047 (lint gate ambient-toolchain panic), QA-CONSENSUS-35-R2 (5432
+collision recurrence), QA-CONSENSUS-048 (compose_config graded before its tool existed);
+annotations on QA-CONSENSUS-041 / -31 / -9 / -37. No id was reused; ids minted via
+board_next_id.py (QA-CONSENSUS --count 2; --recur QA-CONSENSUS-35).

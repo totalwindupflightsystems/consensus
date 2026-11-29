@@ -1,0 +1,138 @@
+DOCKER_HOST=unix:///run/bunker/6f9183df/docker.sock
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.02kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.26-alpine
+#2 DONE 0.6s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.21
+#3 DONE 0.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/5] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+#5 resolve docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab done
+#5 sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda 3.63MB / 3.63MB 0.1s done
+#5 DONE 0.1s
+
+#6 [builder 1/7] FROM docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#6 resolve docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab done
+#6 sha256:909e815342c1afa6ce5872dd9288edd18c68f719e619aebfd28eb8a1d6444de6 127B / 127B 0.0s done
+#6 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.1s done
+#6 sha256:407d6181972c5c0c17b9ef164cc0e6c659c9a6a57b05347f559decdfc4b9c524 244.48kB / 244.48kB 0.1s done
+#6 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 3.15MB / 67.42MB 0.2s
+#6 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.85MB / 3.85MB 0.2s done
+#6 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17
+#6 ...
+
+#5 [stage-1 1/5] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+#5 extracting sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda 0.2s done
+#5 DONE 0.3s
+
+#6 [builder 1/7] FROM docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#6 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 18.87MB / 67.42MB 0.5s
+#6 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0.3s done
+#6 extracting sha256:407d6181972c5c0c17b9ef164cc0e6c659c9a6a57b05347f559decdfc4b9c524
+#6 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 28.31MB / 67.42MB 0.6s
+#6 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 37.75MB / 67.42MB 0.8s
+#6 extracting sha256:407d6181972c5c0c17b9ef164cc0e6c659c9a6a57b05347f559decdfc4b9c524 0.2s done
+#6 ...
+
+#7 [internal] load build context
+#7 transferring context: 62.52MB 1.0s done
+#7 DONE 1.0s
+
+#6 [builder 1/7] FROM docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#6 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 67.42MB / 67.42MB 1.1s
+#6 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 67.42MB / 67.42MB 1.1s done
+#6 extracting sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21
+#6 ...
+
+#8 [stage-1 2/5] RUN apk add --no-cache ca-certificates curl tzdata
+#8 0.263 fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/APKINDEX.tar.gz
+#8 0.402 fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/community/x86_64/APKINDEX.tar.gz
+#8 0.913 (1/11) Installing ca-certificates (20261020-r0)
+#8 0.927 (2/11) Installing brotli-libs (1.1.1-r0)
+#8 0.937 (3/11) Installing c-ares (1.34.9-r0)
+#8 0.941 (4/11) Installing libunistring (1.2-r0)
+#8 0.953 (5/11) Installing libidn2 (2.3.7-r0)
+#8 0.957 (6/11) Installing nghttp2-libs (1.69.0-r0)
+#8 0.961 (7/11) Installing libpsl (0.21.5-r3)
+#8 0.964 (8/11) Installing zstd-libs (1.6.0-r1)
+#8 0.975 (9/11) Installing libcurl (8.14.1-r3)
+#8 0.990 (10/11) Installing curl (8.14.1-r3)
+#8 0.997 (11/11) Installing tzdata (2026f-r0)
+#8 1.038 Executing busybox-1.37.0-r14.trigger
+#8 1.041 Executing ca-certificates-20261020-r0.trigger
+#8 1.073 OK: 12 MiB in 26 packages
+#8 DONE 1.2s
+
+#9 [stage-1 3/5] RUN adduser -D -h /home/consensus consensus     && mkdir -p /home/consensus/data     && chown -R consensus:consensus /home/consensus/data
+#9 DONE 0.2s
+
+#6 [builder 1/7] FROM docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#6 ...
+
+#10 [stage-1 4/5] WORKDIR /home/consensus
+#10 DONE 0.0s
+
+#6 [builder 1/7] FROM docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#6 extracting sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 3.8s done
+#6 DONE 4.9s
+
+#6 [builder 1/7] FROM docker.io/library/golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#6 extracting sha256:909e815342c1afa6ce5872dd9288edd18c68f719e619aebfd28eb8a1d6444de6 done
+#6 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#6 DONE 4.9s
+
+#11 [builder 2/7] RUN apk add --no-cache ca-certificates git
+#11 0.485 ( 1/12) Installing brotli-libs (1.2.1-r0)
+#11 0.494 ( 2/12) Installing c-ares (1.34.9-r0)
+#11 0.498 ( 3/12) Installing libunistring (1.4.2-r0)
+#11 0.510 ( 4/12) Installing libidn2 (2.3.8-r0)
+#11 0.514 ( 5/12) Installing nghttp2-libs (1.70.0-r0)
+#11 0.517 ( 6/12) Installing libpsl (0.21.5-r3)
+#11 0.519 ( 7/12) Installing zstd-libs (1.6.0-r1)
+#11 0.528 ( 8/12) Installing libcurl (8.23.0-r0)
+#11 0.538 ( 9/12) Installing libexpat (2.11.0-r0)
+#11 0.541 (10/12) Installing pcre2 (10.49-r0)
+#11 0.552 (11/12) Installing git (2.54.1-r0)
+#11 0.632 (12/12) Installing git-init-template (2.54.1-r0)
+#11 0.636 Executing busybox-1.37.0-r31.trigger
+#11 0.640 OK: 20.6 MiB in 29 packages
+#11 DONE 0.7s
+
+#12 [builder 3/7] WORKDIR /src
+#12 DONE 0.0s
+
+#13 [builder 4/7] COPY go.mod go.sum ./
+#13 DONE 0.0s
+
+#14 [builder 5/7] RUN go mod download
+#14 DONE 3.2s
+
+#15 [builder 6/7] COPY . .
+#15 DONE 0.4s
+
+#16 [builder 7/7] RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /bin/consensus ./cmd/consensus
+#16 DONE 41.8s
+
+#17 [stage-1 5/5] COPY --from=builder /bin/consensus /usr/local/bin/consensus
+#17 DONE 0.0s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 0.7s done
+#18 exporting manifest sha256:bed814fba6e27de203a040f24739ebd7bc2bdbd2e44222ecfae686e06f45c0e3 done
+#18 exporting config sha256:1739999aa666de3eaf4202b1c1084ba2c5d9e37d08950b4c542263a886dc90cc done
+#18 exporting attestation manifest sha256:5bedf3e765eb556a5e7c68f7ff44eaefff1d028717ab0732ecc1082046d31190 done
+#18 exporting manifest list sha256:12b14d6e966b7cd55ee86ab8457c5328e6db8fc41ec1350574317a1e337ba637 done
+#18 naming to moby-dangling@sha256:12b14d6e966b7cd55ee86ab8457c5328e6db8fc41ec1350574317a1e337ba637 done
+#18 unpacking to moby-dangling@sha256:12b14d6e966b7cd55ee86ab8457c5328e6db8fc41ec1350574317a1e337ba637
+#18 unpacking to moby-dangling@sha256:12b14d6e966b7cd55ee86ab8457c5328e6db8fc41ec1350574317a1e337ba637 0.3s done
+#18 DONE 1.1s

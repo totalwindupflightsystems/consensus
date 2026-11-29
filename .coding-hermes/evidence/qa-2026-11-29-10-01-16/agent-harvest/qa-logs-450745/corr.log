@@ -1,0 +1,27 @@
+time=2026-11-29T05:32:33.849-05:00 level=INFO msg="consensus: schema migrations applied"
+consensus: first_admin_key created=true key=cs_ak_13a37dcc81356bd8c19339bf1fd7c1f8383d3583f58a73cbb5550a6fd7a6a0b9 key_prefix=cs_ak_13 id=00ff135c-f8d7-41f0-844a-71301dcacf07 created_at=2026-11-29T10:32:33Z expires_at=2027-02-27T10:32:33Z
+consensus: this key expires at 2027-02-27T10:32:33Z (2160h0m0s from now)
+consensus: save this key now; it is stored hashed and will not be printed again
+time=2026-11-29T05:32:33.944-05:00 level=ERROR msg="LLM AUTH FAILED for key ...-key — key invalid or revoked; dead keys mimic product defects (no assistant reply, empty ledger). Fix the key before diagnosing product failures." provider=openai base_url=https://api.openai.com/v1 status=401
+time=2026-11-29T05:32:33.944-05:00 level=INFO msg="tool_executor: started" poll_ms=500 timeout=30s
+time=2026-11-29T05:32:33.944-05:00 level=INFO msg="harness: heartbeat loop started" interval=5s
+time=2026-11-29T05:32:33.944-05:00 level=INFO msg="pprof: debug listener started (loopback only)" addr=127.0.0.1:18090 endpoints="/debug/pprof/, /debug/pprof/heap, /debug/pprof/goroutine?debug=2"
+time=2026-11-29T05:32:33.944-05:00 level=INFO msg="compression: worker started" interval=5s batch_size=5 threshold=0.85
+time=2026-11-29T05:32:33.944-05:00 level=INFO msg="consensus: compression worker enabled" model=text-embedding-3-small interval=5s threshold=0.85
+time=2026-11-29T05:32:33.944-05:00 level=INFO msg="webhook: starting event routing loop" interval=5s
+time=2026-11-29T05:32:33.955-05:00 level=INFO msg="consensus: HITL manager started" expiry_interval=5m
+time=2026-11-29T05:32:33.955-05:00 level=INFO msg="events: SQLite poller started" interval=1s
+time=2026-11-29T05:32:33.955-05:00 level=INFO msg="consensus: SQLite event polling started"
+time=2026-11-29T05:32:33.955-05:00 level=INFO msg="consensus: opencode shim enabled"
+time=2026-11-29T05:32:33.956-05:00 level=INFO msg="consensus: H3 shim enabled"
+time=2026-11-29T05:32:33.956-05:00 level=INFO msg="consensus: starting" addr=127.0.0.1:8090 backend=sqlite
+time=2026-11-29T05:32:33.956-05:00 level=INFO msg="api: starting" addr=127.0.0.1:8090
+time=2026-11-29T05:32:53.784-05:00 level=INFO msg="harness: claim reaper stopped"
+time=2026-11-29T05:32:53.784-05:00 level=INFO msg="compression: worker stopped via context"
+time=2026-11-29T05:32:53.784-05:00 level=INFO msg="tool_executor: context cancelled"
+time=2026-11-29T05:32:53.784-05:00 level=INFO msg="harness: heartbeat loop stopped"
+time=2026-11-29T05:32:53.784-05:00 level=INFO msg="webhook: routing loop stopped"
+time=2026-11-29T05:32:53.784-05:00 level=INFO msg="consensus: shutting down"
+time=2026-11-29T05:32:53.784-05:00 level=INFO msg="api: shutting down"
+time=2026-11-29T05:32:53.784-05:00 level=INFO msg="tool_executor: stopping, draining in-flight..."
+time=2026-11-29T05:32:53.785-05:00 level=INFO msg="tool_executor: stopped" processed=0

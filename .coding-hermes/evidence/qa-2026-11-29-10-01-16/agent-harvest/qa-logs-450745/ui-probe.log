@@ -1,0 +1,2 @@
+consensus: startup failed: LLM API key not configured (set DEEPSEEK_API_KEY, CONSENSUS_API_KEY, or set llm.provider=mock together with the CONSENSUS_MOCK_LLM=1 env var); an empty key silently burns auth-fail iterations before the harness PAUSE
+exit status 1

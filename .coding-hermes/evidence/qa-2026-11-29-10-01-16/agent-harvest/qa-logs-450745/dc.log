@@ -1,0 +1,77 @@
+ Image postgres:16-alpine Pulling 
+ 881fc932939e Pulling fs layer 0B
+ 59b353deb50e Pulling fs layer 0B
+ 98e9a0326760 Pulling fs layer 0B
+ 576cb8ef4643 Pulling fs layer 0B
+ cc382d912eb7 Pulling fs layer 0B
+ 47714f1b82c2 Pulling fs layer 0B
+ 8e5860b895ab Pulling fs layer 0B
+ 6cedc56424d1 Pulling fs layer 0B
+ 7a36a4ed4172 Pulling fs layer 0B
+ b9f6a8f632b2 Pulling fs layer 0B
+ 881fc932939e Already exists 0B
+ 59b353deb50e Download complete 0B
+ cc382d912eb7 Download complete 0B
+ 47714f1b82c2 Download complete 0B
+ 6cedc56424d1 Download complete 0B
+ 98e9a0326760 Download complete 0B
+ 6cedc56424d1 Extracting 1B
+ 576cb8ef4643 Downloading 7.34MB
+ 7a36a4ed4172 Download complete 0B
+ b9f6a8f632b2 Download complete 0B
+ 8e5860b895ab Download complete 0B
+ 6cedc56424d1 Extracting 1B
+ 576cb8ef4643 Downloading 18.87MB
+ 02682a6b40e8 Download complete 0B
+ 59b353deb50e Pull complete 0B
+ cc382d912eb7 Pull complete 0B
+ 6cedc56424d1 Pull complete 0B
+ 7a36a4ed4172 Pull complete 0B
+ 576cb8ef4643 Downloading 30.41MB
+ dada3b93fb98 Download complete 0B
+ 576cb8ef4643 Downloading 41.94MB
+ 576cb8ef4643 Downloading 53.48MB
+ 576cb8ef4643 Downloading 65.01MB
+ 576cb8ef4643 Downloading 76.55MB
+ 576cb8ef4643 Downloading 89.13MB
+ 576cb8ef4643 Downloading 100.7MB
+ 576cb8ef4643 Downloading 111.5MB
+ 576cb8ef4643 Download complete 0B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 3B
+ 576cb8ef4643 Extracting 3B
+ 47714f1b82c2 Pull complete 0B
+ 98e9a0326760 Pull complete 0B
+ b9f6a8f632b2 Pull complete 0B
+ 8e5860b895ab Pull complete 0B
+ 576cb8ef4643 Pull complete 0B
+ Image postgres:16-alpine Pulled 
+ Volume qa-consensus_pgdata Creating 
+ Network qa-consensus_default Creating 
+ Volume qa-consensus_pgdata Created 
+ Network qa-consensus_default Created 
+ Container qa-consensus-postgres-1 Creating 
+ Container qa-consensus-postgres-1 Created 
+ Container qa-consensus-postgres-1 Starting 
+ Container qa-consensus-postgres-1 Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint qa-consensus-postgres-1 (da01e2c9378651c4f63d396c18b5b00e43ae3a41b8b10af65afff507c9115fb8): Bind for 127.0.0.1:5432 failed: port is already allocated 
+Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint qa-consensus-postgres-1 (da01e2c9378651c4f63d396c18b5b00e43ae3a41b8b10af65afff507c9115fb8): Bind for 127.0.0.1:5432 failed: port is already allocated
