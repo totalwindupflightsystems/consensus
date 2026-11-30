@@ -72,8 +72,13 @@ jobs:
         with:
           go-version: "1.26"
 
+      # Reproducible lint toolchain (QA-CONSENSUS-047): analyze with the exact
+      # toolchain go.mod declares (toolchain go1.26.11), never a newer ambient
+      # Go — see the Makefile lint target for the same pin locally.
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v7
+        env:
+          GOTOOLCHAIN: go1.26.11
         with:
           version: v2.15.0
           args: ./...

@@ -114,13 +114,33 @@ fmt-check:
 	fi
 
 # --- Lint ---
+#
+# Reproducible lint toolchain (QA-CONSENSUS-047). golangci-lint v2.15.0 is a
+# standalone analyzer built with go1.26.10; when a NEWER ambient Go toolchain
+# selects the module's sources (GOTOOLCHAIN=auto picks the first Go on PATH),
+# the analyzer panics with "file requires newer Go version" and the gate stops
+# being reproducible. `make lint` therefore always analyzes with the SAME
+# toolchain go.mod declares (toolchain go1.26.11): GOTOOLCHAIN defaults to the
+# version read out of go.mod below, so the gate depends on the declared
+# toolchain and never on whatever Go happens to be installed first on PATH.
+# An explicit GOTOOLCHAIN from the environment still wins (?= does not
+# override an env var) — GOTOOLCHAIN=local make lint is fine when the local Go
+# IS the declared toolchain, and GOTOOLCHAIN=go1.26.11 make lint pins it
+# explicitly. The recipe fails closed if the version cannot be derived, and
+# the contract test in internal/chronicle (TestLintToolchainPin) asserts the
+# derivation stays in sync with go.mod.
+GOTOOLCHAIN ?= $(shell sed -n 's/^toolchain \(go[0-9][0-9.]*\)$$/\1/p' go.mod)
 
 lint:
 	@if ! command -v golangci-lint >/dev/null 2>&1; then \
 		echo "ERROR: golangci-lint is required for make lint; install it from https://golangci-lint.run/docs/welcome/install/" >&2; \
 		exit 1; \
 	fi
-	golangci-lint run $(PKG)
+	@if [ -z "$(GOTOOLCHAIN)" ]; then \
+		echo "ERROR: could not derive the lint toolchain from go.mod (expected a 'toolchain goX.Y.Z' line); refusing to run golangci-lint against an ambient Go version" >&2; \
+		exit 1; \
+	fi
+	GOTOOLCHAIN=$(GOTOOLCHAIN) golangci-lint run $(PKG)
 
 # --- Clean ---
 
