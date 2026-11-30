@@ -25,16 +25,16 @@
   "counts": {
     "declared_paths": 162,
     "declared_operations": 188,
-    "served_route_entries": 196,
-    "covered_operations": 146,
+    "served_route_entries": 197,
+    "covered_operations": 147,
     "narrowed_error_contract_only": 23,
     "narrowed_unexplained": 0,
     "intentional_narrowing": 3,
     "semantic_different": 2,
-    "drift_declared_not_served": 14,
+    "drift_declared_not_served": 13,
     "drift_by_class": {
       "OUTCOME-MISMATCH": 4,
-      "NOT-SERVED": 10
+      "NOT-SERVED": 9
     },
     "drift_served_not_declared": 0,
     "served_drift_by_class": {},
@@ -700,6 +700,16 @@
       "family": "/experimental/*",
       "served_outcome": "200",
       "evidence": "server.go exact /experimental/session registration -> handleExperimentalSession (api_experimental_session.go, ROUTE-ADD-074; source item SHIM-DRIFT-014, operationId experimental.session.list): the exact path had no shim route at all (net/http default 404). The handler validates the declared query parameters against the pinned schema \u2014 a present-but-blank directory/workspace selector, a roots/archived value that is neither boolean true/false nor the declared string-enum form, and a blank or non-numeric start/cursor/limit all answer the declared 400 BadRequestError (kind Query; search is free-form and never refused) \u2014 then READS the runtime's real sessions store: an unreadable store answers the declared 400 BadRequestError because the operation declares no 5xx arm (the handleApiSessionList convention, answered through this operation's declared arm). The declared 200 GlobalSession[] answers the empty, non-null array: no sessions row can be truthfully reshaped into a GlobalSession (required id must match ^ses while sessions.id is a native UUID; slug, projectID, directory, title, version and time.updated have no truthful counterparts \u2014 the ROUTE-ADD-037 v2.session.list reshape-refusal precedent). Non-GET keeps the sibling METHOD_NOT_ALLOWED 405 envelope. Exact registration only: /experimental/session/{sessionID}/background keeps its own row and deeper sub-paths keep the net/http default 404. Test: api_experimental_session_test.go.\n"
+    },
+    {
+      "path": "/experimental/session/{sessionID}/background",
+      "method": "POST",
+      "operationId": "experimental.session.background",
+      "tags": "experimental",
+      "declared_responses": "200,400",
+      "family": "/experimental/*",
+      "served_outcome": "200",
+      "evidence": "server.go exact /experimental/session/{sessionID}/background registration -> handleExperimentalSessionBackground (api_experimental_session_background.go, ROUTE-ADD-075; source item SHIM-DRIFT-072 in the board row's citation \u2014 positional id SHIM-DRIFT-002 in the pre-change artifact; operationId experimental.session.background): the exact path had no shim route at all (net/http default 404). The handler validates the declared optional directory/workspace selectors (a present-but-blank value answers the declared 400 BadRequestError, kind Query, before any store read), requires a non-blank sessionID (declared InvalidRequestError, kind Path), and READS the runtime's real sessions store: an unreadable store and a sessionID this instance does not hold both answer the declared 400 InvalidRequestError because the operation declares no 5xx and no 404 arm (absence is never claimed from a store that could not be read, and a missing session is never reported as success). A held session answers the declared 200 with the truthful boolean false: this runtime queues sub-agent spawns as asynchronous task rows (SPEC-004; the experimental.capabilities backgroundSubagents build fact), so no synchronous subagent exists to detach and none was backgrounded. Non-POST keeps the sibling METHOD_NOT_ALLOWED 405 envelope. Test: api_experimental_session_background_test.go.\n"
     },
     {
       "path": "/experimental/tool",
@@ -1887,17 +1897,6 @@
       "id": "SHIM-DRIFT-001"
     },
     {
-      "path": "/experimental/session/{sessionID}/background",
-      "method": "POST",
-      "operationId": "experimental.session.background",
-      "tags": "experimental",
-      "declared_responses": "200,400",
-      "family": "/experimental/*",
-      "class": "NOT-SERVED",
-      "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-002"
-    },
-    {
       "path": "/experimental/workspace/adapter",
       "method": "GET",
       "operationId": "experimental.workspace.adapter.list",
@@ -1906,7 +1905,7 @@
       "family": "/experimental/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-003"
+      "id": "SHIM-DRIFT-002"
     },
     {
       "path": "/experimental/workspace/status",
@@ -1917,7 +1916,7 @@
       "family": "/experimental/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-004"
+      "id": "SHIM-DRIFT-003"
     },
     {
       "path": "/experimental/workspace/sync-list",
@@ -1928,7 +1927,7 @@
       "family": "/experimental/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-005"
+      "id": "SHIM-DRIFT-004"
     },
     {
       "path": "/experimental/workspace/warp",
@@ -1939,7 +1938,7 @@
       "family": "/experimental/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-006"
+      "id": "SHIM-DRIFT-005"
     },
     {
       "path": "/experimental/workspace/{id}",
@@ -1950,7 +1949,7 @@
       "family": "/experimental/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-007"
+      "id": "SHIM-DRIFT-006"
     },
     {
       "path": "/formatter",
@@ -1961,7 +1960,7 @@
       "family": "/formatter",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-008"
+      "id": "SHIM-DRIFT-007"
     },
     {
       "path": "/global/upgrade",
@@ -1972,7 +1971,7 @@
       "family": "/global/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-009"
+      "id": "SHIM-DRIFT-008"
     },
     {
       "path": "/provider/{providerID}/oauth/authorize",
@@ -1983,7 +1982,7 @@
       "family": "/provider/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-010"
+      "id": "SHIM-DRIFT-009"
     },
     {
       "path": "/session/{sessionID}/fork",
@@ -1996,7 +1995,7 @@
       "evidence": "server.go:900 stub list",
       "class": "OUTCOME-MISMATCH",
       "detail": "declared 200,400,404, served 501",
-      "id": "SHIM-DRIFT-011"
+      "id": "SHIM-DRIFT-010"
     },
     {
       "path": "/session/{sessionID}/init",
@@ -2009,7 +2008,7 @@
       "evidence": "server.go:900 stub list",
       "class": "OUTCOME-MISMATCH",
       "detail": "declared 200,400,404, served 501",
-      "id": "SHIM-DRIFT-012"
+      "id": "SHIM-DRIFT-011"
     },
     {
       "path": "/sync/steal",
@@ -2020,7 +2019,7 @@
       "family": "/sync/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-013"
+      "id": "SHIM-DRIFT-012"
     },
     {
       "path": "/tui/submit-prompt",
@@ -2033,7 +2032,7 @@
       "evidence": "server.go:209 handleTUI",
       "class": "OUTCOME-MISMATCH",
       "detail": "declared 200,400, served 501",
-      "id": "SHIM-DRIFT-014"
+      "id": "SHIM-DRIFT-013"
     }
   ],
   "drift_served_not_declared": [],

@@ -728,10 +728,18 @@ func NewServer(dbase db.DB, adminKey string, eventBus EventBus, svc Service, opt
 	// operation". Serve the declared operation. A parent chi mount already
 	// reaches this subtree through the /experimental/* MountPatterns entry, so
 	// only the exact mux path was missing; the registration stays exact (no
-	// /experimental/session catch-all), so the declared sibling
-	// /experimental/session/{sessionID}/background and deeper sub-paths keep
-	// their own contract rows (or the default 404) until they land.
+	// /experimental/session catch-all), so deeper sub-paths keep the net/http
+	// default 404 and the declared background sibling below keeps its own
+	// registration.
 	mux.HandleFunc("/experimental/session", s.handleExperimentalSession)
+	// ROUTE-ADD-075 / SHIM-DRIFT-072: the declared sub-path
+	// /experimental/session/{sessionID}/background had no shim route at all, so
+	// POST fell through to net/http's default 404 — the drift row's NOT-SERVED
+	// class. Serve the declared experimental.session.background operation on
+	// its own EXACT three-segment pattern (never an /experimental/session
+	// catch-all), so the sibling list route above keeps its handler and deeper
+	// sub-paths keep the net/http default 404.
+	mux.HandleFunc("/experimental/session/{sessionID}/background", s.handleExperimentalSessionBackground)
 	// ROUTE-ADD-065 / SHIM-DRIFT-062: the exact /experimental/console path was
 	// never registered, so GET /experimental/console fell through to net/http's
 	// default 404 — the drift row's NOT-SERVED class, indistinguishable from
