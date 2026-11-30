@@ -25,16 +25,16 @@
   "counts": {
     "declared_paths": 162,
     "declared_operations": 188,
-    "served_route_entries": 194,
-    "covered_operations": 144,
+    "served_route_entries": 195,
+    "covered_operations": 145,
     "narrowed_error_contract_only": 23,
     "narrowed_unexplained": 0,
     "intentional_narrowing": 3,
     "semantic_different": 2,
-    "drift_declared_not_served": 16,
+    "drift_declared_not_served": 15,
     "drift_by_class": {
       "OUTCOME-MISMATCH": 4,
-      "NOT-SERVED": 12
+      "NOT-SERVED": 11
     },
     "drift_served_not_declared": 0,
     "served_drift_by_class": {},
@@ -680,6 +680,16 @@
       "family": "/experimental/*",
       "served_outcome": "204",
       "evidence": "server.go exact mux registration -> handleExperimentalProjectCopyRefresh (api_project_copy_refresh.go, ROUTE-ADD-072; source item SHIM-DRIFT-004 in this artifact \u2014 the board row cited SHIM-DRIFT-069, a positional id from the 2026-09-29 baseline report): declared responses 204 No Content, 400 ProjectCopyError | InvalidRequestError; the operation declares NO requestBody \u2014 only the required plain-string {projectID} path segment (no pattern) and the optional deepObject location selector (directory, workspace, additionalProperties:false). Served arms: the declared 204 with an empty body for every well-formed request \u2014 the idempotent no-op of the sibling DELETE (the ROUTE-ADD-025 saved-permission removal rule): this runtime keeps NO project-copy registry (nothing in internal/db or the migration set records a copied project), so no projectID addresses a held copy, there is nothing to re-validate, and the 204 fabricates neither a stored copy nor a refresh claim about one; the operation declares NO 404 arm, so an id this runtime does not hold is never answered with an undeclared code, and upstream's registry-dependent error arms (an unknown id, a vanished directory) have no reachable input because no id resolves to a held copy. The declared 400 arm answers real malformed input, emitted as the InvalidRequestError arm ({_tag, message, kind, field}) of the operation's declared anyOf: a present-but-blank {projectID} (kind Path, the sibling DELETE validation unchanged) and a malformed deepObject location selector (kind Query \u2014 unknown selector key, present-but-blank value, or an out-of-shape workspace value; the shared apiV2LocationSelector verdict, the same declared selector the sibling create/remove operations carry). The document declares no requestBody, so a request body is not input this contract defines and is neither read nor refused (the /global/dispose and session.active rule). Auth is the standard api-key wall (/experimental/* is not a stub path); unauthenticated POST answers the v2 UnauthorizedError 401 through the <non-empty-id>/copy/refresh shape rule in isV2EnvelopeRoutePath, because v2.projectCopy.refresh is a v2.* operation; undeclared methods answer the sibling METHOD_NOT_ALLOWED 405 envelope. Exact declared path only \u2014 no /experimental/project/* catch-all: the remaining declared /copy sibling (experimental.projectCopy.generateName) and every undeclared shape keep the net/http default 404 their own contract rows are filed against, and the sibling DELETE keeps its declared 204 no-op byte-for-byte (the ROUTE-ADD-070 real-create / no-op-remove asymmetry note applies unchanged: refresh stays a no-op even though the sibling POST performs REAL git-worktree creates, because the runtime records no copy registry to re-validate). The sibling rows' historical parenthetical that /copy/refresh kept the default 404 describes their landing state and is superseded by this row (a fresh comparison run moves covered_operations 141 -> 142, drift_declared_not_served 19 -> 18, NOT-SERVED 15 -> 14 and served_route_entries 191 -> 192)"
+    },
+    {
+      "path": "/experimental/resource",
+      "method": "GET",
+      "operationId": "experimental.resource.list",
+      "tags": "experimental",
+      "declared_responses": "200,400",
+      "family": "/experimental/*",
+      "served_outcome": "200",
+      "evidence": "server.go exact /experimental/resource registration to handleExperimentalResource (api_experimental_resource.go, ROUTE-ADD-073; operationId experimental.resource.list): the declared 200 is a JSON OBJECT mapping resource names to McpResource \u2014 \"all available MCP resources from connected servers\". This runtime operates no MCP client connections (the shim's /mcp endpoint is the server side of the protocol, internal/mcp via SetMCPHandler, and internal/db keeps no McpResource store), so the object is truthfully empty \u2014 an entry would assert a connected MCP server that does not exist (the ROUTE-ADD-076 workspace-list truthfulness precedent, object-shaped). Present-but-blank directory/workspace selectors answer the declared 400 BadRequestError; undeclared methods answer 405 METHOD_NOT_ALLOWED; the exact registration does not claim resource siblings. Test: api_experimental_resource_test.go\n"
     },
     {
       "path": "/experimental/tool",
@@ -1867,17 +1877,6 @@
       "id": "SHIM-DRIFT-001"
     },
     {
-      "path": "/experimental/resource",
-      "method": "GET",
-      "operationId": "experimental.resource.list",
-      "tags": "experimental",
-      "declared_responses": "200,400",
-      "family": "/experimental/*",
-      "class": "NOT-SERVED",
-      "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-002"
-    },
-    {
       "path": "/experimental/session",
       "method": "GET",
       "operationId": "experimental.session.list",
@@ -1886,7 +1885,7 @@
       "family": "/experimental/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-003"
+      "id": "SHIM-DRIFT-002"
     },
     {
       "path": "/experimental/session/{sessionID}/background",
@@ -1897,7 +1896,7 @@
       "family": "/experimental/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-004"
+      "id": "SHIM-DRIFT-003"
     },
     {
       "path": "/experimental/workspace/adapter",
@@ -1908,7 +1907,7 @@
       "family": "/experimental/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-005"
+      "id": "SHIM-DRIFT-004"
     },
     {
       "path": "/experimental/workspace/status",
@@ -1919,7 +1918,7 @@
       "family": "/experimental/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-006"
+      "id": "SHIM-DRIFT-005"
     },
     {
       "path": "/experimental/workspace/sync-list",
@@ -1930,7 +1929,7 @@
       "family": "/experimental/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-007"
+      "id": "SHIM-DRIFT-006"
     },
     {
       "path": "/experimental/workspace/warp",
@@ -1941,7 +1940,7 @@
       "family": "/experimental/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-008"
+      "id": "SHIM-DRIFT-007"
     },
     {
       "path": "/experimental/workspace/{id}",
@@ -1952,7 +1951,7 @@
       "family": "/experimental/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-009"
+      "id": "SHIM-DRIFT-008"
     },
     {
       "path": "/formatter",
@@ -1963,7 +1962,7 @@
       "family": "/formatter",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-010"
+      "id": "SHIM-DRIFT-009"
     },
     {
       "path": "/global/upgrade",
@@ -1974,7 +1973,7 @@
       "family": "/global/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-011"
+      "id": "SHIM-DRIFT-010"
     },
     {
       "path": "/provider/{providerID}/oauth/authorize",
@@ -1985,7 +1984,7 @@
       "family": "/provider/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-012"
+      "id": "SHIM-DRIFT-011"
     },
     {
       "path": "/session/{sessionID}/fork",
@@ -1998,7 +1997,7 @@
       "evidence": "server.go:900 stub list",
       "class": "OUTCOME-MISMATCH",
       "detail": "declared 200,400,404, served 501",
-      "id": "SHIM-DRIFT-013"
+      "id": "SHIM-DRIFT-012"
     },
     {
       "path": "/session/{sessionID}/init",
@@ -2011,7 +2010,7 @@
       "evidence": "server.go:900 stub list",
       "class": "OUTCOME-MISMATCH",
       "detail": "declared 200,400,404, served 501",
-      "id": "SHIM-DRIFT-014"
+      "id": "SHIM-DRIFT-013"
     },
     {
       "path": "/sync/steal",
@@ -2022,7 +2021,7 @@
       "family": "/sync/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-015"
+      "id": "SHIM-DRIFT-014"
     },
     {
       "path": "/tui/submit-prompt",
@@ -2035,7 +2034,7 @@
       "evidence": "server.go:209 handleTUI",
       "class": "OUTCOME-MISMATCH",
       "detail": "declared 200,400, served 501",
-      "id": "SHIM-DRIFT-016"
+      "id": "SHIM-DRIFT-015"
     }
   ],
   "drift_served_not_declared": [],
