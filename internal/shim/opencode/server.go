@@ -860,21 +860,16 @@ func NewServer(dbase db.DB, adminKey string, eventBus EventBus, svc Service, opt
 	// shape (/experimental/* is already a chi MountPattern, so a parent mount
 	// reaches it); never an /experimental/project/* catch-all, so the sibling
 	// declared /copy paths (v2.projectCopy.create, experimental.projectCopy
-	// .generateName, v2.projectCopy.refresh) keep the drift class their own
-	// contract rows are filed against. ROUTE-ADD-070 served the POST arm on
-	// this exact path, ROUTE-ADD-071 served the sibling .generateName path
-	// (registered just below), and v2.projectCopy.refresh still owns its own
-	// drift row.
+	// .generateName, v2.projectCopy.refresh) keep the answers their own
+	// contract rows own: the sibling POST on this same exact path is served by
+	// this handler's dispatch (ROUTE-ADD-070), /copy/generate-name by its own
+	// exact registration (ROUTE-ADD-071), and /copy/refresh by its own exact
+	// registration (ROUTE-ADD-072). Registration stays EXACT (no
+	// /experimental/project/* catch-all): undeclared shapes keep the net/http
+	// default 404 their own contract rows are filed against.
 	mux.HandleFunc("/experimental/project/{projectID}/copy", s.handleExperimentalProjectCopyRemove)
-	// ROUTE-ADD-071 / source item SHIM-DRIFT-002: the declared
-	// experimental.projectCopy.generateName operation (POST
-	// /experimental/project/{projectID}/copy/generate-name) had no shim route at
-	// all, so every request on that exact path fell through to net/http's
-	// default 404 — the artifact's NOT-SERVED class. Registration stays EXACT
-	// (no /experimental/project/* catch-all): the sibling /copy paths keep the
-	// contract rows that own them, and the deeper /copy/* shapes keep the
-	// default 404 they are classified with.
 	mux.HandleFunc("/experimental/project/{projectID}/copy/generate-name", s.handleExperimentalProjectCopyGenerateName)
+	mux.HandleFunc("/experimental/project/{projectID}/copy/refresh", s.handleExperimentalProjectCopyRefresh)
 	// ROUTE-ADD-086 / source item SHIM-DRIFT-083: the exact
 	// /experimental/worktree/reset path had no shim route at all, so POST
 	// (upstream worktree.reset) fell through to net/http's default 404 — the
@@ -1309,6 +1304,16 @@ func isV2EnvelopeRoutePath(path string) bool {
 	// other /experimental/* path keeps the shim's own envelope.
 	if rest, ok := strings.CutPrefix(path, "/experimental/project/"); ok {
 		if id, ok := strings.CutSuffix(rest, "/copy"); ok {
+			return id != "" && !strings.Contains(id, "/")
+		}
+		// ROUTE-ADD-072: the declared v2.projectCopy.refresh path
+		// (POST /experimental/project/{projectID}/copy/refresh) is a v2.*
+		// operation like its copy siblings, so its unauthenticated answer is
+		// the v2 UnauthorizedError envelope too. The rule admits only the
+		// concrete <non-empty-id>/copy/refresh shape; a blank id, deeper
+		// shapes and every other /experimental/* path keep the shim's own
+		// envelope.
+		if id, ok := strings.CutSuffix(rest, "/copy/refresh"); ok {
 			return id != "" && !strings.Contains(id, "/")
 		}
 	}

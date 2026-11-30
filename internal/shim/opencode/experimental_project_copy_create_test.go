@@ -362,11 +362,10 @@ func TestExperimentalProjectCopyCreateSiblingDeleteUntouched(t *testing.T) {
 }
 
 // TestExperimentalProjectCopyCreateNoCatchAll pins the exact-path
-// registration: /copy/refresh, /copyx and deeper shapes keep the net/http
-// default 404 they are classified with, and undeclared methods on the exact
-// path keep the 405 sibling envelope. /copy/generate-name left this list in
-// ROUTE-ADD-071 — it is now served by its own exact contract row, so POST there
-// answers that handler (asserted below) instead of a default 404.
+// registration: /copyx and deeper shapes keep the net/http default 404 they
+// are classified with; the /copy/generate-name and /copy/refresh siblings are
+// served by their own exact registrations (ROUTE-ADD-071, ROUTE-ADD-072), and
+// undeclared methods on the exact path keep the 405 sibling envelope.
 func TestExperimentalProjectCopyCreateNoCatchAll(t *testing.T) {
 	s := NewServer(&mockDB{}, "test-key", nil, nil)
 	s.skipAuth = true

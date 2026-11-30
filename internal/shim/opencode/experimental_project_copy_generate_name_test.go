@@ -271,10 +271,10 @@ func TestExperimentalProjectCopyGenerateNameNoCatchAll(t *testing.T) {
 		t.Errorf("sibling DELETE /copy: got %d, want the declared 204. Body: %s", status, body)
 	}
 
-	// Declared siblings that own their own (still NOT-SERVED) contract rows and
-	// undeclared shapes keep the default 404.
+	// Undeclared shapes keep the default 404 (the declared /copy/refresh
+	// sibling is served by its own exact registration since ROUTE-ADD-072 and
+	// asserted in its own test).
 	for _, path := range []string{
-		"/experimental/project/prj-copy-0001/copy/refresh",
 		"/experimental/project/prj-copy-0001/copy/generate-name/deeper",
 		"/experimental/project/prj-copy-0001/copyx",
 	} {
