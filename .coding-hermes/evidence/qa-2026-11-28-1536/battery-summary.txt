@@ -18,7 +18,9 @@ Cycle 1 — agent 1a3cf015 @ bunker-mvp, evidence sha256 9b5d6245248c67c1e36ecf9
   upgrade            N/A   no release tags in repo
   docker-deploy      SKIPPED  safety gate (compose lifecycle not opted in — my launch env)
   ui-probe           INFO  go-native start: "startup failed: LLM API key not configured" (see QA-CONSENSUS-31)
-  chaos-disconnect   OK    NETWORK_CUT_APPLIED, suite green under the cut
+  chaos-disconnect   FAIL  NETWORK_CUT_APPLIED, but the suite is RED under the cut: failing
+                            package internal/llm, failing test TestLLMClient_FastFailOnInvalidKey,
+                            suite rc=1 (disc-disconnect-c1.log lines 75-79; see CORRECTION below)
   chaos-shutdown     SKIPPED  safety gate (same launch env as docker-deploy)
   chaos-corruption   FAIL  "next start HANGS (>20s) after truncating ./.coding-hermes/board/board.db
                             (not referenced by any source file)" — the run's own corr.log shows a clean
@@ -46,3 +48,32 @@ neither 1a3cf015 nor 72fb72aa, and host port 5432 is free again after teardown.
 
 Neither agent's evidence source is the checked-in suite: the cells ran the deployed driver on a
 fresh clone on a clean host (2 agents on the host, load 0.2 at launch, 53% root disk).
+
+=======================================================================================
+CORRECTION (2026-11-30, QA-CONSENSUS-046) — chaos-disconnect verdict above was FALSE GREEN
+=======================================================================================
+The cycle-1 chaos-disconnect line originally read "OK — NETWORK_CUT_APPLIED, suite green
+under the cut". That was wrong: the battery driver's grading ladder treated the suite's
+non-zero exit (rc=1) as the "fails fast on disconnect" success arm, but the preserved cell
+log disc-disconnect-c1.log (line 1 NETWORK_CUT_APPLIED, lines 75-79, final line FAIL)
+shows the go suite FAILED under the cut:
+
+  --- FAIL: TestLLMClient_FastFailOnInvalidKey (7.01s)
+  FAIL    github.com/wojons/consensus/internal/llm    7.311s
+  (final line: FAIL)
+
+Corrected verdict: FAIL — failing package internal/llm, failing test
+TestLLMClient_FastFailOnInvalidKey, suite rc=1. Cycle 2 recorded the same false OK
+(cycle2-agent-evidence.jsonl line 20, "Same verdicts as cycle 1 for every shared cell")
+and is covered by this correction; both evidence rows are preserved unedited.
+
+The driver defect is fixed in ~/.hermes/scripts/bunker-qa.sh (fleet-shared script, outside
+this repo): the chaos-disconnect final grading arm no longer grades a non-zero suite exit
+as OK; it grades FAIL with the failing package, failing test, and suite rc extracted from
+the log, and OK is never emitted for the disconnect cut (rc=0 stays INFO "passes with
+network cut (no network dep)"). The original OK grading above is preserved in this file's
+git history; this correction was applied by QA-CONSENSUS-046 (worktree
+consensus-QA-CONSENSUS-046). The grading fix was demonstrated by feeding the preserved
+disc-disconnect-c1.log through the fixed grading path: it now grades FAIL with
+package=github.com/wojons/consensus/internal/llm, test=TestLLMClient_FastFailOnInvalidKey,
+rc=1 (see docs/testing/qa-046-chaos-disconnect-grading.md).
