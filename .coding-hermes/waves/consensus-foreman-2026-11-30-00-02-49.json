@@ -1,0 +1,11 @@
+{
+  "tick": "consensus-foreman-2026-11-30-00-02-49",
+  "wave_type": "parallel",
+  "budget": 2,
+  "base": "63aca729c63ca90079a04d27bcad46d9776f1388",
+  "cos_ruling": "CHANGES",
+  "rows": [
+    {"id":"QA-CONSENSUS-045","worktree":"/home/kara/worktrees/consensus-QA-CONSENSUS-045-20261130","branch":"wt/QA-CONSENSUS-045-20261130","base_sha":"63aca729c63ca90079a04d27bcad46d9776f1388","model":"glm-5.3-flash","provider":"opencode-go-2","status":"ready-to-dispatch"},
+    {"id":"QA-CONSENSUS-047","worktree":"/home/kara/worktrees/consensus-QA-CONSENSUS-047-20261130","branch":"wt/QA-CONSENSUS-047-20261130","base_sha":"63aca729c63ca90079a04d27bcad46d9776f1388","model":"glm-5.3-flash","provider":"opencode-go-2","status":"ready-to-dispatch"}
+  ]
+}
