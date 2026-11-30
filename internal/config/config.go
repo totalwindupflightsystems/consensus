@@ -222,7 +222,16 @@ func Defaults() Config {
 		LLM: LLMConfig{
 			Provider:  "openai",
 			MaxOutput: 16384,
-			APIKey:    "test-key", // DF-CONSENSUS-58: non-empty so tests reach compression/hostname paths
+			// QA-CONSENSUS-045: the compiled default key is EMPTY. The
+			// previous "test-key" dummy satisfied ApplyStartupValidations'
+			// non-empty predicate (DF-CONSENSUS-58), so a first run with no
+			// config file and no env key booted a dead server — migrations
+			// applied, admin key minted, every LLM call 401s — instead of
+			// failing fast. Keyless operation stays available through the
+			// documented mock path (llm.provider=mock + CONSENSUS_MOCK_LLM=1),
+			// and every env key (DEEPSEEK_API_KEY, CONSENSUS_API_KEY,
+			// OPENAI_API_KEY, ...) overrides the empty default as before.
+			APIKey: "",
 		},
 		Harness: HarnessConfig{
 			HeartbeatIntervalSec: 5,
