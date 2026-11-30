@@ -1388,6 +1388,33 @@ routes:
       keeps its own row and deeper sub-paths keep the net/http default 404.
       Test: api_experimental_session_test.go.
 
+  - path: /experimental/session/{sessionID}/background
+    method: POST
+    outcome: 200
+    auth: api-key
+    other_methods_outcome: method-missing
+    evidence: >
+      server.go exact /experimental/session/{sessionID}/background
+      registration -> handleExperimentalSessionBackground
+      (api_experimental_session_background.go, ROUTE-ADD-075; source item
+      SHIM-DRIFT-072 in the board row's citation — positional id SHIM-DRIFT-002
+      in the pre-change artifact; operationId experimental.session.background):
+      the exact path had no shim route at all (net/http default 404). The
+      handler validates the declared optional directory/workspace selectors (a
+      present-but-blank value answers the declared 400 BadRequestError, kind
+      Query, before any store read), requires a non-blank sessionID (declared
+      InvalidRequestError, kind Path), and READS the runtime's real sessions
+      store: an unreadable store and a sessionID this instance does not hold
+      both answer the declared 400 InvalidRequestError because the operation
+      declares no 5xx and no 404 arm (absence is never claimed from a store
+      that could not be read, and a missing session is never reported as
+      success). A held session answers the declared 200 with the truthful
+      boolean false: this runtime queues sub-agent spawns as asynchronous task
+      rows (SPEC-004; the experimental.capabilities backgroundSubagents build
+      fact), so no synchronous subagent exists to detach and none was
+      backgrounded. Non-POST keeps the sibling METHOD_NOT_ALLOWED 405 envelope.
+      Test: api_experimental_session_background_test.go.
+
   # ── Experimental worktree ──
   - path: /experimental/worktree
     method: GET
