@@ -196,6 +196,52 @@ func TestApplyStartupValidations_KeylessHintNamesBothMockTokens(t *testing.T) {
 	}
 }
 
+// QA-CONSENSUS-045: Defaults() itself — the exact configuration a first run
+// with NO config file and NO env key serves with — must be refused by
+// ApplyStartupValidations, not just a hand-emptied or ${...}-shaped key. The
+// compiled default therefore carries NO API key: an earlier "test-key" dummy
+// satisfied the non-empty predicate and booted a dead server (migrations
+// applied, admin key minted, every LLM call 401s) instead of failing fast,
+// and this test fails loudly if that dummy is ever reintroduced.
+func TestApplyStartupValidations_RefusesDefaultKeylessConfig(t *testing.T) {
+	cfg := Defaults()
+	if cfg.LLM.APIKey != "" {
+		t.Fatalf("Defaults() LLM.APIKey = %q, want empty — a compiled-in key satisfies the DF-CONSENSUS-58 fail-fast predicate and boots a dead server (QA-CONSENSUS-045)", cfg.LLM.APIKey)
+	}
+
+	_, err := cfg.ApplyStartupValidations()
+	if err == nil {
+		t.Fatal("expected ApplyStartupValidations to refuse the compiled default configuration (non-mock provider, no key), got nil error")
+	}
+	if !strings.Contains(err.Error(), "LLM API key not configured") {
+		t.Fatalf("expected the 'LLM API key not configured' refusal, got: %v", err)
+	}
+}
+
+// QA-CONSENSUS-045 complementary pin: the no-config first run still boots when
+// a key arrives through the documented env path — the empty compiled default
+// must not change which environment variables are honored (DEEPSEEK_API_KEY
+// resolves against the defaults chain exactly as before).
+func TestLoadNoConfigEnvKeyPassesStartupValidation(t *testing.T) {
+	hermeticEnv(t)
+	t.Chdir(t.TempDir()) // no ./consensus.yaml in cwd
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("DEEPSEEK_API_KEY", "sk-env-test")
+
+	cfg, err := Load()
+	if err != nil {
+		t.Fatalf("Load with no discoverable config file: %v", err)
+	}
+	if cfg.LLM.APIKey != "sk-env-test" {
+		t.Fatalf("LLM.APIKey = %q, want the DEEPSEEK_API_KEY value (env key must override the empty default)", cfg.LLM.APIKey)
+	}
+	warns, err := cfg.ApplyStartupValidations()
+	if err != nil {
+		t.Fatalf("env-key no-config boot must pass startup validation, got: %v", err)
+	}
+	_ = warns
+}
+
 // DF-CONSENSUS-58/109: mock provider with no key must NOT error.
 // Non-mock providers return an error (not a warning) for empty keys.
 func TestApplyStartupValidations_MockProviderNoKeyNoError(t *testing.T) {
@@ -262,6 +308,7 @@ func TestApplyStartupValidations_DeepSeekDisablesCompression(t *testing.T) {
 
 func TestApplyStartupValidations_NonDeepSeekKeepsCompression(t *testing.T) {
 	cfg := Defaults()
+	cfg.LLM.APIKey = "sk-test-key" // silence the unrelated C-GAP-003 key refusal (QA-CONSENSUS-045: the compiled default is keyless)
 	cfg.LLM.BaseURL = "https://api.openai.com/v1"
 	cfg.Compression.Enabled = true
 
@@ -277,6 +324,7 @@ func TestApplyStartupValidations_NonDeepSeekKeepsCompression(t *testing.T) {
 
 func TestApplyStartupValidations_NoBaseURLKeepsCompression(t *testing.T) {
 	cfg := Defaults()
+	cfg.LLM.APIKey = "sk-test-key" // silence the unrelated C-GAP-003 key refusal (QA-CONSENSUS-045: the compiled default is keyless)
 	cfg.LLM.BaseURL = ""
 	cfg.Compression.Enabled = true
 

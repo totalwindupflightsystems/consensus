@@ -228,6 +228,46 @@ func TestStartupValidationRefusesMissingLLMKey(t *testing.T) {
 		}
 	})
 
+	t.Run("no config file and no key: compiled defaults fail fast", func(t *testing.T) {
+		// QA-CONSENSUS-045: the exact first-run shape — no config file
+		// anywhere on the discovery chain, no env key — must hit the same
+		// DF-CONSENSUS-58 refusal instead of booting a dead server. The
+		// compiled Defaults() used to ship a non-empty "test-key" dummy that
+		// satisfied the validation predicate and bypassed the fail-fast on
+		// precisely this path.
+		clearLLMEnv(t)
+		t.Chdir(t.TempDir()) // no ./consensus.yaml in cwd
+		t.Setenv("HOME", t.TempDir())
+
+		cfg, err := config.Load()
+		if err != nil {
+			t.Fatalf("config.Load: %v", err)
+		}
+		if _, err := cfg.ApplyStartupValidations(); err == nil {
+			t.Fatal("expected startup refusal for the compiled default configuration (no config file, no key), got nil error")
+		} else if !strings.Contains(err.Error(), "LLM API key not configured") {
+			t.Fatalf("expected the 'LLM API key not configured' refusal, got: %v", err)
+		}
+	})
+
+	t.Run("env key with no config file keeps startup valid", func(t *testing.T) {
+		// The refusal must not fire when a key IS configured: the documented
+		// env-only path (no config file, DEEPSEEK_API_KEY exported) resolves
+		// against the compiled defaults exactly as before QA-CONSENSUS-045.
+		clearLLMEnv(t)
+		t.Chdir(t.TempDir())
+		t.Setenv("HOME", t.TempDir())
+		t.Setenv("DEEPSEEK_API_KEY", "sk-ds-env")
+
+		cfg, err := config.Load()
+		if err != nil {
+			t.Fatalf("config.Load: %v", err)
+		}
+		if _, err := cfg.ApplyStartupValidations(); err != nil {
+			t.Fatalf("env-key no-config boot must not trip startup refusal, got: %v", err)
+		}
+	})
+
 	t.Run("configured key keeps startup valid", func(t *testing.T) {
 		clearLLMEnv(t)
 		t.Setenv("CONSENSUS_CONFIG", writeShippedLikeConfig(t))
