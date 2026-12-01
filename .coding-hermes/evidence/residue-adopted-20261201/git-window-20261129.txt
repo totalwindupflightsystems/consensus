@@ -1,0 +1,79 @@
+1c2cc7b8 2026-11-28T18:28:08-05:00 board(consensus): close INT-CI-016 with verified judge evidence
+9898ff76 2026-11-28T17:56:19-05:00 board(consensus): record INT-CI-016 worker closeout pending judge evidence
+b0982371 2026-11-28T17:50:23-05:00 Merge branch 'wt/INT-CI-016-R2'
+fc640e73 2026-11-28T17:44:31-05:00 fix(tests): fail-fast attributed pause verdicts + converged smoke fixture. Addresses INT-CI-016.
+5f160c8f 2026-11-28T13:23:09-05:00 qa(consensus): file QA-CONSENSUS-046 — chaos-disconnect graded OK over a red suite
+8bc34b64 2026-11-28T13:14:54-05:00 qa: clean-machine battery at 8dc7d358 — file first-run no-config defect (QA-CONSENSUS-045)
+8dc7d358 2026-11-28T11:01:18-05:00 foreman: record INT-CI-016 failed worker dispatch
+cc741371 2026-11-28T10:15:58-05:00 PM: repair INT-CI-016 acceptance criteria so the canonical field is executable and gate-valid. The report path is tracked by glob rather than naming an absent file; added explicit three-run, timestamp, attribution, zero-test, and no-unattributed-timeout requirements. Audit before write: acceptance_gate.py validate -> PASS; post-write audit -> 62 open rows, 0 failing, 62 passing. Ready changed 51/61 to 52/62 because this row now passes the acceptance gate; no product code changed. local gate: PASS (acceptance_gate.py audit /home/kara/totalwindupflightsystems/consensus); remote CI: absent for this board-only PM repair.
+9196caf4 2026-11-28T10:08:48-05:00 board(consensus): file SCN-CONSENSUS-027 (s5 memory-commit quoting defect)
+4478935c 2026-11-28T10:08:06-05:00 board(consensus): record SCN-CONSENSUS-025 worker landing and open AC gap
+afd37ab3 2026-11-28T09:55:22-05:00 Merge branch 'wt/SCN-CONSENSUS-025'
+356ce51e 2026-11-28T09:55:18-05:00 board(consensus): close INT-CI-CONSENSUS-002, file INT-CI-016, dispatch SCN-CONSENSUS-025
+1a80ef9a 2026-11-28T09:51:27-05:00 docs(e2e): record SCN-CONSENSUS-025 root cause, hardening, and window evidence.
+50dff409 2026-11-28T09:07:30-05:00 fix(e2e): harden s2_read_file legs and attribute terminal-failed sessions. Addresses SCN-CONSENSUS-025.
+6b8a3666 2026-11-28T05:47:49-05:00 board(consensus): record INT-CI-CONSENSUS-002 closeout evidence gap
+565a3d68 2026-11-28T05:40:14-05:00 Merge branch 'wt/INT-CI-CONSENSUS-002'
+8e1109ce 2026-11-28T05:38:40-05:00 fix: bind worktree GitReins verdicts to board rows via validated promotion. Addresses INT-CI-CONSENSUS-002.
+76b6be7c 2026-11-28T05:37:14-05:00 board(consensus): dispatch INT-CI-CONSENSUS-002 worker
+e23b7474 2026-11-28T04:46:40-05:00 board: record SCN-CONSENSUS-003 implementation and evidence
+9c514bdb 2026-11-28T04:35:03-05:00 feat(e2e): merge live S13 concurrent sessions scenario
+5ca8fac5 2026-11-28T04:34:40-05:00 board: dispatch SCN-CONSENSUS-003
+0e481679 2026-11-28T04:29:53-05:00 feat(e2e): live S13 concurrent-sessions scenario — 4 sessions, no cross-talk
+7bf66c09 2026-11-28T03:49:38-05:00 board: close SCN-CONSENSUS-002 with bound evidence
+faa3ab44 2026-11-28T03:33:52-05:00 Merge branch 'wt/SCN-CONSENSUS-002'
+7fc4dfa8 2026-11-28T03:33:36-05:00 test(e2e): update scenario self-proofs for S8
+42916148 2026-11-28T03:27:34-05:00 test(e2e): re-pin the scenario self-proofs for s8 (Addresses SCN-CONSENSUS-002)
+b22313f2 2026-11-28T03:20:34-05:00 Merge branch 'wt/SCN-CONSENSUS-002'
+d6779935 2026-11-28T03:18:18-05:00 feat(e2e): add restart durability scenario (Addresses SCN-CONSENSUS-002)
+3022c37d 2026-11-28T02:06:57-05:00 board: close SCN-CONSENSUS-026 + INT-CI-CONSENSUS-003 with bound evidence runs
+d3cffcd0 2026-11-28T01:49:37-05:00 merge: INT-CI-CONSENSUS-003 POSIX-safe secrets guard step
+93144c25 2026-11-28T01:40:28-05:00 fix(gitreins): POSIX-safe secrets guard step — /bin/sh tier-1 no longer dies on the bash herestring. Addresses INT-CI-CONSENSUS-003.
+69eb33ef 2026-11-27T23:52:56-05:00 foreman: record SCN-CONSENSUS-026 closeout evidence
+355445ee 2026-11-27T23:21:46-05:00 fix: land SCN-CONSENSUS-026 approved tool resume
+8ce0b62f 2026-11-27T23:21:21-05:00 foreman: dispatch SCN-CONSENSUS-026
+af70a062 2026-11-27T23:15:02-05:00 fix: resume approved tool execution. Addresses SCN-CONSENSUS-026
+a39a4134 2026-11-27T13:48:49-05:00 board(cos): file INT-CI-CONSENSUS-003 — secrets guard herestring under /bin/sh
+55a4365d 2026-11-27T10:20:17-05:00 Correct consensus ops exit cause attribution
+fab0d824 2026-11-27T10:13:05-05:00 consensus-ops 2026-11-27: re-measure OPS-CONSENSUS-2 (drift 286, sidecar family down since 11-23)
+f9cddc83 2026-11-27T09:58:35-05:00 foreman: record SCN-CONSENSUS-026 dispatch failure
+866b8614 2026-11-27T09:30:16-05:00 board: clear resolved scenario blocker fields
+4b555808 2026-11-27T08:43:50-05:00 board(consensus): repoint SCN-CONSENSUS-004 blocker to live defect
+a1f814c6 2026-11-27T08:25:49-05:00 dogfood: consensus DOES-NOT-DELIVER — S6 approval review reaches idle without execution
+37d84f7a 2026-11-27T08:21:14-05:00 board-only commit; local validator already PASS with warnings
+4454ee73 2026-11-27T01:55:36-05:00 board(consensus): SCN-CONSENSUS-004 s6 scenario arm landed (ce06880c); row blocked on new HITL approve-dead-end defect SCN-CONSENSUS-026
+ce06880c 2026-11-27T01:49:10-05:00 feat(e2e): s6 approval-gate scenario — pause, pending approvals row, approve, resume
+3cb57bcf 2026-11-26T06:33:11-05:00 board(consensus): record failed INT-CI-CONSENSUS-002 dispatch
+0488f1d8 2026-11-26T05:19:10-05:00 board(consensus): close DF-CONSENSUS-081
+e9dddf1a 2026-11-26T05:04:31-05:00 Merge branch 'wt/DF-CONSENSUS-081-r2'
+929aba7f 2026-11-26T04:57:31-05:00 fix(migrate): cover postgres builtin repair policy
+adace9dc 2026-11-26T04:26:04-05:00 board(consensus): close PERF-CONSENSUS-014 (tier-2 PASS 8/8; tier-1 load-flake disclosed) + file QA-CONSENSUS-044 demo-e2e load-flake
+09555d8d 2026-11-26T03:39:21-05:00 ops(evidence): bind foreman verification record for PERF-CONSENSUS-014; update judge-lane probe of record
+bee291c6 2026-11-26T02:52:46-05:00 perf: one provider call per plain conversational turn — prose replies are the answer, not a call failure. Addresses PERF-CONSENSUS-014.
+dbcfdae2 2026-11-26T02:40:06-05:00 qa(consensus): record clean-agent lint toolchain mismatch
+da719658 2026-11-26T01:57:19-05:00 board: dispatch PERF-CONSENSUS-014 (P2) — wave consensus-foreman-2026-11-26-06-49-11 (serial singleton, worker glm-5.3-flash@opencode-go-2, worktree wt/PERF-CONSENSUS-014 @ d2c16b76)
+d2c16b76 2026-11-26T01:53:14-05:00 ops: record consensus sidecar deployment state
+704e90f8 2026-11-26T01:44:03-05:00 board(cos): close DF-CONSENSUS-076 + PERF-CONSENSUS-015 (tier-2 judged PASS), record INT-CI-CONSENSUS-002 timed measurement
+3fbbb050 2026-11-26T01:26:15-05:00 test(config): cover env->provider/model resolution for openrouter and mock (DF-CONSENSUS-076 rework)
+fb59ac85 2026-11-26T01:23:57-05:00 test(config): cover env->provider/model resolution for openrouter and mock (DF-CONSENSUS-076 rework)
+66a47e77 2026-11-26T00:47:26-05:00 feat: accept CONSENSUS_LLM_PROVIDER=deepseek and report CONSENSUS_LLM_MODEL on session creation
+cfce2079 2026-11-26T00:32:36-05:00 feat: accept CONSENSUS_LLM_PROVIDER=deepseek and report CONSENSUS_LLM_MODEL on session creation
+d41c5d8b 2026-11-26T00:21:30-05:00 perf: cut embedding vector serialization allocations 3000x
+a2364376 2026-11-26T00:15:46-05:00 perf: cut embedding vector serialization allocations 3000x
+e83281a5 2026-11-26T00:14:05-05:00 board(consensus): dispatch wave consensus-foreman-2026-11-26-04-48-06 — DF-CONSENSUS-076 + PERF-CONSENSUS-015
+51aac16c 2026-11-25T23:37:31-05:00 perf: clarify benchmark reproduction command
+d2e8efc5 2026-11-25T23:37:14-05:00 perf: record embedding serialization finding
+8505c045 2026-11-25T23:18:58-05:00 board: close WIRE-CONSENSUS-5 with direct acceptance evidence
+2500d840 2026-11-25T23:01:58-05:00 test(api): enforce front-door OpenAPI parity — prevents served route drift. Addresses WIRE-CONSENSUS-5.
+49fab216 2026-11-25T21:55:28-05:00 board(cos): close WIRE-CONSENSUS-4 — wirecheck ratchet gate merged be941003, tier2 PASS x.ai lane run 005772bb (5/5 live-graded); residual stub-keying filed WIRE-CONSENSUS-6
+be941003 2026-11-25T21:27:40-05:00 feat(ci): wirecheck ratchet gate — fail only on NEW findings vs the committed baseline. Addresses WIRE-CONSENSUS-4.
+a8a975b4 2026-11-25T20:49:00-05:00 board(readme): consensus-readme-2026-11-26-00-54-45 — 4 findings, 5 still-live notes, 2 doc-severity re-triages
+7bbc5ff2 2026-11-25T14:52:01-05:00 board(cos): close SCN-CONSENSUS-001 (evidence run 8885e7ba tier-2 PASS @ 4fea70bf, merged 6c8af53b, CI green; s2 flake filed as SCN-CONSENSUS-025); tasks.yaml stamp blocked by fleet load 55-71
+6c8af53b 2026-11-25T14:36:50-05:00 Merge wt/SCN-CONSENSUS-001: s2 read+edit+glob coverage; default-ALL live run green (SCN-CONSENSUS-001)
+ae62e7e1 2026-11-25T13:37:38-05:00 board(cos): close BUG-015 — hook_timeout 900>600, guard green, tier-2 judge run 97ed2bea PASS @ fa44e4f2; dispatch notes wave consensus-foreman-2026-11-25-17-57-24
+4fea70bf 2026-11-25T13:29:59-05:00 feat(scn): s2 read+edit+glob coverage; default-ALL live run green (SCN-CONSENSUS-001)
+fa44e4f2 2026-11-25T13:23:24-05:00 fix(gitreins): guards.hook_timeout 300->900 above test_timeout 600 (BUG-015)
+16be01d9 2026-11-25T11:09:49-05:00 board(cos): note SCN-CONSENSUS-001 AC defect + re-measure OPS-CONSENSUS-2
+4cb012b2 2026-11-25T06:09:40-05:00 board(pm): unblock SCN-CONSENSUS-001..007,012 — blocker SCN-CONSENSUS-024 complete (evidence run 86e076ae); consensus-pm-2026-11-25-11-00-07
+556fcb24 2026-11-25T05:51:41-05:00 board(cos): close SCN-CONSENSUS-024 — live no-selector auto-approve run green 5/5 (evidence run 86e076ae)
+050dc08a 2026-11-25T05:37:57-05:00 evidence(scn): live no-selector auto-approve run green 5/5 in 41s (SCN-CONSENSUS-024)

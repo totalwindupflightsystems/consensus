@@ -1,0 +1,69 @@
+{
+  "tick": "consensus-foreman-2026-12-01-03-03-08",
+  "created_at_utc": "2026-12-01T03:22:00Z",
+  "wave_budget": 12,
+  "wave_size": 3,
+  "worker_model": "glm-5.3-flash",
+  "worker_provider": "zai-glm",
+  "base": "origin/main",
+  "base_sha": "e7cd74c8",
+  "board_head_at_manifest": "e7cd74c8",
+  "workers": [
+    {
+      "row": "ROUTE-ADD-038+ROUTE-ADD-078..082",
+      "title": "shim route family: complete ROUTE-ADD-038 served-surface artifact + implement /experimental/workspace routes (078 adapter, 079 status, 080 sync-list, 081 warp, 082 delete)",
+      "worktree": "/home/kara/worktrees/consensus-ROUTE-ADD-038",
+      "branch": "wt/ROUTE-ADD-038",
+      "base_sha": "e7cd74c8",
+      "brief": "/tmp/brief-consensus-ROUTE-ADD-038-family-20261201.txt",
+      "brief_origin": "authored this tick from row ACs + 2026-11-21 PM/COS foreman_notes",
+      "gitreins_task": "ROUTE-ADD-038 (existing lifecycle reused+started this tick; 078-082 judged at merge via 038 run + per-row evidence)",
+      "model": "glm-5.3-flash",
+      "provider": "zai-glm",
+      "files": "internal/shim/opencode/{api_session_routes.go,api_experimental_workspace*.go,server.go} + specs/openapi/upstream artifacts"
+    },
+    {
+      "row": "WIRE-CONSENSUS-6",
+      "title": "wirecheck ratchet keys stub findings by file:line - stable identity instead",
+      "worktree": "/home/kara/worktrees/consensus-WIRE-CONSENSUS-6",
+      "branch": "wt/WIRE-CONSENSUS-6",
+      "base_sha": "e7cd74c8",
+      "brief": "/tmp/brief-consensus-WIRE-CONSENSUS-6-20261201.txt",
+      "brief_origin": "authored this tick from row ACs",
+      "gitreins_task": "WIRE-CONSENSUS-6 (created+started this tick)",
+      "model": "glm-5.3-flash",
+      "provider": "zai-glm",
+      "files": "scripts/audit/{wirecheck.py,wirecheck.baseline,test_wirecheck.py}"
+    },
+    {
+      "row": "INT-CI-CONSENSUS-005 (re-scoped)",
+      "title": "root-cause waiter/publisher pool contention behind in-suite 504 starvation",
+      "worktree": "/home/kara/worktrees/consensus-INT-CI-CONSENSUS-005-R2",
+      "branch": "wt/INT-CI-CONSENSUS-005-R2",
+      "base_sha": "e7cd74c8",
+      "brief": "/tmp/brief-consensus-INT-CI-CONSENSUS-005-R2-20261201.txt",
+      "brief_origin": "authored this tick from re-scoped AC (prior budget premise disproven, 2026-11-30 foreman finding)",
+      "gitreins_task": "INT-CI-CONSENSUS-005 (stale disproven criteria deleted + recreated with re-scoped criterion this tick; disclosure in row note)",
+      "model": "glm-5.3-flash",
+      "provider": "zai-glm",
+      "files": "internal/shim/opencode/{message response waiter files,new test server pool setup} + docs/testing/"
+    }
+  ],
+  "foreman_direct": [
+    {
+      "row": "INT-CI-CONSENSUS-004",
+      "kind": "verification-only close",
+      "evidence": "merge-base --is-ancestor 4fa5424c <tip>; GH runs 46303665521 (success on 4fa5424c) + exact-head run at current tip; scoped golangci-lint zero QF1002 on internal/harness/executor.go",
+      "gitreins_task": "INT-CI-CONSENSUS-004 (existing, in_progress, verification criteria)"
+    }
+  ],
+  "independence": "no depends_on edges between the rows (verified from board rows); file seams disjoint: W1 shim handlers+server.go+specs artifacts, W2 scripts/audit only, W3 waiter+test server+docs/testing; W1 owns ALL shim-route artifact regenerations so no two workers regenerate the same artifact",
+  "dispatch_gate": "canonical checkout clean (2 untracked probe files = attributed residue); no live owners (exact-cwd census empty); worktrees created via worktree.sh off origin/main e7cd74c8; loadavg 33 (>=25 window open, needed by W3 acceptance)",
+  "dispatch_outcome": "ATTEMPT3 (tick consensus-foreman-2026-12-01-08-56-52, 09:14-09:37Z): probes 2x hermes -z 'Gateway connection failed; no local fallback' + chat-form 'Gateway did not answer session.create' at loadavg 12.7 - NOT saturation; gateway secret-scope UnscopedSecretError storm in errors.log advises 'hermes gateway restart'; foreman restarts gateway as final tick action. DEFERRED-CROSS-TICK: dispatch attempt 1 (03:12Z) and attempt 2 (03:41Z, after one healthy hermes -z probe) both failed for ALL 3 workers at gateway session.create ('Gateway did not answer session.create', ~260s hang then exit 1) - fleet saturation (loadavg 33 -> 73.8, sibling lane build wave 10x bash since ~23:00Z, gateway at 112% CPU, hang-captures every ~200s). Sessions rows created in state.db but no API call, no billing rows, zero worker output. No code or worktree changes by workers. Doctrine applied: reduce demand, no gateway restart, no sibling kills. Lifecycles ROUTE-ADD-038/WIRE-CONSENSUS-6/INT-CI-CONSENSUS-005 remain in_progress; briefs staged at /tmp (unique paths in worker entries); NEXT TICK: probe `hermes -z 'reply OK' -m glm-5.3-flash --provider zai-glm`, on success re-dispatch with the SAME commands/workdirs/briefs recorded here, then verify seat (session_model_usage billing_base_url) before waiting.",
+  "reconciliation": [
+    "ROUTE-ADD-075: lifecycle complete + board complete + merged (CI 46540262685 green) - worktree wt/ROUTE-ADD-075 content-free, to reap",
+    "QA-CONSENSUS-046: repo-side AC1+AC2 landed 49fa9a84; AC3 external bunker battery correctly parked on QA-CONSENSUS-049 (pending) - no action this tick",
+    "wt/INT-CI-CONSENSUS-005 (old): kept untouched as disproven-premise evidence per prior foreman finding",
+    "gitreins tasks.yaml ~30 ancient in_progress records whose board rows are complete: stale reconciliation class, not ownership units; hygiene follow-up, not this wave"
+  ]
+}
