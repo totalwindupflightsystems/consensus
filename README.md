@@ -151,6 +151,10 @@ recovery phase (default 420). Failure artifacts are retained;
 
 ## 5-Minute Setup
 
+**Version:** This README describes `0.1.0`, as recorded in `VERSION`.
+
+The repository has 1 git tag; cloning without selecting a tagged release tracks moving `main`.
+
 ### Option 1: Build from the public repository (recommended)
 
 The repository is anonymously cloneable, so the source build is the working
