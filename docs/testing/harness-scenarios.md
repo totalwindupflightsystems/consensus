@@ -21,7 +21,7 @@ Our coverage below was measured from the tree at `origin/main` on 2026-11-16 (te
 | S7 | **resume after session expiry** (DF-CONSENSUS-68) | harness tests | verified via DF-66/68 fix on main | HAVE |
 | S8 | **restart durability** (kill server mid-session, resume) | `internal/harness/session_claim_lease_test.go` (lease expiry, requeue-and-wake, planner hand-back, park) | `s8_restart_durability` (SCN-CONSENSUS-002) proves it LIVE: SIGKILL the server mid-turn with a bash tool request outstanding, restart the same binary against the same SQLite DB + port, and assert the killed work completes — the restarted executor re-runs the still-`pending` request from its own row (or, if it was already `executing`, the claim-lease reaper requeues it after the real 5-minute visibility timeout), the request reaches a successful result, the requested file is on disk, and the session is idle | HAVE |
 | S9 | **compaction** | `internal/compression` 18 tests | not exercised live | PARTIAL |
-| S10 | **MCP tool call** | `internal/mcp` 152 tests | not exercised live | PARTIAL |
+| S10 | **MCP tool call** | `internal/mcp` tests | `s10_mcp_tool_call` asks the agent to run a workspace script that initializes MCP over HTTP and calls `get_session_status`; asserts a successful bash `tool_results` row containing the session goal token and final status `idle` | RUNNABLE — live result depends on the provider |
 | S11 | **subagent dispatch** | `internal/subagent` 12 tests | never exercised live | MISSING (live) |
 | S12 | **provider failover / LLM error surfacing** | `internal/llm` 12 tests | not exercised live | PARTIAL |
 | S13 | **concurrent sessions** | `internal/harness` TestConcurrentSessions_ProcessSimultaneously + TestConcurrentSessions_ManySessionsProcessSimultaneously (in-process, mock LLM) | `s13_concurrent_sessions` (SCN-CONSENSUS-003) proves it LIVE: `bash scripts/e2e/harness-scenarios.sh --scenarios s13 --auto-approve` creates four sessions through the real HTTP API, dispatches four message POSTs, and the heartbeat loop drives all four concurrently (one goroutine each). Asserts from observed DB + filesystem state: 4 distinct session ids read back from SQLite, 4 distinct marker files (one per session workspace), each file's content exactly its own distinct marker, no workspace holding another session's marker file or content, and all 4 sessions reaching idle (paused fails fast per SCN-CONSENSUS-024) | HAVE |
@@ -87,6 +87,16 @@ the flag is set). It proves the wall end-to-end — park → pending approvals r
 and asserts the approved call actually executes. Today that last assertion fails for real:
 approve does not resume execution (see the S6 matrix row), so the scenario exits 1 with
 `approved but tool never executed` rather than papering over the defect.
+
+### S10 MCP tool call
+
+Run `bash scripts/e2e/harness-scenarios.sh --scenarios s10 --auto-approve` with a configured provider. The agent calls the MCP HTTP `get_session_status` tool via a workspace script; the returned session goal is checked in that session's successful bash tool result, together with final `idle` status. The expected success line is:
+
+```json
+{"scenario":"s10_mcp_tool_call","status":"pass","detail":"MCP get_session_status tool result echoed SCN-S10-MCP-ECHO; session idle; sid=<session-id>"}
+```
+
+The helper uses a temporary private initialization file containing the throwaway server's bootstrap credential. Do not share a `--keep` state directory.
 
 ## Ownership
 

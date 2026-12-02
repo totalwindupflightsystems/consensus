@@ -70,7 +70,7 @@ log()  { printf '%s\n' "$*" >&2; }
 emit() { printf '{"scenario":"%s","status":"%s","detail":%s}\n' "$1" "$2" "$(jq -Rn --arg d "$3" '$d')"; }
 
 # ---------- scenario registry + selector (validated before anything boots) ----------
-ALL="s1_write_file s2_read_file s3_bash s4_conversation_loop s5_containment s6_approve_resume s8_restart_durability s13_concurrent_sessions"
+ALL="s1_write_file s2_read_file s3_bash s4_conversation_loop s5_containment s6_approve_resume s8_restart_durability s10_mcp_tool_call s13_concurrent_sessions"
 
 scenario_matches() { # $1=fn $2=selector token -> 0 when the token names this scenario
   local fn="$1" tok="$2"
@@ -542,6 +542,42 @@ s8_restart_durability() {
     return 0
   fi
   emit "$sc" fail "recovery incomplete: request_status=$req_end successful_results=${res_ok:-0} file=$f content=$(head -c 80 "$f" 2>/dev/null | tr '\n' ' ')"
+  return 1
+}
+
+s10_mcp_tool_call() {
+  local sc=s10_mcp_tool_call token=SCN-S10-MCP-ECHO sid d st count i
+  sid=$(new_session "$token")
+  [ -n "$sid" ] || { emit "$sc" fail "no session"; return 1; }
+  d=$(ws_dir "$sid"); mkdir -p "$d"
+  # A temporary, private fixture keeps the bootstrap credential out of the
+  # instruction and tool output. The script prints only the actual MCP result.
+  umask 077
+  jq -cn --arg auth "Bearer $API" '{jsonrpc:"2.0",id:1,method:"initialize",params:{protocolVersion:"2024-11-05",capabilities:{},clientInfo:{name:"s10",version:"1"},_meta:{authorization:$auth}}}' >"$d/s10-init.json"
+  jq -cn --arg sid "$sid" '{jsonrpc:"2.0",id:2,method:"tools/call",params:{name:"get_session_status",arguments:{session_id:$sid}}}' >"$d/s10-call.json"
+  cat >"$d/s10-mcp.sh" <<EOF
+#!/usr/bin/env bash
+set -eu
+cd "\$(dirname "\$0")"
+curl -fsS -D s10-headers -o s10-init-response -H 'Content-Type: application/json' --data-binary @s10-init.json http://127.0.0.1:$PORT/mcp
+jq -e '.result and (.error | not)' s10-init-response >/dev/null
+mcp_session=\$(awk 'BEGIN {IGNORECASE=1} tolower(\$1)=="mcp-session-id:" {gsub("\\r", "", \$2); print \$2}' s10-headers)
+[ -n "\$mcp_session" ]
+curl -fsS -H 'Content-Type: application/json' -H "Mcp-Session-Id: \$mcp_session" --data-binary @s10-call.json http://127.0.0.1:$PORT/mcp | jq -er '.result.content[0].text | fromjson | .goal'
+EOF
+  say "$sid" "Use your bash tool to run bash s10-mcp.sh in your workspace. This calls the MCP get_session_status tool; report its output."
+  st=""; count=0
+  for i in $(seq 1 "$LEG_TIMEOUT"); do
+    st=$(status_of "$sid")
+    count=$(sqlite3 "$DB" "SELECT count(*) FROM tool_results r JOIN tool_requests q ON q.id=r.request_id WHERE r.session_id='$sid' AND q.tool_name IN ('bash','shell','execute_bash') AND r.is_error=0 AND instr(r.output,'$token')>0;" 2>/dev/null)
+    if [ "$st" = idle ] && [ "${count:-0}" -ge 1 ]; then
+      emit "$sc" pass "MCP get_session_status tool result echoed $token; session idle; sid=$sid"
+      return 0
+    fi
+    case "$st" in failed|paused) break ;; esac
+    sleep 1
+  done
+  emit "$sc" fail "MCP result/idle not observed: token=$token status=$st matching_results=${count:-0} sid=$sid; $(last_turn_error "$sid")"
   return 1
 }
 
