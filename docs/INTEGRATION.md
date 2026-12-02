@@ -331,6 +331,9 @@ operations, and answers with H3 **decision** objects.
 | `/v1/result` | POST | Feed a tool result back; returns the next decision |
 | `/v1/cancel` | POST | Acknowledge cancellation (`{"status":"cancelled"}`) |
 
+The registered route families are `/v1/health`, `/v1/process`, `/v1/result`,
+`/v1/cancel`, and `/v1/sessions/`.
+
 *Verified against:* `internal/shim/h3/server.go` (`NewServer` route table).
 
 `/v1/health` response:
@@ -436,11 +439,9 @@ func main() {
 }
 ```
 
-> Note: in production, adapt `internal/api`'s `SessionService` (its
-> `CreateSession` takes an input struct — the adapter maps fields across) and
-> pass a real `db.DB`. Production wiring into `cmd/consensus` is the natural
-> next step and will make the H3 endpoints available on `consensus serve`
-> directly.
+> In production, `consensus serve` mounts the H3 adapter when
+> `adapters.h3.enabled` is true. It supplies a real database and a
+> `ServiceAdapter` bridging the API service to the H3 shim.
 
 ### 2.4 Worked session (text → tool_call → end)
 
