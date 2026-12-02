@@ -1254,6 +1254,20 @@ database:
 // probe 401s naming a cs_ak_ tail. Whatever the ladder decides, the startup
 // diagnostic must name the cause with the exact sentence instead of failing
 // silently. Hermetic: no network, no real credentials.
+// consensusAPIKeyShadowSentenceLiteral pins the user-facing sentence
+// INDEPENDENTLY of internal/config's own constant. Asserting the constant
+// against itself is a tautology: rewording it would silently change the
+// promise the startup diagnostic makes to someone debugging a 401
+// (DF-CONSENSUS-086 judge finding). This literal is the contract.
+const consensusAPIKeyShadowSentenceLiteral = "CONSENSUS_API_KEY was used as the LLM key because it set llm.api_key (ladder rank 1)"
+
+func TestConsensusAPIKeyAsLLMKeyWarningPinsLiteralSentence(t *testing.T) {
+	if ConsensusAPIKeyAsLLMKeyWarning != consensusAPIKeyShadowSentenceLiteral {
+		t.Fatalf("startup warning sentence drifted: got %q, want the literal %q",
+			ConsensusAPIKeyAsLLMKeyWarning, consensusAPIKeyShadowSentenceLiteral)
+	}
+}
+
 func TestApplyStartupValidationsNamesConsensusAPIKeyAsLLMKey(t *testing.T) {
 	t.Run("both keys exported: auth key wins and the cause is stated", func(t *testing.T) {
 		hermeticEnv(t)
@@ -1279,12 +1293,14 @@ func TestApplyStartupValidationsNamesConsensusAPIKeyAsLLMKey(t *testing.T) {
 		}
 		var got string
 		for _, w := range warns {
-			if strings.Contains(w, ConsensusAPIKeyAsLLMKeyWarning) {
+			// Assert the independent literal, not the package constant: the
+			// point of the regression is that a reworded constant still fails.
+			if strings.Contains(w, consensusAPIKeyShadowSentenceLiteral) {
 				got = w
 			}
 		}
 		if got == "" {
-			t.Fatalf("no startup warning contained %q; warns = %v", ConsensusAPIKeyAsLLMKeyWarning, warns)
+			t.Fatalf("no startup warning contained the pinned sentence %q; warns = %v", consensusAPIKeyShadowSentenceLiteral, warns)
 		}
 		if !strings.Contains(got, "DEEPSEEK_API_KEY") {
 			t.Errorf("diagnostic does not name the shadowed provider key: %q", got)
