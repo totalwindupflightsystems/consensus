@@ -28,7 +28,13 @@ Ratchet mode (WIRE-CONSENSUS-4) — fail on NEW findings, not on known debt:
                          the baseline can be tightened). Any NEW finding not
                          in the baseline -> exit 1, printed clearly as a
                          ratchet violation. A missing/unreadable baseline file
-                         is a usage error.
+                         is a usage error. Findings are compared by a STABLE
+                         identity, not by line number (WIRE-CONSENSUS-6): a
+                         stub is keyed by file + containing function +
+                         occurrence index + normalized marker text, so
+                         inserting lines above an accepted stub cannot flap
+                         the gate, while a marker that genuinely moves to
+                         another function still fails as NEW.
 
 Exit 1 if any selected TABLE-PAIR or STUB finding is present (gate-able; in
 --baseline mode only NEW findings fail), 2 on usage errors.
@@ -405,8 +411,32 @@ BASELINE_HEADER = """\
 #
 # format: one finding per line, sorted. Lines starting with '#' are comments;
 # a trailing ' # ...' annotation is informational only and is never part of
-# the comparison.
+# the comparison. A stub finding is keyed by a STABLE identity (not line
+# numbers, WIRE-CONSENSUS-6):
+#   stub:<file>:<containing function>:<occurrence>:<marker>
+# where the marker is whitespace-normalized and the components are
+# percent-encoded (a literal '#' would be cut off when the file is read
+# back). Inserting lines above an accepted stub therefore cannot turn it
+# into a NEW finding; moving the marker into a different function can.
 """
+
+
+def stable_key_component(text):
+    """Make `text` safe inside a baseline key line.
+
+    read_baseline() compares only the text before a line's FIRST '#', so a
+    literal '#' inside a key would be truncated on read-back and the finding
+    would read as NEW forever. Percent-encode the round-trip hazards ('%'
+    first, then '#' and ':') so a key survives the comment split verbatim
+    and distinct components can never merge. Keys are opaque: nothing ever
+    decodes them.
+    """
+    return text.replace("%", "%25").replace("#", "%23").replace(":", "%3A")
+
+
+def stable_marker_text(marker):
+    """Whitespace-normalized marker text for the finding identity."""
+    return re.sub(r"\s+", " ", marker).strip()
 
 
 def collect_gate_findings(report, selected):
@@ -417,6 +447,22 @@ def collect_gate_findings(report, selected):
     never enter the gate set. The key (before the annotation) is what a
     baseline records and compares on; the note is context for a human reading
     the file.
+
+    STUB keys are a STABLE identity (WIRE-CONSENSUS-6), not file:line:
+
+        stub:<file>:<containing function>:<occurrence>:<marker>
+
+    with the marker whitespace-normalized and the components percent-encoded
+    (stable_key_component). Editing lines ABOVE an accepted stub changes none
+    of the identity parts, so a pure shift is no longer misread as
+    resolved+NEW — the flapping that failed CI spuriously. The identity still
+    moves when the code meaningfully does, and each of those still fails the
+    gate as NEW: the marker relocating to a different function or file, a
+    different marker string in the same spot, or an additional identical
+    marker (the occurrence index separates duplicates so a second copy of an
+    accepted marker cannot hide behind the first). A marker that simply
+    disappears resolves and never fails, as the ratchet has always treated
+    shrinking debt. The line number survives only in the human note.
     """
     findings = []
     if "table-pair" in selected:
@@ -425,11 +471,22 @@ def collect_gate_findings(report, selected):
                 ("table-pair:%s" % table, "orphan read: no production writer")
             )
     if "stub" in selected:
+        occurrences = {}
         for hit in report.get("stubs", []):
+            marker = stable_marker_text(hit["marker"])
+            ident = (hit["file"], hit["func"], marker)
+            occurrences[ident] = occurrences.get(ident, 0) + 1
             findings.append(
                 (
-                    "stub:%s:%d" % (hit["file"], hit["line"]),
-                    "returned marker: %s (in %s)" % (hit["marker"], hit["func"]),
+                    "stub:%s:%s:%d:%s"
+                    % (
+                        stable_key_component(hit["file"]),
+                        stable_key_component(hit["func"]),
+                        occurrences[ident],
+                        stable_key_component(marker),
+                    ),
+                    "returned marker: %s (in %s, line %d)"
+                    % (hit["marker"], hit["func"], hit["line"]),
                 )
             )
     return sorted(findings)
@@ -578,6 +635,16 @@ def main():
                 print("   !! RATCHET VIOLATION — NEW finding(s) not in the baseline:")
                 for key in new:
                     print(f"      {key}")
+                if resolved:
+                    # Both sides of a genuine move belong in the failure
+                    # output: where the accepted identity went (these
+                    # resolved keys) and where it re-appeared (the NEW keys
+                    # above).
+                    print(
+                        "   accepted finding(s) that left the compared set:"
+                    )
+                    for key in resolved:
+                        print(f"      resolved: {key}")
                 print("RESULT: FAIL (ratchet violations present)")
             if as_json:
                 print(json.dumps(report, indent=2))

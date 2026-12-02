@@ -27,3 +27,11 @@
 #
 # FINDINGS: (none at a8a975b4 — the acceptable set is empty; everything below
 # this line that is not a comment is a live finding.)
+#
+# WIRE-CONSENSUS-6: stub findings are now keyed by a STABLE identity —
+#   stub:<file>:<containing function>:<occurrence>:<marker>
+# — no longer by file:line, so inserting lines above an accepted stub cannot
+# flap this gate (the old keys turned a pure shift into resolved+NEW). No
+# migration was needed: this file accepted ZERO findings before and after the
+# re-keying, and audit-wire-ratchet exits 0 across the change, so the
+# accepted finding set is unchanged.

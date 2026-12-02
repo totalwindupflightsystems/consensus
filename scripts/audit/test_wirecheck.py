@@ -18,7 +18,12 @@ Coverage:
   * on THIS tree, memory_pages / projects / routing_rules are not reported as
     orphan reads — the regression guard for the DF-CONSENSUS-67 writers.
     Deleting a writer (e.g. internal/api/registries.go) without replacing it
-    puts the table back in this test's failure message.
+    puts the table back in this test's failure message;
+  * WIRE-CONSENSUS-6: ratchet stub keys are a STABLE identity (file,
+    containing function, occurrence index, normalized marker) — proven in
+    both directions against the real gate: inserting blank lines above an
+    accepted stub is a no-op, while a genuine move (new containing function
+    at the same line, or a second identical marker) still fails.
 """
 import os
 import subprocess
@@ -427,6 +432,177 @@ class WirecheckBaselineModeTest(unittest.TestCase):
         code, out = run_wirecheck(REPO_ROOT, "--baseline", committed)
         self.assertEqual(code, 0, out)
         self.assertNotIn("RATCHET VIOLATION", out)
+
+
+class WirecheckStableStubIdentityTest(unittest.TestCase):
+    """WIRE-CONSENSUS-6: the ratchet keys stub findings by STABLE identity.
+
+    file:line keys flapped: inserting a line above an accepted stub rekeyed
+    it (old line read as resolved + new line read as NEW) and failed CI on a
+    pure shift. The identity is now (file, containing function, occurrence
+    index, marker text). Both directions are proven against the REAL gate:
+
+    * a shift — blank lines inserted above the stub, inside the function and
+      above it — must exit 0 with neither a NEW nor a resolved entry;
+    * a genuine move — the marker under a different function name at the
+      SAME line number, or a second identical marker in one function — must
+      still exit 1 and show the resolved/NEW pair.
+    """
+
+    BASELINE_NAME = "ratchet_baseline.txt"
+    STUB_REL = os.path.join("internal", "store", "stub.go")
+
+    def stub_go_path(self, root):
+        return os.path.join(root, self.STUB_REL)
+
+    def build_single_stub_repo(self, root):
+        build_fixture_repo(root, with_writer=True)
+        write(
+            self.stub_go_path(root),
+            """
+            package store
+
+            func placeholderDispatch() string {
+            \treturn "not implemented"
+            }
+            """,
+        )
+
+    def rewrite_stub_go(self, root, source):
+        with open(self.stub_go_path(root), "w", encoding="utf-8") as handle:
+            handle.write(source)
+
+    def read_stub_go(self, root):
+        with open(self.stub_go_path(root), encoding="utf-8") as handle:
+            return handle.read()
+
+    def stable_key(self, func, occurrence, marker='"not implemented"'):
+        return "stub:%s:%s:%d:%s" % (self.STUB_REL, func, occurrence, marker)
+
+    def record_baseline(self, root):
+        baseline = os.path.join(root, self.BASELINE_NAME)
+        code, out = run_wirecheck(root, "--write-baseline", baseline)
+        self.assertEqual(code, 0, out)
+        self.assertIn("(1 finding(s))", out)
+        with open(baseline, encoding="utf-8") as handle:
+            key_lines = [
+                ln.split("#", 1)[0].strip()
+                for ln in handle.read().splitlines()
+                if ln.split("#", 1)[0].strip()
+            ]
+        # The recorded key is the STABLE identity: file, containing function,
+        # occurrence, marker — no line number anywhere in it.
+        self.assertEqual(key_lines, [self.stable_key("placeholderDispatch", 1)])
+        return baseline
+
+    def assert_no_ratchet_movement(self, out):
+        # Neither direction may fire: no NEW violation AND no resolved entry
+        # (the spurious resolved+NEW pair is exactly what file:line keys
+        # produced for a pure line shift).
+        self.assertNotIn("RATCHET VIOLATION", out)
+        self.assertNotIn("resolved:", out)
+        self.assertNotIn("no longer occur", out)
+        self.assertIn("RESULT: PASS", out)
+
+    def test_inserting_blank_line_above_accepted_stub_is_a_no_op(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.build_single_stub_repo(root)
+            baseline = self.record_baseline(root)
+            source = self.read_stub_go(root)
+            # Round 1: a blank line directly above the stub return, INSIDE
+            # the containing function — the exact case file:line keys got
+            # wrong. Line numbers shift by one; the identity must not.
+            shifted = source.replace(
+                '\treturn "not implemented"', '\n\treturn "not implemented"'
+            )
+            self.assertNotEqual(shifted, source)
+            self.rewrite_stub_go(root, shifted)
+            code, out = run_wirecheck(root, "--baseline", baseline)
+            self.assertEqual(code, 0, out)
+            self.assert_no_ratchet_movement(out)
+            # Round 2: also a blank line above the function declaration —
+            # a second shift on top of the first. Still a no-op.
+            self.rewrite_stub_go(root, "\n" + shifted)
+            code, out = run_wirecheck(root, "--baseline", baseline)
+            self.assertEqual(code, 0, out)
+            self.assert_no_ratchet_movement(out)
+
+    def test_genuinely_moved_marker_still_fails(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.build_single_stub_repo(root)
+            baseline = self.record_baseline(root)
+            # Move the marker into a DIFFERENT containing function while
+            # keeping every line number IDENTICAL: the gate must fail on the
+            # identity change, proving the failure is semantic, not line
+            # arithmetic.
+            source = self.read_stub_go(root)
+            moved = source.replace(
+                "func placeholderDispatch(", "func relocatedDispatch("
+            )
+            self.assertNotEqual(moved, source)
+            self.rewrite_stub_go(root, moved)
+            code, out = run_wirecheck(root, "--baseline", baseline)
+            self.assertEqual(code, 1, out)
+            self.assertIn("RATCHET VIOLATION", out)
+            self.assertIn("RESULT: FAIL", out)
+            self.assertIn(self.stable_key("relocatedDispatch", 1), out)
+            # The old accepted identity is shown as resolved in the same
+            # failure: both sides of the move are visible to a human.
+            self.assertIn(
+                "resolved: " + self.stable_key("placeholderDispatch", 1), out
+            )
+
+    def test_second_identical_marker_in_the_same_function_still_fails(self):
+        # The occurrence index keeps the ratchet honest for duplicates: the
+        # second identical marker in one function is occurrence #2, a key the
+        # baseline (which accepts only #1) cannot cover, so a copy-pasted
+        # stub cannot hide behind its accepted twin.
+        with tempfile.TemporaryDirectory() as root:
+            self.build_single_stub_repo(root)
+            baseline = self.record_baseline(root)
+            source = self.read_stub_go(root)
+            doubled = source.replace(
+                '\treturn "not implemented"',
+                '\t_ = "not implemented"\n\treturn "not implemented"',
+            )
+            self.assertNotEqual(doubled, source)
+            self.rewrite_stub_go(root, doubled)
+            code, out = run_wirecheck(root, "--baseline", baseline)
+            self.assertEqual(code, 1, out)
+            self.assertIn("RATCHET VIOLATION", out)
+            self.assertIn(self.stable_key("placeholderDispatch", 2), out)
+
+    def test_marker_containing_hash_survives_the_baseline_round_trip(self):
+        # read_baseline compares the text before a line's FIRST '#'; a raw
+        # '#' inside a marker key would be truncated on read-back and read
+        # as NEW forever. The key percent-encodes it, so the gate stays a
+        # no-op across runs.
+        with tempfile.TemporaryDirectory() as root:
+            build_fixture_repo(root, with_writer=True)
+            write(
+                os.path.join(root, "internal", "store", "ticket.go"),
+                """
+                package store
+
+                func ticketNote() string {
+                \treturn "see issue #123, still not implemented"
+                }
+                """,
+            )
+            baseline = os.path.join(root, self.BASELINE_NAME)
+            code, out = run_wirecheck(root, "--write-baseline", baseline)
+            self.assertEqual(code, 0, out)
+            self.assertIn("(1 finding(s))", out)
+            with open(baseline, encoding="utf-8") as handle:
+                text = handle.read()
+            key_line = next(ln for ln in text.splitlines() if ln.startswith("stub:"))
+            key_part = key_line.split("#", 1)[0].strip()
+            self.assertIn("ticketNote:1:", key_part)
+            self.assertIn("%23", key_part)  # '#' percent-encoded in the key
+            self.assertNotIn("#", key_part)  # so the comment split cannot cut it
+            code, out = run_wirecheck(root, "--baseline", baseline)
+            self.assertEqual(code, 0, out)
+            self.assert_no_ratchet_movement(out)
 
 
 if __name__ == "__main__":
