@@ -4198,20 +4198,16 @@ func TestNotImplementedTableMatchesDeclaredSurfaceArtifact(t *testing.T) {
 		}
 	}
 
-	// The served-surface artifact still carries ROUTE-ADD-037's historical
-	// narrowing row for POST /api/session; this task is constrained to the shim
-	// package, so exclude that superseded entry from this runtime parity check.
-	staleSessionCreateKey := "/api/session POST"
-	if len(doc.IntentionalNarrowing) != len(notImplementedRoutes)+1 {
-		t.Fatalf("artifact records %d intentional narrowing rows, want %d declared unsupported operations plus the stale session-create row",
-			len(doc.IntentionalNarrowing), len(notImplementedRoutes)+1)
+	// Every intentional-narrowing row in the artifact must be one of the
+	// declared unsupported operations this table pins: v2.session.create is
+	// served for real by ROUTE-ADD-038 and left the class with that row.
+	if len(doc.IntentionalNarrowing) != len(notImplementedRoutes) {
+		t.Fatalf("artifact records %d intentional narrowing rows, want the %d declared unsupported operations in notImplementedRoutes",
+			len(doc.IntentionalNarrowing), len(notImplementedRoutes))
 	}
 	narrowed := map[string]artifactRoute{}
 	for _, row := range doc.IntentionalNarrowing {
 		key := shimRouteShape(row.Path) + " " + row.Method
-		if key == staleSessionCreateKey {
-			continue
-		}
 		if row.ServedOutcome != "501-typed" {
 			t.Errorf("intentional narrowing %s has outcome %q, want 501-typed", key, row.ServedOutcome)
 		}
@@ -4220,7 +4216,6 @@ func TestNotImplementedTableMatchesDeclaredSurfaceArtifact(t *testing.T) {
 		}
 		narrowed[key] = row
 	}
-	delete(narrowed, staleSessionCreateKey)
 
 	for _, route := range notImplementedRoutes {
 		key := shimRouteShape(route.path) + " " + route.method

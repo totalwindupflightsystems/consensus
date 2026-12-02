@@ -850,7 +850,14 @@ widened instead of recorded — see §12.2 (`permission.reply`, `tui.selectSessi
 - evidence: `internal/shim/opencode/experimental_workspace.go:47 handleExperimentalWorkspaceCreate`; refusal `internal/shim/opencode/experimental_workspace.go:65 writeOpencodeNamedError`; registration `internal/shim/opencode/server.go:620`
 - widening requires: a workspace adapter registry, persistence for Workspace records, and the adapter create/start lifecycle.
 
-`counts` at this revision: `narrowed_error_contract_only: 23`, **`narrowed_unexplained: 0`**,
+#### SHIM-NARROWED-109 — experimental.workspace.remove (`DELETE /experimental/workspace/{id}`)
+- declared: 200 Workspace, 400 BadRequest | InvalidRequestError
+- served: 400 InvalidRequestError (kind Path) for a path id violating the declared `^wrk` pattern; 400 BadRequest for a present-but-blank directory/workspace selector; 400 InvalidRequestError naming the missing registry for every well-formed request; 405 for undeclared methods
+- rationale: the runtime keeps no workspace adapter registry and no persistent workspace store, so no `^wrk` id names a workspace to remove. A 200 Workspace would assert a removal that never happened and would have to invent type, name, projectID and timeUsed — the same truth as its create sibling (SHIM-NARROWED-108) and the session.unshare precedent (SHIM-NARROWED-021).
+- evidence: `internal/shim/opencode/experimental_workspace_siblings.go:223 handleExperimentalWorkspaceRemove`; refusal `internal/shim/opencode/experimental_workspace_siblings.go:244 writeV2InvalidRequest`; registration `internal/shim/opencode/server.go:757 handleExperimentalWorkspaceRemove`; pinned by `TestExperimentalWorkspaceRemoveServesDeclaredErrorContract`
+- widening requires: the workspace adapter registry and Workspace persistence the create row names.
+
+`counts` at this revision: `narrowed_error_contract_only: 24`, **`narrowed_unexplained: 0`**,
 `intentional_narrowing: 2` (`pty.create` and its declared v2 sibling `v2.pty.create`,
 SPEC-017 §3.9), `semantic_different: 2`
 (the `/mcp` protocol delegation, SPEC-024 §A).

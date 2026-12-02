@@ -717,10 +717,44 @@ func NewServer(dbase db.DB, adminKey string, eventBus EventBus, svc Service, opt
 	// default 404.
 	mux.HandleFunc("/experimental/resource", s.handleExperimentalResource)
 	// ROUTE-ADD-076 / ROUTE-ADD-077: GET and POST share one exact
-	// /experimental/workspace registration. Do not use a subtree catch-all:
-	// /experimental/workspace/adapter, /status, /sync-list, /warp and /{id}
-	// remain available for their own future route registrations.
+	// /experimental/workspace registration. The declared siblings are
+	// registered individually below (ROUTE-ADD-078..082); never a subtree
+	// catch-all, so every sibling keeps the answer its own contract row is
+	// filed against.
 	mux.HandleFunc("/experimental/workspace", s.handleExperimentalWorkspace)
+	// ROUTE-ADD-078: the declared experimental.workspace.adapter.list
+	// (GET /experimental/workspace/adapter) had no shim route at all, so the
+	// request fell through to net/http's default 404 — the declared-vs-served
+	// artifact's NOT-SERVED class. The runtime operates no workspace adapter
+	// registry, so the declared 200 is the honest empty array and a
+	// present-but-blank directory/workspace selector is the declared 400
+	// (experimental_workspace_siblings.go).
+	mux.HandleFunc("/experimental/workspace/adapter", s.handleExperimentalWorkspaceAdapter)
+	// ROUTE-ADD-079: the declared experimental.workspace.status
+	// (GET /experimental/workspace/status) was NOT-SERVED for the same reason.
+	// No workspace is registered, so no event connection status exists and the
+	// declared 200 is the empty array; blank selectors answer the declared 400.
+	mux.HandleFunc("/experimental/workspace/status", s.handleExperimentalWorkspaceStatus)
+	// ROUTE-ADD-080: the declared experimental.workspace.syncList
+	// (POST /experimental/workspace/sync-list) was NOT-SERVED. With no
+	// adapters the set to register is empty and the declared 204 is the
+	// truthful no-op (the body-less-success convention); blank selectors
+	// answer the declared 400.
+	mux.HandleFunc("/experimental/workspace/sync-list", s.handleExperimentalWorkspaceSyncList)
+	// ROUTE-ADD-081: the declared experimental.workspace.warp
+	// (POST /experimental/workspace/warp) was NOT-SERVED. The handler resolves
+	// the declared sessionID against the real sessions store (404 for an id
+	// this instance does not hold), answers the declared 204 for the id=null
+	// detach-to-local no-op, and the declared 400 WorkspaceWarpError when the
+	// body names a target workspace this runtime cannot move the session into.
+	mux.HandleFunc("/experimental/workspace/warp", s.handleExperimentalWorkspaceWarp)
+	// ROUTE-ADD-082: the declared experimental.workspace.remove
+	// (DELETE /experimental/workspace/{id}) was NOT-SERVED. No workspace
+	// registry exists, so a well-formed ^wrk id names nothing to remove; the
+	// handler answers the declared 400 InvalidRequestError naming that
+	// limitation rather than fabricating the declared 200 Workspace (the
+	// session.unshare precedent). Exact one-segment shape only.
+	mux.HandleFunc("/experimental/workspace/{id}", s.handleExperimentalWorkspaceRemove)
 	// ROUTE-ADD-074 / SHIM-DRIFT-014: the exact /experimental/session path had
 	// no shim route at all, so GET /experimental/session (upstream
 	// experimental.session.list) fell through to net/http's default 404 — the

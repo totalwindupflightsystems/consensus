@@ -25,16 +25,16 @@
   "counts": {
     "declared_paths": 162,
     "declared_operations": 188,
-    "served_route_entries": 197,
-    "covered_operations": 147,
-    "narrowed_error_contract_only": 23,
+    "served_route_entries": 202,
+    "covered_operations": 152,
+    "narrowed_error_contract_only": 24,
     "narrowed_unexplained": 0,
-    "intentional_narrowing": 3,
+    "intentional_narrowing": 2,
     "semantic_different": 2,
-    "drift_declared_not_served": 13,
+    "drift_declared_not_served": 8,
     "drift_by_class": {
       "OUTCOME-MISMATCH": 4,
-      "NOT-SERVED": 9
+      "NOT-SERVED": 4
     },
     "drift_served_not_declared": 0,
     "served_drift_by_class": {},
@@ -300,6 +300,16 @@
       "family": "/api/*  (v2 surface)",
       "served_outcome": "200",
       "evidence": "api_session_routes.go handleApiSessionList (ROUTE-ADD-037; source item SHIM-DRIFT-033 in the board row's citation \u2014 the committed artifact assigns positional ids, where SHIM-DRIFT-033 is POST /experimental/workspace; the operation identity this row covers is GET /api/session v2.session.list): serves the declared v2.session.list 200 SessionsResponse {data: SessionV2Info[], cursor} with an empty (never null) data array and an empty cursor object. The handler READS this runtime's real sessions store (migration 001 \u00a73.2, the table the v1 /session routes and the harness use) and an unreadable store answers the declared InvalidRequestError 400 (this operation declares no 5xx arm), but no sessions row can be truthfully reshaped into a SessionV2Info: the declared id must match ^ses while sessions.id is a native UUID (and parentID likewise), projectID has no counterpart (sessions.project_id names an internal project row, not the declared v2 projectID), cost is a monetary number the runtime never records (it records token counts), tokens requires reasoning and cache read/write splits the store does not carry, time requires an updated timestamp sessions does not keep, title is not agent_name/goal and location requires a per-session workspace directory the shim does not track \u2014 at least eight of the required twelve members would be invented, so the declared 200 answers the empty non-null collection (the handleApiModelList/handleQuestionList reshape-refusal precedent). Every declared query parameter is validated against the pinned schema: workspace (blank, or not matching ^wrk), order (outside the asc|desc enum), limit (non-numeric or blank), directory/project/subpath (present-but-blank) answer the declared InvalidRequestError 400 with the offending field named, and a supplied cursor answers the declared InvalidCursorError 400 because this surface never issues cursor.previous/cursor.next (search is free-form in the document \u2014 no pattern, enum or minLength \u2014 so it is never refused). Unauthenticated requests answer the declared UnauthorizedError 401 via the exact-path v2EnvelopeRoutePaths entry (server.go); exact path only, never an /api/session/* catch-all, so the declared /api/session/{sessionID}[...] operation family keeps the net/http default 404 its own rows are filed against, and the v1 /session family is untouched."
+    },
+    {
+      "path": "/api/session",
+      "method": "POST",
+      "operationId": "v2.session.create",
+      "tags": "sessions",
+      "declared_responses": "200,400,401",
+      "family": "/api/*  (v2 surface)",
+      "served_outcome": "200",
+      "evidence": "api_session_create.go handleApiSessionCreate (ROUTE-ADD-038; the exact /api/session mux entry dispatches POST to this handler before handleApiSessionList runs): serves the declared v2.session.create 200 {data: {id, agent_name, goal, status}} carrying the id the runtime's sessions service really created (svc.CreateSession) \u2014 never a synthesized session object; the request body is validated strictly (one JSON object, required non-blank agent_name and goal), every body violation answers the declared 400 InvalidRequestError naming the offending member, a runtime create failure or missing session id answers the same declared 400 rather than an undeclared 5xx, and unauthenticated requests answer the declared UnauthorizedError 401 via the exact-path v2EnvelopeRoutePaths entry. Pinned by TestApiSessionCreateReturnsRuntimeSessionID, TestApiSessionCreateRejectsMalformedBodies and TestApiSessionCreateUnauthenticatedUsesV2Envelope (api_session_create_test.go). This row replaces the ROUTE-ADD-037 501-typed narrowing, which leaves with the row that serves the operation for real."
     },
     {
       "path": "/api/session/active",
@@ -740,6 +750,46 @@
       "family": "/experimental/*",
       "served_outcome": "200",
       "evidence": "server.go exact /experimental/workspace dispatcher to handleExperimentalWorkspaceList (experimental_workspace.go, ROUTE-ADD-076; operationId experimental.workspace.list): the runtime has no persistent workspace registry, so the declared 200 Workspace[] is truthfully an empty array; blank directory/workspace selectors answer the declared 400 BadRequestError. Exact registration does not claim workspace siblings.\n"
+    },
+    {
+      "path": "/experimental/workspace/adapter",
+      "method": "GET",
+      "operationId": "experimental.workspace.adapter.list",
+      "tags": "workspace",
+      "declared_responses": "200,400",
+      "family": "/experimental/*",
+      "served_outcome": "200",
+      "evidence": "server.go exact /experimental/workspace/adapter registration to handleExperimentalWorkspaceAdapter (experimental_workspace_siblings.go, ROUTE-ADD-078; operationId experimental.workspace.adapter.list): the runtime operates no workspace adapter registry, so the declared 200 Adapter[] is truthfully an empty (never null) array \u2014 an entry would assert a {type, name, description} adapter that does not exist (the ROUTE-ADD-076 workspace-list truthfulness precedent). A present-but-blank directory/workspace selector answers the declared 400 BadRequestError; undeclared methods answer 405 METHOD_NOT_ALLOWED; the registration is exact, so no workspace sibling is claimed. Pinned by TestExperimentalWorkspaceAdapterServesDeclaredContract.\n"
+    },
+    {
+      "path": "/experimental/workspace/status",
+      "method": "GET",
+      "operationId": "experimental.workspace.status",
+      "tags": "workspace",
+      "declared_responses": "200,400",
+      "family": "/experimental/*",
+      "served_outcome": "200",
+      "evidence": "server.go exact /experimental/workspace/status registration to handleExperimentalWorkspaceStatus (experimental_workspace_siblings.go, ROUTE-ADD-079; operationId experimental.workspace.status): no workspace is registered in this runtime, so there is no WorkspaceEventConnectionStatus connection whose state could be reported and the declared 200 is the empty (never null) array; a present-but-blank directory/workspace selector answers the declared 400 BadRequestError; undeclared methods answer 405. Pinned by TestExperimentalWorkspaceStatusServesDeclaredContract.\n"
+    },
+    {
+      "path": "/experimental/workspace/sync-list",
+      "method": "POST",
+      "operationId": "experimental.workspace.syncList",
+      "tags": "workspace",
+      "declared_responses": "204,400",
+      "family": "/experimental/*",
+      "served_outcome": "204",
+      "evidence": "server.go exact /experimental/workspace/sync-list registration to handleExperimentalWorkspaceSyncList (experimental_workspace_siblings.go, ROUTE-ADD-080; operationId experimental.workspace.syncList): the operation registers the workspaces the adapters report; this runtime has no adapters, so the adapter set is empty and the declared 204 is the truthful result of registering nothing (the body-less-success convention, ROUTE-ADD-042/049). A present-but-blank directory/workspace selector answers the declared 400 BadRequestError; undeclared methods answer 405. Pinned by TestExperimentalWorkspaceSyncListServesDeclaredContract.\n"
+    },
+    {
+      "path": "/experimental/workspace/warp",
+      "method": "POST",
+      "operationId": "experimental.workspace.warp",
+      "tags": "workspace",
+      "declared_responses": "204,400,404",
+      "family": "/experimental/*",
+      "served_outcome": "204",
+      "evidence": "server.go exact /experimental/workspace/warp registration to handleExperimentalWorkspaceWarp (experimental_workspace_siblings.go, ROUTE-ADD-081; operationId experimental.workspace.warp): validates the declared body {id: ^wrk|string|null, sessionID*, copyChanges?} (additionalProperties:false) and resolves sessionID against the REAL sessions store \u2014 an unreadable store answers the declared 400 InvalidRequestError and a well-formed request for a session this instance does not hold answers the declared 404 NotFoundError. For a held session, id=null (\"detach to the local project\") answers the declared 204: the runtime keeps no workspace binding to detach, so the body-less success asserts nothing. A body naming a target workspace answers the declared 400 WorkspaceWarpError \u2014 no adapter or persistent workspace store exists to move the session's sync history into. Blank directory/workspace selectors and malformed bodies answer the declared 400 InvalidRequestError. Pinned by TestExperimentalWorkspaceWarpServesDeclaredContract.\n"
     },
     {
       "path": "/experimental/worktree",
@@ -1631,6 +1681,19 @@
       "id": "SHIM-NARROWED-108"
     },
     {
+      "path": "/experimental/workspace/{id}",
+      "method": "DELETE",
+      "operationId": "experimental.workspace.remove",
+      "tags": "workspace",
+      "declared_responses": "200,400",
+      "family": "/experimental/*",
+      "served_outcome": "400",
+      "evidence": "server.go exact /experimental/workspace/{id} registration to handleExperimentalWorkspaceRemove (experimental_workspace_siblings.go, ROUTE-ADD-082; operationId experimental.workspace.remove): a path id that violates the declared ^wrk pattern answers the declared 400 InvalidRequestError (kind Path); a present-but-blank directory/workspace selector answers the declared 400 BadRequestError; a well-formed request answers the declared 400 InvalidRequestError naming the missing workspace registry rather than fabricating the declared 200 Workspace. Undeclared methods answer 405 METHOD_NOT_ALLOWED. Pinned by TestExperimentalWorkspaceRemoveServesDeclaredErrorContract.\n",
+      "rationale": "The runtime keeps no workspace adapter registry and no persistent workspace store, so no ^wrk id names a workspace to remove and the declared 200 Workspace cannot be produced without inventing type, name, projectID and timeUsed for a removal that never happened (the session.unshare precedent, SHIM-NARROWED-021, and the workspace.create rationale, SHIM-NARROWED-108). The handler validates the declared path id and selectors and answers the declared 400; widening requires the workspace adapter registry and persistence the create row names.",
+      "detail": "shim answers the declared 400 but never the declared success code 200",
+      "id": "SHIM-NARROWED-109"
+    },
+    {
       "path": "/mcp/{name}/auth",
       "method": "POST",
       "operationId": "mcp.auth.start",
@@ -1828,19 +1891,6 @@
       "id": "SHIM-NARROWED-U001"
     },
     {
-      "path": "/api/session",
-      "method": "POST",
-      "operationId": "v2.session.create",
-      "tags": "sessions",
-      "declared_responses": "200,400,401",
-      "family": "/api/*  (v2 surface)",
-      "served_outcome": "501-typed",
-      "evidence": "api_session_routes.go handleApiSessionList POST arm (ROUTE-ADD-037): answers the typed not_implemented envelope naming v2.session.create, with the declared UnauthorizedError 401 via the exact-path v2EnvelopeRoutePaths entry. The operation's declared 200 SessionsResponse and its declared 400 input arms stay unserved until ROUTE-ADD-038; the entry is pinned by TestApiSessionListPostAnswersTyped501NamingSessionCreate and by the notImplementedRoutes one-to-one gate (TestNotImplementedTableMatchesDeclaredSurfaceArtifact).",
-      "rationale": "Consensus does not own the opencode session lifecycle: it derives one session per agent run and has no create-session contract to execute, so v2.session.create cannot be served without fabricating a session object and its identifiers. Registering the exact /api/session mount means the declared sibling method reaches the handler, and SHIM-GAP-002 forbids a registered route from answering a lying 404/405 for a declared operation \u2014 the typed not_implemented envelope names v2.session.create, exactly as bare POST /pty names pty.create and POST /api/pty names v2.pty.create. Serving the operation for real is ROUTE-ADD-038's row; this narrowing leaves with it.",
-      "detail": "explicitly unsupported by the Consensus shim; answers typed 501 instead of fabricating the declared success",
-      "id": "SHIM-NARROWED-U002"
-    },
-    {
       "path": "/pty",
       "method": "POST",
       "operationId": "pty.create",
@@ -1851,7 +1901,7 @@
       "evidence": "server.go handlePty POST arm, writeNotImplemented pty.create (ROUTE-ADD-103 resolves source item SHIM-DRIFT-106 as an explicit intentional narrowing)",
       "rationale": "Consensus deliberately exposes no raw PTY lifecycle or process registry: its native shell tool runs inside an authenticated agent session. Returning a fabricated Pty object would falsely claim that a terminal was spawned.",
       "detail": "explicitly unsupported by the Consensus shim; answers typed 501 instead of fabricating the declared success",
-      "id": "SHIM-NARROWED-U003"
+      "id": "SHIM-NARROWED-U002"
     }
   ],
   "semantic_different": [
@@ -1897,61 +1947,6 @@
       "id": "SHIM-DRIFT-001"
     },
     {
-      "path": "/experimental/workspace/adapter",
-      "method": "GET",
-      "operationId": "experimental.workspace.adapter.list",
-      "tags": "workspace",
-      "declared_responses": "200,400",
-      "family": "/experimental/*",
-      "class": "NOT-SERVED",
-      "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-002"
-    },
-    {
-      "path": "/experimental/workspace/status",
-      "method": "GET",
-      "operationId": "experimental.workspace.status",
-      "tags": "workspace",
-      "declared_responses": "200,400",
-      "family": "/experimental/*",
-      "class": "NOT-SERVED",
-      "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-003"
-    },
-    {
-      "path": "/experimental/workspace/sync-list",
-      "method": "POST",
-      "operationId": "experimental.workspace.syncList",
-      "tags": "workspace",
-      "declared_responses": "204,400",
-      "family": "/experimental/*",
-      "class": "NOT-SERVED",
-      "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-004"
-    },
-    {
-      "path": "/experimental/workspace/warp",
-      "method": "POST",
-      "operationId": "experimental.workspace.warp",
-      "tags": "workspace",
-      "declared_responses": "204,400,404",
-      "family": "/experimental/*",
-      "class": "NOT-SERVED",
-      "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-005"
-    },
-    {
-      "path": "/experimental/workspace/{id}",
-      "method": "DELETE",
-      "operationId": "experimental.workspace.remove",
-      "tags": "workspace",
-      "declared_responses": "200,400",
-      "family": "/experimental/*",
-      "class": "NOT-SERVED",
-      "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-006"
-    },
-    {
       "path": "/formatter",
       "method": "GET",
       "operationId": "formatter.status",
@@ -1960,7 +1955,7 @@
       "family": "/formatter",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-007"
+      "id": "SHIM-DRIFT-002"
     },
     {
       "path": "/global/upgrade",
@@ -1971,7 +1966,7 @@
       "family": "/global/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-008"
+      "id": "SHIM-DRIFT-003"
     },
     {
       "path": "/provider/{providerID}/oauth/authorize",
@@ -1982,7 +1977,7 @@
       "family": "/provider/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-009"
+      "id": "SHIM-DRIFT-004"
     },
     {
       "path": "/session/{sessionID}/fork",
@@ -1995,7 +1990,7 @@
       "evidence": "server.go:900 stub list",
       "class": "OUTCOME-MISMATCH",
       "detail": "declared 200,400,404, served 501",
-      "id": "SHIM-DRIFT-010"
+      "id": "SHIM-DRIFT-005"
     },
     {
       "path": "/session/{sessionID}/init",
@@ -2008,7 +2003,7 @@
       "evidence": "server.go:900 stub list",
       "class": "OUTCOME-MISMATCH",
       "detail": "declared 200,400,404, served 501",
-      "id": "SHIM-DRIFT-011"
+      "id": "SHIM-DRIFT-006"
     },
     {
       "path": "/sync/steal",
@@ -2019,7 +2014,7 @@
       "family": "/sync/*",
       "class": "NOT-SERVED",
       "detail": "no shim route at all; net/http default 404",
-      "id": "SHIM-DRIFT-012"
+      "id": "SHIM-DRIFT-007"
     },
     {
       "path": "/tui/submit-prompt",
@@ -2032,7 +2027,7 @@
       "evidence": "server.go:209 handleTUI",
       "class": "OUTCOME-MISMATCH",
       "detail": "declared 200,400, served 501",
-      "id": "SHIM-DRIFT-013"
+      "id": "SHIM-DRIFT-008"
     }
   ],
   "drift_served_not_declared": [],

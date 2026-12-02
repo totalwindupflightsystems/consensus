@@ -377,6 +377,10 @@ def main():
         ("/api/pty/{ptyID}", "GET"): "SHIM-NARROWED-101",
         ("/api/pty/{ptyID}", "PUT"): "SHIM-NARROWED-102",
         ("/api/pty/{ptyID}", "DELETE"): "SHIM-NARROWED-103",
+        # ROUTE-ADD-082: workspace.remove answers the declared 400 only (no
+        # workspace registry/store exists), so its id is pinned here instead of
+        # shifting with the narrowed-row order.
+        ("/experimental/workspace/{id}", "DELETE"): "SHIM-NARROWED-109",
     }
     for i, r in enumerate(narrowed):
         rid = stable_narrowed_ids.get((r.get("path"), r.get("method")))

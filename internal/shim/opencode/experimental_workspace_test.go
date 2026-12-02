@@ -50,8 +50,19 @@ func TestExperimentalWorkspaceDeclared400AndExactPath(t *testing.T) {
 	}
 
 	status, _, body := doShimRequest(t, srv.URL, http.MethodGet, "/experimental/workspace/adapter")
+	if status != http.StatusOK {
+		t.Fatalf("GET /experimental/workspace/adapter: got %d, want the declared 200 served by ROUTE-ADD-078; body=%s", status, body)
+	}
+	var adapters []any
+	if err := json.Unmarshal(body, &adapters); err != nil || adapters == nil || len(adapters) != 0 {
+		t.Fatalf("GET /experimental/workspace/adapter body = %s, want an honest empty array", body)
+	}
+
+	// A DEEPER /experimental/workspace sub-path is not a declared operation and
+	// keeps net/http's default 404: the sibling registrations are exact.
+	status, _, body = doShimRequest(t, srv.URL, http.MethodGet, "/experimental/workspace/deeper/path")
 	if status != http.StatusNotFound {
-		t.Fatalf("GET /experimental/workspace/adapter: got %d, want exact-path 404; body=%s", status, body)
+		t.Fatalf("GET /experimental/workspace/deeper/path: got %d, want exact-path 404; body=%s", status, body)
 	}
 }
 
