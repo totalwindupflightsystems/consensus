@@ -70,7 +70,7 @@ log()  { printf '%s\n' "$*" >&2; }
 emit() { printf '{"scenario":"%s","status":"%s","detail":%s}\n' "$1" "$2" "$(jq -Rn --arg d "$3" '$d')"; }
 
 # ---------- scenario registry + selector (validated before anything boots) ----------
-ALL="s1_write_file s2_read_file s3_bash s4_conversation_loop s5_containment s6_approve_resume s8_restart_durability s10_mcp_tool_call s13_concurrent_sessions"
+ALL="s1_write_file s2_read_file s3_bash s4_conversation_loop s5_containment s6_approve_resume s8_restart_durability s10_mcp_tool_call s13_concurrent_sessions s15_task_completion"
 
 scenario_matches() { # $1=fn $2=selector token -> 0 when the token names this scenario
   local fn="$1" tok="$2"
@@ -293,6 +293,33 @@ wait_terminal() { # $1=sid $2=timeout_s -> echoes the FIRST terminal status reac
 ws_dir() { echo "$TMPDIR/consensus-workspaces/$1"; }
 
 # ---------- scenarios ----------
+s15_task_completion() {
+  local sc=s15_task_completion sid d changed
+  sid=$(new_session "Complete a small Go coding task in the workspace")
+  [ -n "$sid" ] || { emit "$sc" fail "no session"; return 1; }
+  d=$(ws_dir "$sid")
+  mkdir -p "$d"
+  if ! (set -o pipefail; git -C "$ROOT" archive HEAD | tar -x -C "$d"); then
+    emit "$sc" fail "failed to copy repository"; return 1
+  fi
+  if ! (cd "$d" && git init -q && git add . && git -c user.name=Scenario -c user.email=scenario@example.invalid commit -qm initial); then
+    emit "$sc" fail "failed to initialize scratch repository"; return 1
+  fi
+  say "$sid" 'Edit both version.go and cmd/consensus/main.go. Add the comment // TASK-COMPLETED-VERSION immediately above the Version variable in version.go. Add the comment // TASK-COMPLETED-MAIN immediately above package main in cmd/consensus/main.go. Keep the project buildable. Do not commit.'
+  await_idle "$sc" "$sid" "$LEG_TIMEOUT" || return 1
+  if ! grep -q '^// TASK-COMPLETED-VERSION$' "$d/version.go" || ! grep -q '^// TASK-COMPLETED-MAIN$' "$d/cmd/consensus/main.go"; then
+    emit "$sc" fail "requested edits missing, sid=$sid"; return 1
+  fi
+  changed=$(git -C "$d" diff --name-only)
+  if [ "$changed" != "$(printf 'cmd/consensus/main.go\nversion.go')" ] || git -C "$d" diff --quiet; then
+    emit "$sc" fail "expected non-empty diff of both files, got: $changed"; return 1
+  fi
+  if ! (cd "$d" && go build ./...); then
+    emit "$sc" fail "go build ./... failed in scratch repo"; return 1
+  fi
+  emit "$sc" pass "both instructed edits present; git diff non-empty (cmd/consensus/main.go, version.go); scratch repo go build ./... passed"
+}
+
 s1_write_file() {
   local sid; sid=$(new_session "Write a file using your tools") || { emit s1 fail "no session"; return 1; }
   say "$sid" "Use your bash tool to run: echo -n SCN-OK > scn1.txt (then report DONE)."

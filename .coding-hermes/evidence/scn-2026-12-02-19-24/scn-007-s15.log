@@ -1,0 +1,52 @@
+error: unknown scenario 's15' (from --scenarios 's15')
+known: s1|s1_write_file, s2|s2_read_file, s3|s3_bash, s4|s4_conversation_loop, s5|s5_containment, s6|s6_approve_resume, s8|s8_restart_durability, s10|s10_mcp_tool_call, s13|s13_concurrent_sessions
+
+--- reproduction 2 ---
+error: unknown scenario 's15' (from --scenarios 's15')
+known: s1|s1_write_file, s2|s2_read_file, s3|s3_bash, s4|s4_conversation_loop, s5|s5_containment, s6|s6_approve_resume, s8|s8_restart_durability, s10|s10_mcp_tool_call, s13|s13_concurrent_sessions
+exit=2
+
+--- reproduction 3 ---
+error: unknown scenario 's15' (from --scenarios 's15')
+known: s1|s1_write_file, s2|s2_read_file, s3|s3_bash, s4|s4_conversation_loop, s5|s5_containment, s6|s6_approve_resume, s8|s8_restart_durability, s10|s10_mcp_tool_call, s13|s13_concurrent_sessions
+exit=2
+
+--- after adding s15 ---
+server up on :18730 (pid 2916900)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions (not selected)
+--- s15_task_completion
+{"scenario":"s15_task_completion","status":"pass","detail":"both instructed edits present; git diff non-empty (main.go, message.go); scratch go build ./... passed"}
+=== summary ===
+s15_task_completion=PASS
+scenarios run: 1
+failures: 0
+exit=0
+
+--- actual repository copy run ---
+server up on :18730 (pid 3041382)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions (not selected)
+--- s15_task_completion
+{"scenario":"s15_task_completion","status":"pass","detail":"both instructed edits present; git diff non-empty (cmd/consensus/main.go, version.go); scratch repo go build ./... passed"}
+=== summary ===
+s15_task_completion=PASS
+scenarios run: 1
+failures: 0
+exit=0
