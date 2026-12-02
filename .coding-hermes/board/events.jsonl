@@ -1356,3 +1356,9 @@
 {"id":1346,"timestamp":"2026-12-01T22:41:14","event_type":"task_updated","task_id":"DF-CONSENSUS-074","actor":"foreman","detail":"{\"status\":\"in_progress\"}","tick_number":null}
 {"id":1347,"timestamp":"2026-12-01T22:41:36","event_type":"task_updated","task_id":"ROUTE-ADD-038","actor":"foreman","detail":"{\"status\":\"in_progress\"}","tick_number":null}
 {"id":1348,"timestamp":"2026-12-01T22:41:46","event_type":"task_updated","task_id":"WIRE-CONSENSUS-6","actor":"foreman","detail":"{\"status\":\"in_progress\"}","tick_number":null}
+{"id":1349,"timestamp":"2026-12-02T09:31:21","event_type":"task_completed","task_id":"WIRE-CONSENSUS-6","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"12d53835\"}","tick_number":null}
+{"id":1350,"timestamp":"2026-12-02T09:58:13","event_type":"task_completed","task_id":"DF-CONSENSUS-074","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"97150907\"}","tick_number":null}
+{"id":1351,"timestamp":"2026-12-02T10:19:17","event_type":"task_completed","task_id":"ROUTE-ADD-038","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"b65f8c1d\"}","tick_number":null}
+{"id":1352,"timestamp":"2026-12-02T10:29:26","event_type":"task_completed","task_id":"ROUTE-ADD-078","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"194b67e4\"}","tick_number":null}
+{"id":1353,"timestamp":"2026-12-02T10:39:50","event_type":"task_completed","task_id":"DOC-30","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"c5d95da0\"}","tick_number":null}
+{"id":1354,"timestamp":"2026-12-02T10:40:29","event_type":"task_created","task_id":"DOC-32","actor":"foreman","detail":"{\"id\":\"DOC-32\",\"status\":\"pending\"}","tick_number":null}
