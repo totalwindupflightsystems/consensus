@@ -568,7 +568,7 @@ func (r *Runner) normalizeLegacyChecksums(ctx context.Context) error {
 			return fmt.Errorf("migrate: begin checksum normalization: %w", err)
 		}
 		err = func() error {
-			defer tx.Rollback()
+			defer func() { _ = tx.Rollback() }()
 			if err := tx.Exec(ctx, `CREATE TABLE IF NOT EXISTS migration_checksum_normalizations (version INTEGER PRIMARY KEY, old_checksum TEXT NOT NULL, new_checksum TEXT NOT NULL)`); err != nil {
 				return err
 			}
