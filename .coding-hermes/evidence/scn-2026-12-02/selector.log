@@ -1,0 +1,20 @@
+=== harness-scenarios.sh selector self-proof (SCN-CONSENSUS-023) ===
+runner: /home/kara/worktrees/consensus-SCN-CONSENSUS-005/scripts/e2e/harness-scenarios.sh
+
+PASS  unknown: s99 -> rc=2 'unknown scenario 's99''
+PASS  unknown: full-id typo -> rc=2 'unknown scenario 's4_conversation''
+PASS  unknown: mixed s1,s99 -> rc=2 'unknown scenario 's99''
+PASS  unknown: empty selector (',') -> rc=2 'names no scenario'
+PASS  full id accepted: s4_conversation_loop -> [s4_conversation_loop]
+PASS  bare prefix: s4 -> [s4_conversation_loop]
+PASS  bare prefix: s13 (S13 registered) -> [s13_concurrent_sessions]
+PASS  full id accepted: s13_concurrent_sessions -> [s13_concurrent_sessions]
+PASS  prefix isolation: s1 does not match s13 -> [s1_write_file]
+PASS  multi-selector: s1,s3 -> [s1_write_file s3_bash]
+PASS  no selector: every registered scenario -> [s10_mcp_tool_call s13_concurrent_sessions s1_write_file s2_read_file s3_bash s4_conversation_loop s5_containment s6_approve_resume s8_restart_durability]
+PASS  whitespace + trailing comma: ' s1 , s5 ,' -> [s1_write_file s5_containment]
+PASS  order: unknown token rejected before the build (go never invoked)
+PASS  order: a known selector passes validation into the build (rc=1 at build, not 2)
+PASS  static: validation (line 114) precedes build (line 145); run_one uses scenario_selected
+
+self-proof: 15 passed, 0 failed
