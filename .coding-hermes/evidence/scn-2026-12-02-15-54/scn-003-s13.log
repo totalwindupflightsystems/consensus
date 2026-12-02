@@ -1,0 +1,15 @@
+server up on :18472 (pid 1576605)
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s13_concurrent_sessions
+{"scenario":"s13_concurrent_sessions","status":"fail","detail":"session f99a5f0d-ce59-4a7d-8aa5-fca734cc5306: marker file missing: /mnt/ssd/tmp/consensus-scn.rTFSNz/tmp/consensus-workspaces/f99a5f0d-ce59-4a7d-8aa5-fca734cc5306/s13_marker_4.txt"}
+=== summary ===
+s13_concurrent_sessions=FAIL
+scenarios run: 1
+failures: 1
+state kept: /mnt/ssd/tmp/consensus-scn.rTFSNz
