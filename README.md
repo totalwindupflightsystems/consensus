@@ -112,6 +112,9 @@ DEEPSEEK_API_KEY=$DEEPSEEK_API_KEY go test -v -run TestDemo -timeout 300s ./demo
 
 ## The Test Suite Doesn't Lie
 
+For memory-cap observations and the current unestablished minimum, see
+[Memory floor](docs/DEBUGGING.md#memory-floor).
+
 ```bash
 go test -short -count=1 ./...
 ```

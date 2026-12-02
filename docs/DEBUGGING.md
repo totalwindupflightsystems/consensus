@@ -13,6 +13,28 @@ step 4).
 > any non-loopback address (logs an error, disables the listener). Never try to route
 > around it. See [Security](#security) below.
 
+## Memory floor
+
+A minimum memory floor for tests or deployment has **not been established**. A
+2026-12-02 run with systemd's `MemoryMax=3G` (3 GiB, 3221225472 bytes) and
+swap disabled did not reproduce an OOM: cgroup `memory.events` recorded
+`oom 0` and `oom_kill 0`, and `memory.peak` was 1233166336 bytes. The suite
+still exited 1: `internal/chronicle` shim smoke tests reported connection refused
+on ports 8194 and 8195; the same failures occurred without that cap. Do not
+interpret this observation as a proven minimum or skip those tests based on it.
+
+From the repository root, reproduce the capped run with a functioning systemd
+user manager:
+
+```bash
+systemd-run --user --scope -p MemoryMax=3G -p MemorySwapMax=0 -- go test ./... -count=1
+```
+
+The observed result on that host was exit 1 for the shim failures above, not a
+green suite or a memory-floor skip. Results may differ with host load, build
+cache, and environment; capture the full package output and cgroup
+`memory.events` before attributing a failure to OOM.
+
 ## Where it is configured
 
 | What | Value |
