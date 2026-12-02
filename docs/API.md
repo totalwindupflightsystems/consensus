@@ -532,6 +532,114 @@ An authorized session ID with no matching rows returns `200` with `[]`.
 
 ---
 
+## Projects, Routing Rules & Memory Pages
+
+These are the registry writers (DF-CONSENSUS-67): `POST` endpoints for stores
+that previously shipped with read surfaces only. Each registers one row and
+returns `201 Created`; all three require an **admin** key
+(`Authorization: Bearer $CONSENSUS_API_KEY`).
+
+Every field name, type, and status code below is quoted from the bundled
+OpenAPI contract (`specs/openapi/bundled.yaml`, operations `createProject`,
+`createRoutingRule`, and `createMemoryPage`); the example bodies are
+constructed from those request schemas, not invented.
+
+### `POST /api/v1/projects` — register a project
+
+Registers a project in the `projects` store; the opencode `GET /project` read
+path returns the new row. The request schema (`CreateProjectRequest`) has a
+single field: `name` (string, required, maxLength 200).
+
+```bash
+curl -X POST http://localhost:8090/api/v1/projects \
+  -H "Authorization: Bearer cs_ak_..._key" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"ledger-audit"}'
+```
+
+Returns `201 Created` with the created `ProjectRegistration`:
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string (uuid) | Project ID. |
+| `name` | string | The registered project name. |
+| `created_at` | integer (int64) | Creation time as Unix seconds. |
+
+Errors: `400` (malformed JSON or missing `name`), `401` (missing or invalid
+API key), `403` (API key scope does not permit this action), `500`
+(unexpected server error).
+
+### `POST /api/v1/routing-rules` — register an external-event routing rule
+
+Registers a rule in the `routing_rules` store. The webhook router evaluates
+enabled rules by ascending priority and routes matching events to the target
+session (see [Webhooks](#webhooks)). Request schema
+(`CreateRoutingRuleRequest`):
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `name` | string | yes | maxLength 200. |
+| `target_session_id` | string (uuid) | yes | Session that matching events are routed to. |
+| `source_pattern` | string | — | Substring required in the event source. |
+| `event_type_pattern` | string | — | Substring required in the event type. |
+| `payload_pattern` | string | — | Substring required in the JSON payload. |
+| `target_workflow_id` | string | — | Workflow target recorded on routed events. |
+| `priority` | integer | — | Default `0`. |
+| `enabled` | boolean | — | Default `true`. |
+
+At least one of `source_pattern`, `event_type_pattern`, or
+`payload_pattern` is required.
+
+```bash
+curl -X POST http://localhost:8090/api/v1/routing-rules \
+  -H "Authorization: Bearer cs_ak_..._key" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "name": "webhook-ping-router",
+        "target_session_id": "4d1db8f7-3634-4e9e-a613-a07b6df4a587",
+        "source_pattern": "webhook",
+        "event_type_pattern": "ping"
+      }'
+```
+
+Returns `201 Created` with the created `RoutingRule`. `id`, `name`,
+`target_session_id`, `priority`, `enabled`, and `created_at` (RFC 3339) are
+always present; `source_pattern`, `event_type_pattern`, `payload_pattern`,
+and `target_workflow_id` appear when set. Errors: `400` (malformed JSON,
+missing required fields, or no pattern supplied), `401`, `403`, `500`.
+
+### `POST /api/v1/memory-pages` — register a memory page
+
+Registers a named group of memory event IDs in the `memory_pages` store; the
+harness resolves the page while assembling the session's active context.
+Target events must belong to the same session. Request schema
+(`CreateMemoryPageRequest`):
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `session_id` | string (uuid) | yes | Owning session. |
+| `name` | string | yes | maxLength 200. |
+| `target_ids` | array of integer (int64) | — | Memory event IDs, each ≥ 1, at most 1000 items; default `[]`. |
+| `linked_page_ids` | array of integer (int64) | — | Page IDs to link, each ≥ 1, at most 1000 items; default `[]`. |
+
+```bash
+curl -X POST http://localhost:8090/api/v1/memory-pages \
+  -H "Authorization: Bearer cs_ak_..._key" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "session_id": "4d1db8f7-3634-4e9e-a613-a07b6df4a587",
+        "name": "ledger-runbook",
+        "target_ids": [101, 102, 103]
+      }'
+```
+
+Returns `201 Created` with the created `MemoryPage`: `id` (integer),
+`session_id`, `name`, `target_ids`, `linked_page_ids`, and `created_at`
+(RFC 3339). Errors: `400` (malformed JSON or missing required fields), `401`,
+`403`, `409` (resource in wrong state for this action), `500`.
+
+---
+
 ## Approvals
 
 | Route | Description |
