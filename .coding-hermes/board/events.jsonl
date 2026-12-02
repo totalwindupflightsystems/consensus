@@ -1401,3 +1401,6 @@
 {"id":1391,"timestamp":"2026-12-02T16:59:16","event_type":"task_updated","task_id":"README-13","actor":"foreman","detail":"{\"status\":\"pending\"}","tick_number":null}
 {"id":1392,"timestamp":"2026-12-02T16:59:25","event_type":"task_updated","task_id":"DOGFOOD-112","actor":"foreman","detail":"{\"status\":\"pending\"}","tick_number":null}
 {"id":1393,"timestamp":"2026-12-02T16:59:25","event_type":"task_updated","task_id":"PERF-CONS-13","actor":"foreman","detail":"{\"status\":\"pending\"}","tick_number":null}
+{"id":1394,"timestamp":"2026-12-02T18:30:22","event_type":"task_updated","task_id":"QA-CONSENSUS-050","actor":"foreman","detail":"{\"status\":\"in_progress\"}","tick_number":null}
+{"id":1395,"timestamp":"2026-12-02T18:30:37","event_type":"task_updated","task_id":"SCN-CONSENSUS-005","actor":"foreman","detail":"{\"status\":\"in_progress\"}","tick_number":null}
+{"id":1396,"timestamp":"2026-12-02T18:31:10","event_type":"task_updated","task_id":"README-16","actor":"foreman","detail":"{\"status\":\"in_progress\"}","tick_number":null}
