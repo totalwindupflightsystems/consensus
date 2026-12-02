@@ -92,7 +92,7 @@ DEEPSEEK_API_KEY=$DEEPSEEK_API_KEY go test -v -run TestDemo -timeout 300s ./demo
 |---------------|-------------|------------|
 | Agent commits a value, server restarts | Gone. Start over. Burn more tokens. | SQLite WAL preserves the committed artifact; heartbeat can recover active session state. Proven. |
 | Agent makes a bad decision | Good luck finding *why*. The reasoning was evicted 5 turns ago. | Append-only `memory_events` ledger. Full audit trail. Every thought, every tool call, permanently recorded. |
-| Context window hits 128K tokens | Hope your manual truncation didn't cut anything important. | Vector-validated compression. Every summary must pass cosine similarity ≥0.85 against the original. Fail → escalate. No guesswork. |
+| Context window hits 128K tokens | Hope your manual truncation didn't cut anything important. | Vector-validated compression is disabled by default (`compression.enabled: false`); the default DeepSeek provider has no embeddings endpoint. When enabled with an embeddings-capable provider, summaries must pass cosine similarity ≥0.85 against the original or escalate. |
 | "I know the agent mentioned the API key issue somewhere" | `grep` through log files. Good luck. | Semantic retrieval (harness-internal). Embed your query, get ranked results by cosine similarity inside memory compression. No user-facing search endpoint — retrieval powers the compression worker, not a public API. |
 | Two agents running concurrently | Shared dicts. Race conditions. Agent B overwrites Agent A's state. | Session-scoped memory. DB-level isolation. Physically impossible to cross-contaminate. |
 | API rate limit triggers a retry loop | Agent retries 400 times before you notice. $200 gone. | `agent_circuit_breakers`. 3 consecutive errors → session pauses. Configurable per session (`harness.max_consecutive_errors`, default 3). (LLM error paths in planning and task-claim iterations) |
@@ -418,7 +418,7 @@ creating one.
 
 Three commands. You have a running agent harness with:
 - Append-only memory ledger
-- Vector-validated compression (harness-internal)
+- Vector-validated compression (harness-internal; disabled by default)
 - ACID transactions
 - Crash recovery
 - Circuit breakers
@@ -489,7 +489,7 @@ image:
 # ====================================
 # Consensus + PostgreSQL 16 + pgvector, no dev tools.
 #
-# Start:   docker compose -f docker-compose.prod.yml up -d --wait
+# Start and wait for Consensus health: docker compose -f docker-compose.prod.yml up -d --wait
 # Stop:    docker compose -f docker-compose.prod.yml down
 # Logs:    docker compose -f docker-compose.prod.yml logs -f
 #
@@ -553,7 +553,7 @@ services:
     volumes:
       - consensus-data:/home/consensus/data
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://localhost:8090/api/v1/health || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS --connect-timeout 5 --max-time 8 http://localhost:8090/api/v1/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -595,6 +595,7 @@ networks:
 - **[HTTP API Reference](docs/API.md)** — every REST endpoint with request/response examples, auth requirements, and error codes
 - **[Integration Guide](docs/INTEGRATION.md)** — connect external systems: MCP clients (SSE + stdio) and the H3 brain-swap adapter, with worked examples
 - **[Configuration Reference](docs/CONFIG.md)** — YAML configuration reference: every key with its type, compiled default, environment override, and the code that consumes it
+- **HITL approvals** — Use `consensus approve list`, `consensus approve show`, `consensus approve accept`, or `consensus approve reject` to review and decide pending approval requests; see [CLI Exit Codes](docs/CLI-EXIT-CODES.md) for per-verb behavior.
 - **[CLI Exit Codes](docs/CLI-EXIT-CODES.md)** — per-verb exit-code table (0/1/2 + 3–7), the scriptable-CLI rationale, and `set -e`-safe usage examples
 - **[Tools & Skills](docs/TOOLS.md)** — the tool and skill registry: the two seeded built-in tools, registering and executing tools, approval-gated execution, and installing skills — through the HTTP API and the CLI
 - **[Traceability Doctrine](docs/traceability-doctrine.md)** — the repository-local `ch:trace` contract for board claims: required fields, evidence tiers, witness rules, and close-out requirements
@@ -603,9 +604,17 @@ networks:
 
   MCP clients attach to a running `consensus serve` on three surfaces, all JSON-RPC 2.0 (the server listens on `127.0.0.1:8090` by default; worked examples in the guide's §1):
 
-  - **Streamable HTTP** — `POST /mcp` with a JSON-RPC request body answers a JSON-RPC response (`application/json`); the `initialize` response carries your session id in the `Mcp-Session-Id` header (send it back on every follow-up call). `GET /mcp` serves the SSE stream for server-initiated messages.
-  - **SSE over HTTP** — `GET /mcp/sse` opens the event stream; its first `endpoint` event carries the POST target (`data: /mcp/message?sessionId=<id>`). POST each JSON-RPC message there with that `sessionId` — a missing one is a 400, a stale one is 410 Gone.
+  - **Streamable HTTP** — Authenticate `initialize` using `params._meta.authorization` with an API key. `POST /mcp` with a JSON-RPC request body answers a JSON-RPC response (`application/json`); the `initialize` response carries your session id in the `Mcp-Session-Id` header (send it back on every follow-up call). `GET /mcp` serves the SSE stream for server-initiated messages.
+  - **SSE over HTTP** — Authenticate `initialize` using `params._meta.authorization`. `GET /mcp/sse` opens the event stream; its first `endpoint` event carries the POST target (`data: /mcp/message?sessionId=<id>`). POST each JSON-RPC message there with that `sessionId` — a missing one is a 400, a stale one is 410 Gone.
   - **stdio** — `consensus mcp-stdio` speaks JSON-RPC on stdin/stdout (authenticate with `--api-key cs_ak_...` or `CONSENSUS_API_KEY`).
+
+  For Streamable HTTP, set `MCP_API_KEY` on the **client** to your saved bootstrap key and initialize:
+
+  ```bash
+  curl -i -X POST http://localhost:8090/mcp \
+    -H 'Content-Type: application/json' \
+    -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{},\"clientInfo\":{\"name\":\"curl\",\"version\":\"1.0\"},\"_meta\":{\"authorization\":\"$MCP_API_KEY\"}}}"
+  ```
 
   The SSE handshake, end to end:
 
