@@ -21,7 +21,7 @@ Before you start:
 1. **API Key**: You need a [DeepSeek API key](https://platform.deepseek.com/api_keys) (or OpenRouter key)
 2. **Go 1.26+** for the recommended source build (the README's
    "Installing Go 1.26 on a bare Debian/Ubuntu agent" section has the exact
-   commands; go.mod targets `go 1.26.0` / toolchain `go1.26.5`)
+   commands; go.mod targets `go 1.26.0` / toolchain `go1.26.11`)
 3. **Git** and **~50 MB** for the binary + sources
 4. **Docker** is optional, but the GHCR image currently requires authenticated package access
 
@@ -161,7 +161,7 @@ xdg-open http://localhost:8090/chronicle/
 
 ## Installing Go (if needed)
 
-go.mod targets `go 1.26.0` (toolchain `go1.26.5`). Install Go, then return to
+go.mod targets `go 1.26.0` (toolchain `go1.26.11`). Install Go, then return to
 [Option 1](#option-1-build-from-the-public-repository-recommended)
 for the clone, build, config-file init, and serve commands.
 

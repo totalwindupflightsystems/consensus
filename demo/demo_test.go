@@ -65,7 +65,7 @@ func TestDemo_FullAgentHarness(t *testing.T) {
 
 	fmt.Println()
 	fmt.Println("╔══════════════════════════════════════════════════════════════╗")
-	fmt.Println("║     CONSCIENCE — Real LLM-Powered Agent Harness Demo        ║")
+	fmt.Println("║     Consensus — Real LLM-Powered Agent Harness Demo         ║")
 	fmt.Println("╚══════════════════════════════════════════════════════════════╝")
 	fmt.Println()
 
@@ -111,13 +111,20 @@ logging:
 	fmt.Printf("✓ Server started — admin key: %s...\n", adminKey[:25])
 	fmt.Println("✓ Heartbeat loop active — will auto-process sessions")
 
-	// ===================================================================
-	// DEMO 1: Create a session and let the heartbeat process it
+	// DEMO 1: Create a session and let the heartbeat process it.
+	// The goal stays on whitelisted tables (tasks, memory_events — see
+	// internal/security/classifier.go NewTableWhitelist): a goal that writes a
+	// NEW agent-owned table fails deterministically when the model emits the
+	// SQL and ["commit"] in the same turn — the commit path enforces the
+	// DML table whitelist on memory_state_changes (planning.go
+	// applyMemoryStateChanges), while mid-planning turns stage the same SQL
+	// unpoliced. Channel choice is the model's, so only whitelisted writes
+	// are turn-structure-proof.
 	// ===================================================================
 	fmt.Println()
 	fmt.Println("━━━ DEMO 1: Agent Plans & Executes via LLM ━━━")
 
-	s1 := createSession(t, serverURL, adminKey, "Create a table called demo_tasks with columns: id, name, status, created_at. Insert 3 sample tasks.")
+	s1 := createSession(t, serverURL, adminKey, "Insert 3 sample rows into the existing tasks table (use your session id, titles task-1, task-2, task-3), then record a text_block memory event confirming the insert. Use only the existing tasks and memory_events tables; do not create any new tables.")
 	fmt.Printf("   Session %s created\n", s1[:20]+"...")
 	// Wake session: send a message to transition from "booting" to "thinking"
 	sendMsg(t, serverURL, adminKey, s1, "Start working on the task now.")
@@ -156,7 +163,7 @@ logging:
 	fmt.Println()
 	fmt.Println("━━━ DEMO 3: Crash Recovery ━━━")
 
-	s4 := createSession(t, serverURL, adminKey, "Create a table crash_test with a single column 'survived', insert one row with value 'yes', and record a text_block memory event confirming the committed result.")
+	s4 := createSession(t, serverURL, adminKey, "Record a text_block memory event in the existing memory_events table whose content is the committed crash-test result: survived=yes. Use only the existing memory_events table; do not create any new tables.")
 	sendMsg(t, serverURL, adminKey, s4, "Commit the crash test task and its memory record now.")
 	fmt.Printf("   Session %s created — waiting for one committed agent artifact...\n", s4[:20]+"...")
 	if !waitForStatus(t, serverURL, adminKey, s4, []string{"completed", "idle", "failed"}, 30*time.Second) {
@@ -178,7 +185,7 @@ logging:
 
 	// Wake a second iteration and observe the durable planning claim before
 	// killing the process. This is an in-flight crash, not a post-completion kill.
-	sendMsg(t, serverURL, adminKey, s4, "Begin a second transaction that creates crash_test_inflight, but do not reuse the previous result.")
+	sendMsg(t, serverURL, adminKey, s4, "Begin a second transaction that records another memory event noting the in-flight verification pass, but do not reuse the previous result.")
 	inFlightStatus := waitForInFlightStatus(t, serverURL, adminKey, s4, 20*time.Second)
 	if inFlightStatus == "" {
 		t.Fatal("session never entered an in-flight status; refusing to claim a crash-recovery proof")
