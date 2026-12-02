@@ -122,12 +122,28 @@ in-process as `go test -run TestSpecParityGuard ./internal/api/`, which is what
 makes an unspecced route or an un-re-bundled edit fail the suite instead of the
 next manual refresh (specs/024 §A.3, SHIM-SOURCE-003).
 
-**Authoritative path count: 61** (36 opencode shim + 24 native `/api/v1` +
-1 HMAC-authenticated webhook path), including the four `/instance` routes
-(`/instance`, `/instance/path`, `/instance/vcs`, `/instance/vcs/diff`) from
-SPEC-017 §3.10. The embedded `specs/openapi/bundled.yaml` (served at
-`/openapi.json`) is the source of truth — when routes are added or removed,
-update this count in the same change.
+**Authoritative path count: 75** (40 opencode shim + 34 native `/api/v1` +
+1 HMAC-authenticated webhook path = 40 + 34 + 1 = 75), including the four
+`/instance` routes (`/instance`, `/instance/path`, `/instance/vcs`,
+`/instance/vcs/diff`) from SPEC-017 §3.10. The embedded
+`specs/openapi/bundled.yaml` (served at `/openapi.json`) is the source of truth
+— when routes are added or removed, update this count in the same change.
+
+Recompute recipe — measured at the commit that last edited this paragraph.
+Re-run these at the editing commit and restate every term; do not quote the
+numbers forward:
+
+- total path items: `grep -cE "^  /" specs/openapi/bundled.yaml`
+- native `/api/v1` path items: `grep -cE "^  /api/v1" specs/openapi/bundled.yaml`
+- opencode shim path items: `grep -c "paths/shim.yaml#" specs/openapi/openapi.yaml`
+  (every shim path item in the source document is one `$ref` into
+  `specs/openapi/paths/shim.yaml`; this also equals total − native − webhook).
+  Source used: the bundled spec's shim entries, NOT the finer-grained
+  shim-served route surface (`specs/openapi/upstream/consensus-shim-served-surface.yaml`,
+  per-method route entries, 174 unique paths), which is a different unit and
+  does not enter this sum.
+- webhook path items: 1 (`/webhooks/{source}`, HMAC-SHA256-verified in
+  `internal/webhook`).
 
 ---
 
