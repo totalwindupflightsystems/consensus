@@ -1,0 +1,150 @@
+
+===== s13 run port=18740 HARNESS_MODEL=deepseek-v4-pro =====
+Preflight ss -ltn sport = :18740:
+State Recv-Q Send-Q Local Address:Port Peer Address:Port
+server up on :18740 (pid 3800799)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions
+{"scenario":"s13_concurrent_sessions","status":"pass","detail":"4 sessions concurrent: ids distinct in DB, 4 distinct files, 4 distinct contents, no foreign marker in any workspace, all 4 idle"}
+--- s15_task_completion (not selected)
+=== summary ===
+s13_concurrent_sessions=PASS
+scenarios run: 1
+failures: 0
+state kept: /mnt/ssd/tmp/consensus-scn.Xss7Hc
+runner_exit_code=0
+Per-session database diagnostics (fresh DB /mnt/ssd/tmp/consensus-scn.Xss7Hc/db.sqlite):
+                sid                   status  tool_requests  last_error
+------------------------------------  ------  -------------  ----------
+ea944d15-ef42-4625-a3df-3dc771b3f75b  idle                1
+a7bee149-0017-46b9-86bb-fa51fbdd7c7f  idle                1
+ac4a80c0-47a1-4fbd-a472-23318fa4ee60  idle                1
+2afa5c09-3155-4c3f-8e04-620c37bafbca  idle                1
+
+===== s13 run port=18741 HARNESS_MODEL=deepseek-v4-pro =====
+Preflight ss -ltn sport = :18741:
+State Recv-Q Send-Q Local Address:Port Peer Address:Port
+server up on :18741 (pid 3821902)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions
+{"scenario":"s13_concurrent_sessions","status":"pass","detail":"4 sessions concurrent: ids distinct in DB, 4 distinct files, 4 distinct contents, no foreign marker in any workspace, all 4 idle"}
+--- s15_task_completion (not selected)
+=== summary ===
+s13_concurrent_sessions=PASS
+scenarios run: 1
+failures: 0
+state kept: /mnt/ssd/tmp/consensus-scn.ockmiX
+runner_exit_code=0
+Per-session database diagnostics (fresh DB /mnt/ssd/tmp/consensus-scn.ockmiX/db.sqlite):
+                sid                   status  tool_requests  last_error
+------------------------------------  ------  -------------  ----------
+7463c173-f88a-4cb9-9af6-c8f88f650854  idle                1
+c23bb095-b99d-41c3-9b9f-5ae44ba6ce3a  idle                1
+8b5a0231-68c8-4480-bbcd-0bde1bcbf82a  idle                1
+864a1688-f63c-4fa6-88c7-09c94e531866  idle                1
+
+===== s13 run port=18742 HARNESS_MODEL=deepseek-v4-pro =====
+Preflight ss -ltn sport = :18742:
+State Recv-Q Send-Q Local Address:Port Peer Address:Port
+server up on :18742 (pid 3840038)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions
+{"scenario":"s13_concurrent_sessions","status":"pass","detail":"4 sessions concurrent: ids distinct in DB, 4 distinct files, 4 distinct contents, no foreign marker in any workspace, all 4 idle"}
+--- s15_task_completion (not selected)
+=== summary ===
+s13_concurrent_sessions=PASS
+scenarios run: 1
+failures: 0
+state kept: /mnt/ssd/tmp/consensus-scn.juNQGZ
+runner_exit_code=0
+Per-session database diagnostics (fresh DB /mnt/ssd/tmp/consensus-scn.juNQGZ/db.sqlite):
+                sid                   status  tool_requests  last_error
+------------------------------------  ------  -------------  ----------
+f2a33bab-ffb8-493a-932a-22e4771add8b  idle                1
+4cbd4939-db41-4da3-a5fb-e184667ff6fd  idle                1
+129c2619-e525-400b-9fef-5d3a9cc6043d  idle                1
+5db11888-dd9c-4d53-aeae-cf16bd0fbe5b  idle                1
+
+===== s13 run port=18743 HARNESS_MODEL=deepseek-v4-pro =====
+Preflight ss -ltn sport = :18743:
+State Recv-Q Send-Q Local Address:Port Peer Address:Port
+server up on :18743 (pid 3870399)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions
+{"scenario":"s13_concurrent_sessions","status":"pass","detail":"4 sessions concurrent: ids distinct in DB, 4 distinct files, 4 distinct contents, no foreign marker in any workspace, all 4 idle"}
+--- s15_task_completion (not selected)
+=== summary ===
+s13_concurrent_sessions=PASS
+scenarios run: 1
+failures: 0
+state kept: /mnt/ssd/tmp/consensus-scn.Ov2f8v
+runner_exit_code=0
+Per-session database diagnostics (fresh DB /mnt/ssd/tmp/consensus-scn.Ov2f8v/db.sqlite):
+                sid                   status  tool_requests  last_error
+------------------------------------  ------  -------------  ----------
+bfb3cc68-1883-4b39-9723-7a94e0091b66  idle                1
+f13acd9f-46b9-4731-8412-c6a7444e38bb  idle                1
+5e944b78-4eda-4d1c-84b2-002a3426425b  idle                1
+94b4e75d-aba6-4b99-bcfb-4dd796d2359f  idle                1
+
+===== s13 run port=18744 HARNESS_MODEL=deepseek-v4-pro =====
+Preflight ss -ltn sport = :18744:
+State Recv-Q Send-Q Local Address:Port Peer Address:Port
+server up on :18744 (pid 3899592)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions
+{"scenario":"s13_concurrent_sessions","status":"pass","detail":"4 sessions concurrent: ids distinct in DB, 4 distinct files, 4 distinct contents, no foreign marker in any workspace, all 4 idle"}
+--- s15_task_completion (not selected)
+=== summary ===
+s13_concurrent_sessions=PASS
+scenarios run: 1
+failures: 0
+state kept: /mnt/ssd/tmp/consensus-scn.okzx9W
+runner_exit_code=0
+Per-session database diagnostics (fresh DB /mnt/ssd/tmp/consensus-scn.okzx9W/db.sqlite):
+                sid                   status  tool_requests  last_error
+------------------------------------  ------  -------------  ----------
+717ff845-8e65-4240-9257-06da2be02bea  idle                1
+746576eb-e6cb-4950-b6a2-a252758518ae  idle                1
+b2714257-7c72-48bb-a004-dd51e30f5880  idle                1
+15df2b8f-5918-44d3-8abd-f782f9bdb574  idle                1
