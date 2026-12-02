@@ -43,6 +43,19 @@ go build -o bin/consensus ./cmd/consensus/
 ./bin/consensus serve --config consensus.yaml
 ```
 
+**Measured cold-start reference:** on the 8-core bunker-mvp agent
+`dogfood-cons-1016`, a shallow `git clone --depth 1` took 3m40s, the
+`go build -o bin/consensus ./cmd/consensus/` step took 1m36s, and `init`
+took ~1s. Clone to healthy server took ~5m20s. These are observations, not
+a guarantee; the documented clone command above is not the shallow clone used
+for that measurement.
+
+A system Go older than the module toolchain can bootstrap the build when
+automatic toolchain downloads are enabled and available. In that run, system
+Go 1.22.2 automatically downloaded go1.26.5 without intervention. That was
+the toolchain used for the measurement, not the current pin: go.mod now pins
+go1.26.11.
+
 Save the one-time admin key printed by `init`. In a second terminal:
 
 ```bash
@@ -165,9 +178,10 @@ go.mod targets `go 1.26.0` (toolchain `go1.26.11`). Install Go, then return to
 [Option 1](#option-1-build-from-the-public-repository-recommended)
 for the clone, build, config-file init, and serve commands.
 
-> **Debian/Ubuntu: do not use `apt install golang-go`.** The distro package
-> is years older than 1.26 and the build will refuse it. Use the upstream
-> tarball instead (this is the same recipe as the README's "Installing Go
+> **Debian/Ubuntu: do not rely on `apt install golang-go` alone.** The distro
+> package may be years older than 1.26. An older Go can bootstrap the pinned
+> toolchain when automatic downloads work; otherwise use the upstream tarball
+> (the README's "Installing Go
 > 1.26 on a bare Debian/Ubuntu agent" section):
 
 ```bash
@@ -183,8 +197,8 @@ brew install go
 # Windows (WSL2): same tarball steps as Debian/Ubuntu above
 ```
 
-Verify: `go version` should show Go 1.26.x (any 1.26.x works — an older one
-auto-downloads the pinned `go1.26.5` toolchain on first build).
+Verify: `go version` should show Go 1.26.x; an older supported bootstrap Go
+can auto-download the currently pinned `go1.26.11` toolchain on first build.
 
 ---
 
