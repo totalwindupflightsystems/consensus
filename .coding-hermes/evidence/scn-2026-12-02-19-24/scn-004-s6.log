@@ -1,0 +1,16 @@
+server up on :18710 (pid 2754965)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume
+{"scenario":"s6_approve_resume","status":"pass","detail":"approved -> completed write request and successful result -> idle; wrote /mnt/ssd/tmp/consensus-scn.utnx51/tmp/consensus-workspaces/7c5b90c8-7a2c-44a1-980b-5b99ed4242ab/scn6.txt"}
+--- s8_restart_durability (not selected)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions (not selected)
+=== summary ===
+s6_approve_resume=PASS
+scenarios run: 1
+failures: 0
