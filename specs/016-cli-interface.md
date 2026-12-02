@@ -27,15 +27,20 @@ The CLI is a thin client that talks to the Consensus server via the REST API def
 
 ### Supabase Path
 
-```bash
-npm install -g consensus-cli
-# or
-brew install consensus/tap/consensus
+**NOT IMPLEMENTED FOR THIS REPOSITORY.** The following are historical design
+alternatives, not installation commands for this project. Use the source build
+in the [README 5-Minute Setup](../README.md#5-minute-setup) and the Binary Path
+below instead.
+
+```text
+NOT IMPLEMENTED FOR THIS REPOSITORY: npm install -g consensus-cli
+NOT IMPLEMENTED FOR THIS REPOSITORY: brew install consensus/tap/consensus
 ```
 
 ### Binary Path
 
-The CLI is embedded in the Go binary. No separate installation.
+The CLI is embedded in the Go binary. Build it from source as described in the
+[README 5-Minute Setup](../README.md#5-minute-setup); no separate CLI installation is needed.
 
 ```bash
 consensus serve                    # starts server (harness + API + MCP)
@@ -450,6 +455,10 @@ consensus completion fish > ~/.config/fish/completions/consensus.fish
 
 ### Supabase Path
 
+**NOT IMPLEMENTED FOR THIS REPOSITORY.** This is a historical design; use the
+source build in the [README 5-Minute Setup](../README.md#5-minute-setup) and
+section 3's Binary Path instead.
+
 TypeScript CLI distributed via npm. Uses the REST API (SPEC-015) for all operations.
 
 ```
@@ -486,7 +495,7 @@ func main() {
 
 | Feature | Supabase | PocketBase |
 |---|---|---|
-| CLI binary | npm package (`consensus-cli`) | Embedded in Go binary |
+| CLI binary | **NOT IMPLEMENTED FOR THIS REPOSITORY:** npm package (`consensus-cli`); use the [README source build](../README.md#5-minute-setup) / section 3 Binary Path | Embedded in Go binary |
 | `serve` | Starts Go binary with harness + API + MCP | Starts Go binary with embedded SQLite |
 | `init` | Runs SQL script via Supabase client | Runs migrations on embedded SQLite |
 | `session *` | REST API calls | REST API calls (same endpoints) |
