@@ -466,11 +466,10 @@ routes:
     evidence: "api_session_routes.go handleApiSessionList (ROUTE-ADD-037; source item SHIM-DRIFT-033 in the board row's citation — the committed artifact assigns positional ids, where SHIM-DRIFT-033 is POST /experimental/workspace; the operation identity this row covers is GET /api/session v2.session.list): serves the declared v2.session.list 200 SessionsResponse {data: SessionV2Info[], cursor} with an empty (never null) data array and an empty cursor object. The handler READS this runtime's real sessions store (migration 001 §3.2, the table the v1 /session routes and the harness use) and an unreadable store answers the declared InvalidRequestError 400 (this operation declares no 5xx arm), but no sessions row can be truthfully reshaped into a SessionV2Info: the declared id must match ^ses while sessions.id is a native UUID (and parentID likewise), projectID has no counterpart (sessions.project_id names an internal project row, not the declared v2 projectID), cost is a monetary number the runtime never records (it records token counts), tokens requires reasoning and cache read/write splits the store does not carry, time requires an updated timestamp sessions does not keep, title is not agent_name/goal and location requires a per-session workspace directory the shim does not track — at least eight of the required twelve members would be invented, so the declared 200 answers the empty non-null collection (the handleApiModelList/handleQuestionList reshape-refusal precedent). Every declared query parameter is validated against the pinned schema: workspace (blank, or not matching ^wrk), order (outside the asc|desc enum), limit (non-numeric or blank), directory/project/subpath (present-but-blank) answer the declared InvalidRequestError 400 with the offending field named, and a supplied cursor answers the declared InvalidCursorError 400 because this surface never issues cursor.previous/cursor.next (search is free-form in the document — no pattern, enum or minLength — so it is never refused). Unauthenticated requests answer the declared UnauthorizedError 401 via the exact-path v2EnvelopeRoutePaths entry (server.go); exact path only, never an /api/session/* catch-all, so the declared /api/session/{sessionID}[...] operation family keeps the net/http default 404 its own rows are filed against, and the v1 /session family is untouched."
   - path: /api/session
     method: POST
-    outcome: 501-typed
+    outcome: 200
     auth: api-key
-    x-shim-intentional-narrowing: true
-    narrowing-rationale: "Consensus does not own the opencode session lifecycle: it derives one session per agent run and has no create-session contract to execute, so v2.session.create cannot be served without fabricating a session object and its identifiers. Registering the exact /api/session mount means the declared sibling method reaches the handler, and SHIM-GAP-002 forbids a registered route from answering a lying 404/405 for a declared operation — the typed not_implemented envelope names v2.session.create, exactly as bare POST /pty names pty.create and POST /api/pty names v2.pty.create. Serving the operation for real is ROUTE-ADD-038's row; this narrowing leaves with it."
-    evidence: "api_session_routes.go handleApiSessionList POST arm (ROUTE-ADD-037): answers the typed not_implemented envelope naming v2.session.create, with the declared UnauthorizedError 401 via the exact-path v2EnvelopeRoutePaths entry. The operation's declared 200 SessionsResponse and its declared 400 input arms stay unserved until ROUTE-ADD-038; the entry is pinned by TestApiSessionListPostAnswersTyped501NamingSessionCreate and by the notImplementedRoutes one-to-one gate (TestNotImplementedTableMatchesDeclaredSurfaceArtifact)."
+    other_methods_outcome: method-missing
+    evidence: "api_session_create.go handleApiSessionCreate (ROUTE-ADD-038; the exact /api/session mux entry dispatches POST to this handler before handleApiSessionList runs): serves the declared v2.session.create 200 {data: {id, agent_name, goal, status}} carrying the id the runtime's sessions service really created (svc.CreateSession) — never a synthesized session object; the request body is validated strictly (one JSON object, required non-blank agent_name and goal), every body violation answers the declared 400 InvalidRequestError naming the offending member, a runtime create failure or missing session id answers the same declared 400 rather than an undeclared 5xx, and unauthenticated requests answer the declared UnauthorizedError 401 via the exact-path v2EnvelopeRoutePaths entry. Pinned by TestApiSessionCreateReturnsRuntimeSessionID, TestApiSessionCreateRejectsMalformedBodies and TestApiSessionCreateUnauthenticatedUsesV2Envelope (api_session_create_test.go). This row replaces the ROUTE-ADD-037 501-typed narrowing, which leaves with the row that serves the operation for real."
 
   # ── v2 session active (ROUTE-ADD-039) ──
   - path: /api/session/active
@@ -1335,6 +1334,107 @@ routes:
       handleExperimentalWorkspaceCreate (experimental_workspace.go, ROUTE-ADD-077;
       operationId experimental.workspace.create): strict validation of
       {id?, type*, branch?, extra?}, then declared 400 WorkspaceCreateError.
+
+  - path: /experimental/workspace/adapter
+    method: GET
+    outcome: 200
+    auth: api-key
+    other_methods_outcome: method-missing
+    evidence: >
+      server.go exact /experimental/workspace/adapter registration to
+      handleExperimentalWorkspaceAdapter (experimental_workspace_siblings.go,
+      ROUTE-ADD-078; operationId experimental.workspace.adapter.list): the
+      runtime operates no workspace adapter registry, so the declared 200
+      Adapter[] is truthfully an empty (never null) array — an entry would
+      assert a {type, name, description} adapter that does not exist (the
+      ROUTE-ADD-076 workspace-list truthfulness precedent). A
+      present-but-blank directory/workspace selector answers the declared 400
+      BadRequestError; undeclared methods answer 405 METHOD_NOT_ALLOWED; the
+      registration is exact, so no workspace sibling is claimed. Pinned by
+      TestExperimentalWorkspaceAdapterServesDeclaredContract.
+
+  - path: /experimental/workspace/status
+    method: GET
+    outcome: 200
+    auth: api-key
+    other_methods_outcome: method-missing
+    evidence: >
+      server.go exact /experimental/workspace/status registration to
+      handleExperimentalWorkspaceStatus (experimental_workspace_siblings.go,
+      ROUTE-ADD-079; operationId experimental.workspace.status): no workspace
+      is registered in this runtime, so there is no
+      WorkspaceEventConnectionStatus connection whose state could be reported
+      and the declared 200 is the empty (never null) array; a
+      present-but-blank directory/workspace selector answers the declared 400
+      BadRequestError; undeclared methods answer 405. Pinned by
+      TestExperimentalWorkspaceStatusServesDeclaredContract.
+
+  - path: /experimental/workspace/sync-list
+    method: POST
+    outcome: 204
+    auth: api-key
+    other_methods_outcome: method-missing
+    evidence: >
+      server.go exact /experimental/workspace/sync-list registration to
+      handleExperimentalWorkspaceSyncList (experimental_workspace_siblings.go,
+      ROUTE-ADD-080; operationId experimental.workspace.syncList): the
+      operation registers the workspaces the adapters report; this runtime has
+      no adapters, so the adapter set is empty and the declared 204 is the
+      truthful result of registering nothing (the body-less-success
+      convention, ROUTE-ADD-042/049). A present-but-blank directory/workspace
+      selector answers the declared 400 BadRequestError; undeclared methods
+      answer 405. Pinned by
+      TestExperimentalWorkspaceSyncListServesDeclaredContract.
+
+  - path: /experimental/workspace/warp
+    method: POST
+    outcome: 204
+    auth: api-key
+    other_methods_outcome: method-missing
+    evidence: >
+      server.go exact /experimental/workspace/warp registration to
+      handleExperimentalWorkspaceWarp (experimental_workspace_siblings.go,
+      ROUTE-ADD-081; operationId experimental.workspace.warp): validates the
+      declared body {id: ^wrk|string|null, sessionID*, copyChanges?}
+      (additionalProperties:false) and resolves sessionID against the REAL
+      sessions store — an unreadable store answers the declared 400
+      InvalidRequestError and a well-formed request for a session this
+      instance does not hold answers the declared 404 NotFoundError. For a
+      held session, id=null ("detach to the local project") answers the
+      declared 204: the runtime keeps no workspace binding to detach, so the
+      body-less success asserts nothing. A body naming a target workspace
+      answers the declared 400 WorkspaceWarpError — no adapter or persistent
+      workspace store exists to move the session's sync history into. Blank
+      directory/workspace selectors and malformed bodies answer the declared
+      400 InvalidRequestError. Pinned by
+      TestExperimentalWorkspaceWarpServesDeclaredContract.
+
+  - path: /experimental/workspace/{id}
+    method: DELETE
+    outcome: 400
+    auth: api-key
+    other_methods_outcome: method-missing
+    x-shim-error-contract-narrowing: true
+    narrowing-rationale: >
+      The runtime keeps no workspace adapter registry and no persistent
+      workspace store, so no ^wrk id names a workspace to remove and the
+      declared 200 Workspace cannot be produced without inventing type, name,
+      projectID and timeUsed for a removal that never happened (the
+      session.unshare precedent, SHIM-NARROWED-021, and the workspace.create
+      rationale, SHIM-NARROWED-108). The handler validates the declared path id
+      and selectors and answers the declared 400; widening requires the
+      workspace adapter registry and persistence the create row names.
+    evidence: >
+      server.go exact /experimental/workspace/{id} registration to
+      handleExperimentalWorkspaceRemove (experimental_workspace_siblings.go,
+      ROUTE-ADD-082; operationId experimental.workspace.remove): a path id that
+      violates the declared ^wrk pattern answers the declared 400
+      InvalidRequestError (kind Path); a present-but-blank directory/workspace
+      selector answers the declared 400 BadRequestError; a well-formed request
+      answers the declared 400 InvalidRequestError naming the missing
+      workspace registry rather than fabricating the declared 200 Workspace.
+      Undeclared methods answer 405 METHOD_NOT_ALLOWED. Pinned by
+      TestExperimentalWorkspaceRemoveServesDeclaredErrorContract.
 
   # ── Experimental MCP resources ──
   # ROUTE-ADD-073 / source item SHIM-DRIFT-013 in this artifact's positional

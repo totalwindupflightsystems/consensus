@@ -464,6 +464,11 @@ func shimGap005Requests() map[string]shimGap005Request {
 		// narrowing recorded in specs/018 §12.3).
 		"v2.session.message":            {http.MethodGet, "/api/session/s_gap5/message/msg-42", ""},
 		"experimental.workspace.create": {http.MethodPost, "/experimental/workspace", `{"type":"unknown"}`},
+		// ROUTE-ADD-082: a well-formed ^wrk id and no selectors is every
+		// declared input the remove operation accepts; no workspace registry
+		// exists, so the declared 400 InvalidRequestError is the answer and the
+		// declared 200 Workspace is never fabricated.
+		"experimental.workspace.remove": {http.MethodDelete, "/experimental/workspace/wrk_gap5", ""},
 	}
 }
 

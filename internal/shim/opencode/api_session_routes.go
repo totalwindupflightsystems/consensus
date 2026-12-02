@@ -50,16 +50,12 @@ import (
 //	      v2EnvelopeRoutePaths carries this exact path).
 //	405 METHOD_NOT_ALLOWED — methods the pinned document does not declare on
 //	      this path at all (PUT, PATCH, DELETE).
-//	501 not_implemented — POST /api/session (v2.session.create), the declared
-//	      sibling method on this exact path. It is a SEPARATE declared operation
-//	      with its own contract row (ROUTE-ADD-038) and is answered the typed
-//	      not_implemented envelope naming v2.session.create, exactly as bare
-//	      POST /pty and POST /api/pty do (SHIM-GAP-002): registering the exact
-//	      path makes the declared sibling method reach this handler, and a
-//	      registered route may not lie with a 404/405-free empty success. The
-//	      narrowing is recorded in the served surface and in
-//	      notImplementedRoutes, and it leaves with the row that serves the
-//	      operation for real.
+//	POST /api/session — the declared sibling operation v2.session.create
+//	      (ROUTE-ADD-038) is dispatched to handleApiSessionCreate by the exact
+//	      /api/session mux entry (server.go) BEFORE this handler runs; that
+//	      route serves the create contract for real (declared 200, 400, 401).
+//	      This handler therefore never sees a POST and this file's arm list
+//	      claims nothing about it.
 //
 // Why the 200 answers an EMPTY data array: the runtime's sessions store
 // (migration 001, the table the v1 /session routes and the harness read) is
@@ -102,16 +98,10 @@ import (
 // file doc comment for the arm-by-arm contract and for why the declared 200
 // carries an empty data array.
 //
-// POST is the declared sibling operation v2.session.create (ROUTE-ADD-038),
-// which the mux entry for the exact /api/session path dispatches to
-// handleApiSessionCreate (server.go) BEFORE this handler runs — that route
-// serves the create contract for real. This handler therefore never sees a
-// POST: the typed not_implemented arm it used to carry was unreachable dead
-// code, and WIRE-CONSENSUS-2 removed it rather than leave a 501 stub in the
-// tree that no request can reach (the law: never answer — or pretend to be
-// able to answer — a success for work that did not happen). Every method the
-// document does not declare on this path keeps the METHOD_NOT_ALLOWED
-// envelope answered by apiV2RequireGet below.
+// POST /api/session is the declared sibling operation v2.session.create
+// (ROUTE-ADD-038), dispatched to handleApiSessionCreate by the mux entry
+// before this handler runs — that route serves the create contract for
+// real, so this handler never sees a POST and carries no stub arm.
 func (s *Server) handleApiSessionList(w http.ResponseWriter, r *http.Request) {
 	if !apiV2RequireGet(w, r) {
 		return
