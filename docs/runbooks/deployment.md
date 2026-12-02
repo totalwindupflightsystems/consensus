@@ -85,12 +85,47 @@ The CLI preflights the implicit Consensus server at port 8090 before running mos
 
 You can use the equivalent `CONSENSUS_SERVER=http://127.0.0.1:19999` environment variable instead of `--server`.
 
+### Migration checksum status and legacy upgrades
+
+Migration records are stored in `schema_versions`. Current checksums are
+SHA-256 hashes of the embedded migration SQL. Older installations used the
+SQL byte length encoded as hexadecimal. The compatibility check accepts a
+nonempty hexadecimal value of at most five characters as a legacy checksum,
+even when it differs from the length of the current SQL: the earlier SQL may
+have had a different length.
+
+This is an **assumption, not proof**. A short hexadecimal value could instead
+be corrupted or manually changed; neither its format nor a matching length
+proves which SQL was historically applied. Normalizing it to the hash of the
+current embedded SQL chooses upgrade availability over detecting all historical
+drift. After normalization, the hash is a baseline for detecting subsequent
+changes, not evidence that the current SQL was originally executed. Audit the
+ledger and compare trusted backups or deployment records before accepting this
+trade-off, especially for installations where the migration history is unclear.
+Do not simply overwrite a suspected mismatch to make an upgrade proceed.
+
+`consensus migrate status` reports per-version checksum classifications:
+
+| Classification | Meaning | Operator action |
+| --- | --- | --- |
+| `content-hash match` | A recorded content hash matches the embedded SQL; this is not independent proof of historical execution. | Continue normal checks. |
+| `legacy-normalized` | A short legacy-format checksum was accepted under the assumption above and normalized to the current content hash. Its legacy origin must remain persistently identifiable after normalization and later restarts. | Review the original value and supporting records; retain the provenance for audit. |
+| `genuine drift` | A nonempty recorded checksum is neither the current content hash nor an accepted legacy-format value, with a matching embedded migration. An applied version missing from both backends is separately reported as drift. | Investigate against trusted migration history and backups before applying pending migrations. |
+
+A short checksum awaiting an upgrade is shown as `legacy-pending normalization`;
+an empty checksum is shown as `checksum missing`, not as a match. Normalization
+records the old and new checksums in `migration_checksum_normalizations` in the
+same transaction as the rewrite, and logs `version`, `old_checksum`, and
+`new_content_hash`. Past normalizations made before this audit table existed
+cannot be reconstructed. A migration belonging to the other backend is excluded
+from checksum comparison and the missing-file drift check. The runner blocks
+applying pending migrations when drift is detected.
+
 ### Migration Safety
 
-- All migrations are wrapped in transactions
-- Idempotent — safe to re-run
-- Version-tracked in `schema_migrations` table
+- Version-tracked in `schema_versions`
 - Down migrations are destructive — test in staging first
+- Back up the database and preserve migration provenance before upgrading.
 
 ---
 
