@@ -102,7 +102,7 @@ Evaluated in this order; the last applicable source wins.
 
 | Order | Source | Applies when | Side effect |
 |---|---|---|---|
-| 1 | `CONSENSUS_API_KEY` | always when set | — |
+| 1 | `CONSENSUS_API_KEY` | always when set | **Overrides every later source, including a dedicated provider key.** A `cs_ak_...` API auth key here becomes the LLM credential, so every LLM call 401s naming its tail; startup then prints `CONSENSUS_API_KEY was used as the LLM key because it set llm.api_key (ladder rank 1)` (DF-CONSENSUS-086). Leave it unset on the server |
 | 2 | `OPENAI_API_KEY` | `llm.provider: openai` **and** key still empty | — |
 | 3 | `ANTHROPIC_API_KEY` | `llm.provider: anthropic` **and** key still empty | — |
 | 4 | `DEEPSEEK_API_KEY` | key empty, or key is an unresolved `${...}`, or the file value is concrete but no earlier env source claimed it | If no base URL and no provider override were set, forces `llm.base_url: https://api.deepseek.com/v1`; if that host is DeepSeek and `default_model` is still empty, sets `deepseek-v4-flash` |
@@ -110,6 +110,14 @@ Evaluated in this order; the last applicable source wins.
 
 Checked last on purpose: a shell that exports both a leftover DeepSeek key and an OpenRouter
 key ends up on OpenRouter (`internal/config/config.go:447-468`).
+
+> **Rank 1 is the trap (DF-CONSENSUS-086).** `CONSENSUS_API_KEY` is the *client-side* API
+> auth key (a `cs_ak_...` Bearer secret), not an LLM credential, yet it wins the ladder
+> unconditionally — so exporting it alongside `DEEPSEEK_API_KEY` sends the auth secret to the
+> LLM endpoint, the startup probe 401s naming the `cs_ak_` tail, and the circuit breaker
+> trips. Boots in that state now warn verbatim: `CONSENSUS_API_KEY was used as the LLM key
+> because it set llm.api_key (ladder rank 1)`. The fix is to leave it unset on the server and
+> export only the provider key; it remains the right variable for CLI/curl clients.
 
 ---
 

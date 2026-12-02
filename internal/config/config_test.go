@@ -1245,3 +1245,116 @@ database:
 		}
 	})
 }
+
+// TestApplyStartupValidationsNamesConsensusAPIKeyAsLLMKey is the regression for
+// DF-CONSENSUS-086. CONSENSUS_API_KEY is documented as the HTTP auth key (a
+// cs_ak_... Bearer secret) but is rank 1 of the llm.api_key ladder, so
+// exporting it next to DEEPSEEK_API_KEY — the combination the old README .env
+// recipe presented — sends the auth key to the LLM endpoint and the startup
+// probe 401s naming a cs_ak_ tail. Whatever the ladder decides, the startup
+// diagnostic must name the cause with the exact sentence instead of failing
+// silently. Hermetic: no network, no real credentials.
+func TestApplyStartupValidationsNamesConsensusAPIKeyAsLLMKey(t *testing.T) {
+	t.Run("both keys exported: auth key wins and the cause is stated", func(t *testing.T) {
+		hermeticEnv(t)
+		t.Setenv("DEEPSEEK_API_KEY", "sk-dedicated-provider-key")
+		t.Setenv("CONSENSUS_API_KEY", "cs_ak_bootstrap_admin_key")
+
+		cfg := Defaults()
+		applyEnvOverrides(&cfg)
+
+		// Pin the documented ladder outcome this warning explains. If a future
+		// change reorders rank 1, this assertion fails loudly instead of
+		// leaving a stale diagnostic behind.
+		if cfg.LLM.APIKey != "cs_ak_bootstrap_admin_key" {
+			t.Fatalf("LLM.APIKey = %q, want the CONSENSUS_API_KEY value (rank 1); ladder changed — update this regression", cfg.LLM.APIKey)
+		}
+		if got := cfg.APIKeyEnvSource(); got != "CONSENSUS_API_KEY" {
+			t.Fatalf("APIKeyEnvSource() = %q, want CONSENSUS_API_KEY", got)
+		}
+
+		warns, err := cfg.ApplyStartupValidations()
+		if err != nil {
+			t.Fatalf("ApplyStartupValidations: %v", err)
+		}
+		var got string
+		for _, w := range warns {
+			if strings.Contains(w, ConsensusAPIKeyAsLLMKeyWarning) {
+				got = w
+			}
+		}
+		if got == "" {
+			t.Fatalf("no startup warning contained %q; warns = %v", ConsensusAPIKeyAsLLMKeyWarning, warns)
+		}
+		if !strings.Contains(got, "DEEPSEEK_API_KEY") {
+			t.Errorf("diagnostic does not name the shadowed provider key: %q", got)
+		}
+	})
+
+	t.Run("provider key only: no auth-key diagnostic", func(t *testing.T) {
+		hermeticEnv(t)
+		t.Setenv("DEEPSEEK_API_KEY", "sk-dedicated-provider-key")
+
+		cfg := Defaults()
+		applyEnvOverrides(&cfg)
+
+		if got := cfg.APIKeyEnvSource(); got != "DEEPSEEK_API_KEY" {
+			t.Fatalf("APIKeyEnvSource() = %q, want DEEPSEEK_API_KEY", got)
+		}
+		if cfg.LLM.APIKey != "sk-dedicated-provider-key" {
+			t.Fatalf("LLM.APIKey = %q, want the DEEPSEEK_API_KEY value", cfg.LLM.APIKey)
+		}
+
+		warns, err := cfg.ApplyStartupValidations()
+		if err != nil {
+			t.Fatalf("ApplyStartupValidations: %v", err)
+		}
+		for _, w := range warns {
+			if strings.Contains(w, ConsensusAPIKeyAsLLMKeyWarning) {
+				t.Errorf("the auth-key diagnostic fired without CONSENSUS_API_KEY: %q", w)
+			}
+		}
+	})
+
+	t.Run("cs_ak auth key alone is named as a non-credential", func(t *testing.T) {
+		hermeticEnv(t)
+		t.Setenv("CONSENSUS_API_KEY", "cs_ak_bootstrap_admin_key")
+
+		cfg := Defaults()
+		applyEnvOverrides(&cfg)
+
+		warns, err := cfg.ApplyStartupValidations()
+		if err != nil {
+			t.Fatalf("ApplyStartupValidations: %v", err)
+		}
+		found := false
+		for _, w := range warns {
+			if strings.Contains(w, ConsensusAPIKeyAsLLMKeyWarning) && strings.Contains(w, "not an LLM credential") {
+				found = true
+			}
+		}
+		if !found {
+			t.Fatalf("a cs_ak_ key used as llm.api_key produced no explanatory warning; warns = %v", warns)
+		}
+	})
+
+	t.Run("mock provider stays quiet", func(t *testing.T) {
+		hermeticEnv(t)
+		t.Setenv("DEEPSEEK_API_KEY", "sk-dedicated-provider-key")
+		t.Setenv("CONSENSUS_API_KEY", "cs_ak_bootstrap_admin_key")
+
+		cfg := Defaults()
+		applyEnvOverrides(&cfg)
+		cfg.LLM.Provider = "mock"
+
+		warns, err := cfg.ApplyStartupValidations()
+		if err != nil {
+			t.Fatalf("ApplyStartupValidations: %v", err)
+		}
+		for _, w := range warns {
+			if strings.Contains(w, ConsensusAPIKeyAsLLMKeyWarning) {
+				t.Errorf("mock provider cannot 401 on an LLM key, yet warned: %q", w)
+			}
+		}
+	})
+}

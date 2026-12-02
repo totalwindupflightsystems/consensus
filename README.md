@@ -237,6 +237,16 @@ go build -o bin/consensus ./cmd/consensus/
 ./bin/consensus serve --config consensus.yaml
 ```
 
+> **Never export `CONSENSUS_API_KEY` on the server.** It is the *client-side*
+> API auth key (a `cs_ak_...` Bearer secret), **not** an LLM credential — and it
+> is rank 1 of the `llm.api_key` ladder, so when `DEEPSEEK_API_KEY` is also set
+> it wins, the first LLM call 401s naming the `cs_ak_` tail, and the circuit
+> breaker trips. Export only the provider key on the server. Since
+> DF-CONSENSUS-086 that boot prints the cause verbatim — `CONSENSUS_API_KEY was
+> used as the LLM key because it set llm.api_key (ladder rank 1)` — but the
+> remedy is to leave `CONSENSUS_API_KEY` unset and use it only in CLI/curl
+> clients (see [Configuration](#configuration)).
+
 Save the one-time admin key printed by `init`. On first boot, `serve` also
 prints the bootstrap admin key once on stdout (stored hashed, never printed
 again) — save it when you see it. In a second terminal, verify the
@@ -325,9 +335,14 @@ docker run -d \
   -p 8090:8090 \
   -e CONSENSUS_DB_URL="postgres://user:***@host:5432/consensus?sslmode=require" \
   -e DEEPSEEK_API_KEY="$DEEPSEEK_API_KEY" \
-  -e CONSENSUS_API_KEY="cs_ak_your_secret_key" \
   ghcr.io/totalwindupflightsystems/consensus:latest
 ```
+
+> Do **not** add `-e CONSENSUS_API_KEY=...` to either `docker run` recipe. It
+> outranks `DEEPSEEK_API_KEY` as the LLM key (rank 1 of the `llm.api_key`
+> ladder), so a `cs_ak_...` auth key becomes the LLM credential and every call
+> 401s. Create API keys after first boot through `POST /api/v1/auth/keys`
+> (see [docs/API.md](docs/API.md#api-key-management)).
 
 #### Port 8090 already in use? (stale sidecar shadowing)
 
@@ -448,7 +463,7 @@ no expiry).
 | `LM_STUDIO_BASE_URL` | unset (fallback disabled) | Optional LM Studio fallback after primary retries; see [LM Studio fallback routing](docs/quickstart-cross-platform.md#lm-studio-fallback-routing) for precedence and an example |
 | `CONSENSUS_LLM_PROVIDER` | `openai` (with the DeepSeek endpoint and `deepseek-v4-flash` when only `DEEPSEEK_API_KEY` is set) | Override the LLM provider; `deepseek` is a first-class alias for the OpenAI-compatible DeepSeek client (`openai`, `anthropic`, `openrouter`, `deepseek`, `mock`) |
 | `CONSENSUS_LLM_MODEL` | provider-specific | Override the default LLM model |
-| `CONSENSUS_API_KEY` | — | Protect the API with an auth key |
+| `CONSENSUS_API_KEY` | — | **Not an LLM key.** Rank-1 override for `llm.api_key`, so a `cs_ak_...` value here is sent to the LLM provider and 401s; it is also the client-side key the CLI/curl client sends for server auth. Leave it unset on the server whenever `DEEPSEEK_API_KEY`/`OPENAI_API_KEY`/`OPENROUTER_API_KEY` is set — a boot that still does so warns `CONSENSUS_API_KEY was used as the LLM key because it set llm.api_key (ladder rank 1)` |
 | `CONSENSUS_DB_URL` | `sqlite://$HOME/.consensus/consensus.db` | PostgreSQL or SQLite DSN |
 | `CONSENSUS_CONFIG` | auto-discovered | Explicit configuration file path |
 | `CONSENSUS_HOSTNAME` | `127.0.0.1` | Server bind address |
@@ -475,7 +490,8 @@ image:
 # Logs:    docker compose -f docker-compose.prod.yml logs -f
 #
 # Prerequisites:
-#   - .env file with DEEPSEEK_API_KEY, CONSENSUS_API_KEY
+#   - .env file with DEEPSEEK_API_KEY (do NOT add CONSENSUS_API_KEY: it is
+#     rank 1 of the llm.api_key ladder and would shadow the provider key)
 #   - Docker Engine 24+ with Compose v2
 #
 # axiom:trace work_item=prod-docker-compose spec=specs/003-database.md
@@ -527,7 +543,6 @@ services:
       - --log-level
       - ${CONSENSUS_LOG_LEVEL:-info}
     environment:
-      - CONSENSUS_API_KEY=${CONSENSUS_API_KEY}
       - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
       - CONSENSUS_LLM_BASE_URL=${CONSENSUS_LLM_BASE_URL:-}
       - CONSENSUS_AUTO_SYNC=${CONSENSUS_AUTO_SYNC:-24h}

@@ -36,10 +36,24 @@ type Config struct {
 	Crier       CrierConfig       `yaml:"crier"`
 	// configPath tracks the file that was loaded (for informational use).
 	configPath string
+	// apiKeyEnvSource records which environment variable actually supplied the
+	// effective llm.api_key in applyEnvOverrides ("" when the key came from the
+	// config file or the compiled default). DF-CONSENSUS-086: startup needs
+	// this to name the cause of a 401, because CONSENSUS_API_KEY — documented
+	// as the API *auth* key — outranks every dedicated provider key in the
+	// ladder, so exporting both silently sends the auth secret to the LLM.
+	apiKeyEnvSource string
 }
 
 // Path returns the config file path that was loaded, or "" if no file was loaded.
 func (c *Config) Path() string { return c.configPath }
+
+// APIKeyEnvSource returns the environment variable that supplied the effective
+// llm.api_key (e.g. "DEEPSEEK_API_KEY", "CONSENSUS_API_KEY"), or "" when no
+// environment variable claimed the key. DF-CONSENSUS-086 exposes it so the
+// startup diagnostic — and the regression test for it — can reason about the
+// rank-1 CONSENSUS_API_KEY shadowing instead of guessing from the key value.
+func (c *Config) APIKeyEnvSource() string { return c.apiKeyEnvSource }
 
 // ServerConfig holds HTTP server settings.
 type ServerConfig struct {
@@ -535,6 +549,11 @@ func applyEnvOverrides(cfg *Config) {
 	if apiKeyEnvSource == "DEEPSEEK_API_KEY" && configAPIKeyIsConcrete && configAPIKey != cfg.LLM.APIKey {
 		slog.Warn("LLM API key: using DEEPSEEK_API_KEY from environment (overrides config file value)")
 	}
+
+	// DF-CONSENSUS-086: remember which variable actually won the ladder so
+	// ApplyStartupValidations can name the cause of an auth failure. Not a
+	// YAML field: it is process state, not configuration.
+	cfg.apiKeyEnvSource = apiKeyEnvSource
 }
 
 // isMockProviderName reports whether the resolved llm.provider selects the
@@ -543,6 +562,23 @@ func applyEnvOverrides(cfg *Config) {
 func isMockProviderName(provider string) bool {
 	return strings.EqualFold(strings.TrimSpace(provider), "mock")
 }
+
+// ConsensusAPIKeyAsLLMKeyWarning is the exact startup sentence printed when
+// CONSENSUS_API_KEY supplied llm.api_key while a dedicated provider key was
+// also exported (DF-CONSENSUS-086). CONSENSUS_API_KEY is documented as the API
+// auth key (a cs_ak_... secret), yet it is rank 1 of the llm.api_key ladder
+// and unconditionally overwrites DEEPSEEK_API_KEY/OPENAI_API_KEY/etc. A user
+// who follows an older README recipe and exports both therefore sends the auth
+// key to the LLM endpoint, gets a bare 401 naming the cs_ak_ tail, trips the
+// circuit breaker — with nothing pointing at the real cause. This sentence is
+// asserted verbatim by TestApplyStartupValidationsNamesConsensusAPIKeyAsLLMKey
+// and quoted in README/docs, so treat it as a stable user-facing string.
+const ConsensusAPIKeyAsLLMKeyWarning = "CONSENSUS_API_KEY was used as the LLM key because it set llm.api_key (ladder rank 1)"
+
+// providerKeyEnvVars lists the dedicated LLM credential variables in the order
+// the ladder consults them (docs/CONFIG.md §3), minus CONSENSUS_API_KEY — the
+// point of DF-CONSENSUS-086 is that the auth key is NOT a provider key.
+var providerKeyEnvVars = []string{"DEEPSEEK_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "OPENROUTER_API_KEY"}
 
 // ApplyStartupValidations checks the effective configuration for problems
 // that would fail at runtime. Non-fatal misconfigurations are corrected in
@@ -584,6 +620,31 @@ func (cfg *Config) ApplyStartupValidations() ([]string, error) {
 			return warns, fmt.Errorf("LLM API key not configured (set DEEPSEEK_API_KEY, CONSENSUS_API_KEY, " +
 				"or set llm.provider=mock together with the CONSENSUS_MOCK_LLM=1 env var); " +
 				"an empty key silently burns auth-fail iterations before the harness PAUSE")
+		}
+	}
+
+	// DF-CONSENSUS-086: name the trap instead of leaving a bare 401. When
+	// CONSENSUS_API_KEY supplied llm.api_key, the failure mode is invisible:
+	// the probe 401s against the default OpenAI endpoint while naming a
+	// cs_ak_ tail, and the circuit breaker trips. Two triggers are covered —
+	// (1) a dedicated provider key was also exported and lost rank 1, which is
+	// exactly the old README .env recipe, and (2) the winning "key" is
+	// literally a cs_ak_ API auth secret, which no provider accepts.
+	if cfg.apiKeyEnvSource == "CONSENSUS_API_KEY" && !isMockProviderName(cfg.LLM.Provider) {
+		shadowed := ""
+		for _, name := range providerKeyEnvVars {
+			if os.Getenv(name) != "" {
+				shadowed = name
+				break
+			}
+		}
+		switch {
+		case shadowed != "":
+			warns = append(warns, ConsensusAPIKeyAsLLMKeyWarning+
+				" — "+shadowed+" is also exported but rank 1 overwrites it, so every LLM call will 401; unset CONSENSUS_API_KEY (it is the HTTP auth key, a Bearer cs_ak_... secret) and keep only the provider key")
+		case strings.HasPrefix(cfg.LLM.APIKey, "cs_ak_"):
+			warns = append(warns, ConsensusAPIKeyAsLLMKeyWarning+
+				" — a cs_ak_ value is an API auth key, not an LLM credential; unset CONSENSUS_API_KEY and export the provider key (DEEPSEEK_API_KEY/OPENAI_API_KEY/OPENROUTER_API_KEY) instead")
 		}
 	}
 

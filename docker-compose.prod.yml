@@ -7,7 +7,8 @@
 # Logs:    docker compose -f docker-compose.prod.yml logs -f
 #
 # Prerequisites:
-#   - .env file with DEEPSEEK_API_KEY, CONSENSUS_API_KEY
+#   - .env file with DEEPSEEK_API_KEY (do NOT add CONSENSUS_API_KEY: it is
+#     rank 1 of the llm.api_key ladder and would shadow the provider key)
 #   - Docker Engine 24+ with Compose v2
 #
 # axiom:trace work_item=prod-docker-compose spec=specs/003-database.md
@@ -59,7 +60,6 @@ services:
       - --log-level
       - ${CONSENSUS_LOG_LEVEL:-info}
     environment:
-      - CONSENSUS_API_KEY=${CONSENSUS_API_KEY}
       - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
       - CONSENSUS_LLM_BASE_URL=${CONSENSUS_LLM_BASE_URL:-}
       - CONSENSUS_AUTO_SYNC=${CONSENSUS_AUTO_SYNC:-24h}
