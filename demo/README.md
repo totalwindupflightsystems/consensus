@@ -38,7 +38,7 @@ endpoint. Passes in under 60 seconds.
 
 ```
 ╔══════════════════════════════════════════════════════════════╗
-║     CONSCIENCE — Real LLM-Powered Agent Harness Demo        ║
+║     Consensus — Real LLM-Powered Agent Harness Demo         ║
 ╚══════════════════════════════════════════════════════════════╝
 
 ✓ Server started — admin key: cs_ak_...

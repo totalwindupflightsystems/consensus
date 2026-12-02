@@ -55,24 +55,24 @@ This isn't theoretical. It's running. Right now. With real DeepSeek API calls.
 
 ━━━ DEMO 2: Multi-Topic Sessions ━━━
    ┌─ Demo 2a (Security) ─────────────────────────────
-   │ Status: idle | Iterations: 2
-   │ Memory events: 4
-  💬 Cross-site request forgery (CSRF): an attacker tricks a user
-      into performing unwanted actions on a trusted site
-  💬 Cross-site scripting (XSS): an attacker injects malicious
-      scripts into web pages viewed by other users
-  💬 SQL injection: an attacker inserts malicious SQL code into
-      input fields to manipulate database queries
+   │ Status: idle | Iterations: 2 | Tokens: 1666 in / 668 out
+   │ Memory events: 5
+  💬 [text_block] Security audit complete. Three common web vulnerabilities have been stored as me...
+  💬 [text_block] Vulnerability 3: Cross-Site Request Forgery (CSRF) — A malicious site tricks a...
+  💬 [text_block] Vulnerability 2: Cross-Site Scripting (XSS) — Attacker-supplied scripts are re...
+  💬 [text_block] Vulnerability 1: SQL Injection (SQLi) — Untrusted input is concatenated into S...
+    [user_message] Start the security audit now.
    └─────────────────────────────────────────
 
 ━━━ DEMO 3: Crash Recovery ━━━
-   ✓ Committed agent artifact recorded before crash
+   Pre-crash committed evidence: durable_agent_artifacts=2 user_messages=1 memory_events=3 staging_buffer={none} stranded=0 stranded_entries=[]
    ✓ Observed in-flight status "planning"
    💥 Server killed while work was in flight
    ✓ Database intact on disk
-   Recovery diagnostics: staging_buffer={...} stranded=N stranded_entries=[...]
+   Recovery diagnostics after abnormal exit: durable_agent_artifacts=2 user_messages=2 memory_events=4 staging_buffer={none} stranded=0 stranded_entries=[]
    ✓ Server restarted
-   ✓ Same committed agent artifact remains after restart
+   ✓ Committed agent artifact survived restart: durable_agent_artifacts=2 user_messages=2 memory_events=4 staging_buffer={none} stranded=0 stranded_entries=[]
+   ℹ In-flight transaction is not claimed as durable; staged/executed residue is reported above
 ```
 
 Real LLM calls. Real committed agent output survives `kill -9`. The open
@@ -157,7 +157,7 @@ The repository is anonymously cloneable, so the source build is the working
 fresh-user path:
 
 **Requirements:** building requires the Go toolchain — go.mod targets
-`go 1.26.0` (toolchain `go1.26.5`). A bare Debian/Ubuntu agent (a fresh VPS,
+`go 1.26.0` (toolchain `go1.26.11`). A bare Debian/Ubuntu agent (a fresh VPS,
 a bunker box) ships with no Go at all, and the distro `apt` package
 (`golang-go`) is years older than 1.26 — install the upstream toolchain
 first, then come back here. Node.js and Bun are not required to build or run Consensus;
@@ -171,28 +171,59 @@ The three steps — download the tarball, extract to `/usr/local`, add it to
 `PATH` — then verify:
 
 ```bash
-# 1. Download (amd64; on arm64 use go1.26.5.linux-arm64.tar.gz)
-curl -fLO https://go.dev/dl/go1.26.5.linux-amd64.tar.gz
+# 1. Download (amd64; on arm64 use go1.26.11.linux-arm64.tar.gz)
+curl -fLO https://go.dev/dl/go1.26.11.linux-amd64.tar.gz
 
 # 2. Extract to /usr/local (remove any older tree first — tar will not
 #    overwrite a stale /usr/local/go cleanly)
 sudo rm -rf /usr/local/go
-sudo tar -C /usr/local -xzf go1.26.5.linux-amd64.tar.gz
+sudo tar -C /usr/local -xzf go1.26.11.linux-amd64.tar.gz
 
 # 3. Put the toolchain on PATH for future shells
 echo 'export PATH=$PATH:/usr/local/go/bin' >> ~/.profile
 source ~/.profile   # or log out and back in
 
-# 4. Verify — must print go1.26.x
+# 4. Verify — must print go1.26.11
 go version
-# → go version go1.26.5 linux/amd64
+# → go version go1.26.11 linux/amd64
 ```
 
-`go.mod` declares `go 1.26.0` with `toolchain go1.26.5`, so any 1.26.x local
-toolchain works: if yours is older than the pinned toolchain, the go command
-downloads the exact pinned one on first build. Without `sudo`, extract into
+`go.mod` declares `go 1.26.0` with `toolchain go1.26.11`, so any 1.26.x local
+toolchain works: if yours is older than the pinned toolchain, the first
+build prints `go: downloading go1.26.11` and builds with the exact pinned
+version. Without `sudo`, extract into
 your home directory instead (`mkdir -p ~/go-toolchain && tar -C ~/go-toolchain
--xzf go1.26.5.linux-amd64.tar.gz` and put `~/go-toolchain/go/bin` on `PATH`).
+-xzf go1.26.11.linux-amd64.tar.gz` and put `~/go-toolchain/go/bin` on `PATH`).
+
+If that auto-download cannot run — no route to the module proxy, or a
+hardened sandbox that blocks toolchain fetches — install the pinned
+toolchain explicitly. Run these OUTSIDE the module directory (from your
+home directory); they install a version-pinned Go wrapper into `$HOME/go/bin`:
+
+```bash
+cd ~   # outside the consensus module
+go install golang.org/dl/go1.26.11@latest
+go1.26.11 download
+```
+
+Then build through the wrapper — `~/go/bin/go1.26.11 build -o bin/consensus
+./cmd/consensus/` — or put `~/go/bin` first on `PATH` and call every Go
+command as `go1.26.11`.
+
+> **`go install` is not supported for this project — clone + build is the
+> only supported source install.** The hosting repository
+> (`github.com/totalwindupflightsystems/consensus`, the URL cloned below)
+> and the Go module path (`module github.com/wojons/consensus` in `go.mod`)
+> are different names, a leftover of the original author namespace. Renaming
+> the module would rewrite every import path in the tree, so the two names
+> deliberately stay. Consequence: `go install
+> github.com/totalwindupflightsystems/consensus/cmd/consensus@latest` is
+> rejected with `version constraints conflict: ... module declares its path
+> as: github.com/wojons/consensus but was required as:
+> github.com/totalwindupflightsystems/consensus`, and `go install
+> github.com/wojons/consensus/cmd/consensus@latest` fails with `remote:
+> Repository not found` (nothing is hosted at the module path). Neither form
+> works; build from a clone instead.
 
 ```bash
 git clone https://github.com/totalwindupflightsystems/consensus.git
