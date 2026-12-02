@@ -62,6 +62,10 @@ func TestDemo_FullAgentHarness(t *testing.T) {
 	if apiKey == "" {
 		t.Skip("DEEPSEEK_API_KEY not set")
 	}
+	// Prevent unrelated inherited keys from overriding the selected provider.
+	t.Setenv("OPENROUTER_API_KEY", "")
+	t.Setenv("CONSENSUS_API_KEY", "")
+	t.Setenv("OPENAI_API_KEY", "")
 
 	fmt.Println()
 	fmt.Println("╔══════════════════════════════════════════════════════════════╗")
@@ -78,10 +82,9 @@ func TestDemo_FullAgentHarness(t *testing.T) {
   bootstrap_api_key_ttl: 2160h
   admin_api_key_ttl: 2160h
 llm:
-  default_model: deepseek-chat
+  default_model: deepseek-flash
   provider: openai
   base_url: https://api.deepseek.com/v1
-  api_key: %s
   max_context_tokens: 128000
   max_output_tokens: 16384
 harness:
@@ -94,11 +97,22 @@ database:
   max_open_conns: 4
 logging:
   level: info
-`, demoPort, apiKey, dbPath)
+`, demoPort, dbPath)
 	_ = os.WriteFile(configPath, []byte(config), 0644)
 
 	// Start server
-	adminKey, cmd, _, err := startServer(t, configPath)
+	adminKey, cmd, serverLog, err := startServer(t, configPath)
+	t.Cleanup(func() {
+		if t.Failed() && serverLog != nil {
+			_ = cmd.Process.Kill()
+			_ = cmd.Wait()
+			for _, line := range strings.Split(serverLog.String(), "\n") {
+				if strings.Contains(line, "level=ERROR") {
+					t.Log(strings.ReplaceAll(line, apiKey, "[REDACTED]"))
+				}
+			}
+		}
+	})
 	if err != nil {
 		t.Fatalf("start: %v", err)
 	}
@@ -132,8 +146,8 @@ logging:
 
 	// Wait for heartbeat to pick it up (max 3 iterations at 3s heartbeat = ~15s)
 	fmt.Println("   Waiting for heartbeat to process session...")
-	if !waitForStatus(t, serverURL, adminKey, s1, []string{"completed", "idle", "failed"}, 30*time.Second) {
-		t.Log("   ⚠ Session still processing — showing partial results")
+	if !waitForStatus(t, serverURL, adminKey, s1, []string{"completed", "idle"}, 75*time.Second) {
+		t.Fatalf("demo 1 did not reach a terminal status: %s", sessionStatus(t, serverURL, adminKey, s1))
 	}
 
 	showSessionResult(t, serverURL, adminKey, s1, "Demo 1")
@@ -144,14 +158,18 @@ logging:
 	fmt.Println()
 	fmt.Println("━━━ DEMO 2: Multi-Topic Sessions ━━━")
 
-	s2 := createSession(t, serverURL, adminKey, "You are a security auditor. List 3 common web vulnerabilities and store each as a memory event.")
+	s2 := createSession(t, serverURL, adminKey, "You are a security auditor. List 3 common web vulnerabilities and store each as a text_block event in the existing memory_events table. Do not create tables or write to any other table.")
 	sendMsg(t, serverURL, adminKey, s2, "Start the security audit now.")
-	s3 := createSession(t, serverURL, adminKey, "You are a performance engineer. Identify 3 database optimization strategies and record them.")
+	s3 := createSession(t, serverURL, adminKey, "You are a performance engineer. Identify 3 database optimization strategies and record each as a text_block event in the existing memory_events table. Do not create tables or write to any other table.")
 	sendMsg(t, serverURL, adminKey, s3, "Start the performance analysis now.")
 
 	fmt.Println("   Waiting for both sessions to process...")
-	waitForStatus(t, serverURL, adminKey, s2, []string{"completed", "idle", "failed"}, 30*time.Second)
-	waitForStatus(t, serverURL, adminKey, s3, []string{"completed", "idle", "failed"}, 30*time.Second)
+	if !waitForStatus(t, serverURL, adminKey, s2, []string{"completed", "idle"}, 75*time.Second) {
+		t.Fatalf("demo 2a did not reach a terminal status: %s", sessionStatus(t, serverURL, adminKey, s2))
+	}
+	if !waitForStatus(t, serverURL, adminKey, s3, []string{"completed", "idle"}, 75*time.Second) {
+		t.Fatalf("demo 2b did not reach a terminal status: %s", sessionStatus(t, serverURL, adminKey, s3))
+	}
 
 	showSessionResult(t, serverURL, adminKey, s2, "Demo 2a (Security)")
 	fmt.Println()
@@ -166,7 +184,7 @@ logging:
 	s4 := createSession(t, serverURL, adminKey, "Record a text_block memory event in the existing memory_events table whose content is the committed crash-test result: survived=yes. Use only the existing memory_events table; do not create any new tables.")
 	sendMsg(t, serverURL, adminKey, s4, "Commit the crash test task and its memory record now.")
 	fmt.Printf("   Session %s created — waiting for one committed agent artifact...\n", s4[:20]+"...")
-	if !waitForStatus(t, serverURL, adminKey, s4, []string{"completed", "idle", "failed"}, 30*time.Second) {
+	if !waitForStatus(t, serverURL, adminKey, s4, []string{"completed", "idle"}, 75*time.Second) {
 		// INT-CI-016: name the session and its last observed status — under
 		// host load the setup stall was a paused session, and the bare
 		// message burned the remaining budgets with no attribution.
@@ -303,7 +321,7 @@ func sendMsg(t *testing.T, url, key, sid, content string) {
 // ============================================================================
 
 func createSession(t *testing.T, url, key, goal string) string {
-	body := fmt.Sprintf(`{"agent_name":"demo","model_id":"deepseek-chat","goal":"%s"}`, goal)
+	body := fmt.Sprintf(`{"agent_name":"demo","model_id":"deepseek-flash","goal":"%s"}`, goal)
 	resp := api(t, url, key, "POST", "/api/v1/sessions", body)
 	var r struct {
 		ID string `json:"id"`
@@ -385,8 +403,8 @@ func waitForStatus(t *testing.T, url, key, sid string, targets []string, timeout
 			// operator resumes. Return early with attribution instead of burning
 			// the caller's full budget (the tier-1 reds of 2026-11-28 waited out
 			// sequential 30s budgets here on a paused session).
-			if status == "paused" {
-				t.Logf("waitForStatus: session %s is 'paused' — the pause wall holds it; no terminal status will be reached (INT-CI-016 fail-fast)", sid)
+			if status == "paused" || status == "failed" {
+				t.Logf("waitForStatus: session %s ended in %q (fail-fast)", sid, status)
 				return false
 			}
 			time.Sleep(2 * time.Second)
