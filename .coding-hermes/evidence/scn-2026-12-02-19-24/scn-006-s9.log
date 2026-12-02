@@ -1,0 +1,12 @@
+error: unknown scenario 's9' (from --scenarios 's9')
+known: s1|s1_write_file, s2|s2_read_file, s3|s3_bash, s4|s4_conversation_loop, s5|s5_containment, s6|s6_approve_resume, s8|s8_restart_durability, s10|s10_mcp_tool_call, s13|s13_concurrent_sessions
+
+--- reproduction 1 ---
+error: unknown scenario 's9' (from --scenarios 's9')
+known: s1|s1_write_file, s2|s2_read_file, s3|s3_bash, s4|s4_conversation_loop, s5|s5_containment, s6|s6_approve_resume, s8|s8_restart_durability, s10|s10_mcp_tool_call, s13|s13_concurrent_sessions
+scenario exit: 2
+
+--- reproduction 2 ---
+error: unknown scenario 's9' (from --scenarios 's9')
+known: s1|s1_write_file, s2|s2_read_file, s3|s3_bash, s4|s4_conversation_loop, s5|s5_containment, s6|s6_approve_resume, s8|s8_restart_durability, s10|s10_mcp_tool_call, s13|s13_concurrent_sessions
+scenario exit: 2
