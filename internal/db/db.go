@@ -66,6 +66,19 @@ type Tx interface {
 // Row is a single row result from a query.
 type Row map[string]any
 
+// WriteTxBeginner is implemented by backends that can open a transaction with
+// the write lock already held (SQLite: BEGIN IMMEDIATE). Callers that know a
+// transaction's first statement is a write should prefer it: on a WAL
+// database a deferred transaction takes a read snapshot first, and any
+// committed write from another connection before its own first write makes
+// that write fail with SQLITE_BUSY_SNAPSHOT (517) — a state the busy handler
+// is never invoked for, so busy_timeout cannot recover it. A write-intent
+// transaction queues on busy_timeout instead and can never lose that race.
+// Backends without this capability keep the deferred BeginTx behavior.
+type WriteTxBeginner interface {
+	BeginWriteTx(ctx context.Context) (Tx, error)
+}
+
 // Config holds database connection configuration.
 type Config struct {
 	// URL is the database connection string.
