@@ -26,6 +26,7 @@
 | /api/question/request | GET | v2.question.request.list | 200,400,401 | 200 |
 | /api/reference | GET | v2.reference.list | 200,400,401 | 200 |
 | /api/session | GET | v2.session.list | 200,400,401 | 200 |
+| /api/session | POST | v2.session.create | 200,400,401 | 200 |
 | /api/session/active | GET | v2.session.active | 200,400,401 | 200 |
 | /api/session/{sessionID} | GET | v2.session.get | 200,400,401,404 | 200 |
 | /api/session/{sessionID}/agent | POST | v2.session.switchAgent | 204,400,401,404 | 204 |
@@ -63,9 +64,17 @@
 | /experimental/project/{projectID}/copy | DELETE | v2.projectCopy.remove | 204,400 | 204 |
 | /experimental/project/{projectID}/copy | POST | v2.projectCopy.create | 200,400 | 200 |
 | /experimental/project/{projectID}/copy/generate-name | POST | experimental.projectCopy.generateName | 200,400 | 200 |
+| /experimental/project/{projectID}/copy/refresh | POST | v2.projectCopy.refresh | 204,400 | 204 |
+| /experimental/resource | GET | experimental.resource.list | 200,400 | 200 |
+| /experimental/session | GET | experimental.session.list | 200,400 | 200 |
+| /experimental/session/{sessionID}/background | POST | experimental.session.background | 200,400 | 200 |
 | /experimental/tool | GET | tool.list | 200,400 | 200 |
 | /experimental/tool/ids | GET | tool.ids | 200,400 | 200 |
 | /experimental/workspace | GET | experimental.workspace.list | 200,400 | 200 |
+| /experimental/workspace/adapter | GET | experimental.workspace.adapter.list | 200,400 | 200 |
+| /experimental/workspace/status | GET | experimental.workspace.status | 200,400 | 200 |
+| /experimental/workspace/sync-list | POST | experimental.workspace.syncList | 204,400 | 204 |
+| /experimental/workspace/warp | POST | experimental.workspace.warp | 204,400,404 | 204 |
 | /experimental/worktree | DELETE | worktree.remove | 200,400 | 200 |
 | /experimental/worktree | GET | worktree.list | 200,400 | 200 |
 | /experimental/worktree | POST | worktree.create | 200,400 | 200 |
