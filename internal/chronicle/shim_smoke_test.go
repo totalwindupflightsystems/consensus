@@ -69,7 +69,9 @@ func startServe(t *testing.T, tmpDir, dbPath string) string {
 	go func() { done <- cmd.Wait() }()
 	t.Cleanup(func() {
 		_ = cmd.Process.Kill()
-		<-done
+		if werr := <-done; werr != nil {
+			t.Logf("shim server exited after kill: %v", werr)
+		}
 	})
 	baseURL := fmt.Sprintf("http://127.0.0.1:%d", port)
 	client := &http.Client{Timeout: 250 * time.Millisecond}
