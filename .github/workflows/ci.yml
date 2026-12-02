@@ -24,6 +24,9 @@ jobs:
       - name: Test (short)
         run: make test-short
 
+      - name: Test (chronicle)
+        run: go test ./internal/chronicle -count=1
+
       # DF-CONSENSUS-65 regression gate. TestDF65ToolCallHandoffRealBinary skips
       # under -short, so `make test-short` above never runs it and a revert of
       # 73d3c972 would leave this job green. This step runs it non-short and

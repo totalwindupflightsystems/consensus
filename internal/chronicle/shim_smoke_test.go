@@ -5,11 +5,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 	"time"
 )
@@ -28,38 +30,70 @@ func buildBin(t *testing.T, tmpDir string) string {
 	return binPath
 }
 
-func startServe(t *testing.T, tmpDir, dbPath string, port int) *exec.Cmd {
+func startServe(t *testing.T, tmpDir, dbPath string) string {
 	t.Helper()
 	binPath := buildBin(t, tmpDir)
-	initCmd := exec.Command(binPath, "init", "--db-url", "sqlite://"+dbPath)
-	initCmd.Dir = tmpDir
-	_, _ = initCmd.CombinedOutput()
-
-	configYAML := fmt.Sprintf(`server:
-  hostname: 127.0.0.1
-  port: %d
-llm:
-  default_model: deepseek-chat
-  provider: openai
-  base_url: https://api.deepseek.com/v1
-  api_key: %s
-  max_context_tokens: 128000
-database:
-  url: "sqlite://%s"
-`, port, os.Getenv("DEEPSEEK_API_KEY"), dbPath)
-	_ = os.WriteFile(filepath.Join(tmpDir, "consensus.yaml"), []byte(configYAML), 0644)
-
-	ctx := t.Context()
-	cmd := exec.CommandContext(ctx, binPath, "serve",
-		"--config", filepath.Join(tmpDir, "consensus.yaml"),
-		"--port", fmt.Sprintf("%d", port),
-		"--adapter", "opencode",
-	)
-	cmd.Dir = tmpDir
-	if err := cmd.Start(); err != nil {
-		t.Fatalf("serve: %v", err)
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Skipf("cannot reserve a loopback port for shim server: %v", err)
 	}
-	return cmd
+	port := listener.Addr().(*net.TCPAddr).Port
+	_ = listener.Close()
+
+	configYAML := fmt.Sprintf("server:\n  hostname: 127.0.0.1\n  port: %d\nllm:\n  provider: mock\ndatabase:\n  url: %q\n", port, "sqlite://"+dbPath)
+	configPath := filepath.Join(tmpDir, "consensus.yaml")
+	if err := os.WriteFile(configPath, []byte(configYAML), 0600); err != nil {
+		t.Fatalf("write config: %v", err)
+	}
+	logFile, err := os.Create(filepath.Join(tmpDir, "serve.log"))
+	if err != nil {
+		t.Fatalf("create server log: %v", err)
+	}
+	t.Cleanup(func() { _ = logFile.Close() })
+	cmd := exec.CommandContext(t.Context(), binPath, "serve", "--config", configPath,
+		"--port", fmt.Sprintf("%d", port), "--adapter", "opencode")
+	cmd.Dir = tmpDir
+	for _, item := range os.Environ() {
+		key, _, _ := strings.Cut(item, "=")
+		if strings.HasPrefix(key, "CONSENSUS_") || key == "OPENROUTER_API_KEY" || key == "DEEPSEEK_API_KEY" || key == "OPENAI_API_KEY" || key == "ANTHROPIC_API_KEY" {
+			continue
+		}
+		cmd.Env = append(cmd.Env, item)
+	}
+	cmd.Env = append(cmd.Env, "CONSENSUS_MOCK_LLM=1")
+	cmd.Stdout, cmd.Stderr = logFile, logFile
+	if err := cmd.Start(); err != nil {
+		t.Fatalf("start shim server on port %d: %v", port, err)
+	}
+	done := make(chan error, 1)
+	go func() { done <- cmd.Wait() }()
+	t.Cleanup(func() {
+		_ = cmd.Process.Kill()
+		<-done
+	})
+	baseURL := fmt.Sprintf("http://127.0.0.1:%d", port)
+	client := &http.Client{Timeout: 250 * time.Millisecond}
+	deadline := time.Now().Add(10 * time.Second)
+	var lastErr error
+	for time.Now().Before(deadline) {
+		select {
+		case err := <-done:
+			done <- err // cleanup must still reap the result
+			output, _ := os.ReadFile(logFile.Name())
+			t.Fatalf("shim server exited before binding port %d: %v\nstdout/stderr:\n%s", port, err, output)
+		default:
+		}
+		resp, err := client.Get(baseURL + "/global/health")
+		if err == nil {
+			_ = resp.Body.Close()
+			return baseURL
+		}
+		lastErr = err
+		time.Sleep(100 * time.Millisecond)
+	}
+	output, _ := os.ReadFile(logFile.Name())
+	t.Fatalf("shim server did not bind port %d within 10s: %v\nstdout/stderr:\n%s", port, lastErr, output)
+	return ""
 }
 
 func TestShimEndpoints(t *testing.T) {
@@ -69,13 +103,7 @@ func TestShimEndpoints(t *testing.T) {
 
 	tmpDir := t.TempDir()
 	dbPath := filepath.Join(tmpDir, "shim-test.db")
-	port := 8194
-
-	serveCmd := startServe(t, tmpDir, dbPath, port)
-	defer func() { _ = serveCmd.Process.Kill() }()
-	time.Sleep(2 * time.Second)
-
-	baseURL := fmt.Sprintf("http://127.0.0.1:%d", port)
+	baseURL := startServe(t, tmpDir, dbPath)
 	client := &http.Client{Timeout: 5 * time.Second}
 
 	type check struct {
@@ -154,13 +182,7 @@ func TestShimHealthEndpoint(t *testing.T) {
 
 	tmpDir := t.TempDir()
 	dbPath := filepath.Join(tmpDir, "shim-health.db")
-	port := 8195
-
-	serveCmd := startServe(t, tmpDir, dbPath, port)
-	defer func() { _ = serveCmd.Process.Kill() }()
-	time.Sleep(2 * time.Second)
-
-	baseURL := fmt.Sprintf("http://127.0.0.1:%d", port)
+	baseURL := startServe(t, tmpDir, dbPath)
 	client := &http.Client{Timeout: 5 * time.Second}
 
 	// Doc endpoint (known working)
