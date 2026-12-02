@@ -110,6 +110,37 @@ func (d *DB) BeginTx(ctx context.Context) (db.Tx, error) {
 	return &Tx{tx: tx, active: true}, nil
 }
 
+// BeginWriteTx opens a transaction that already holds SQLite's write lock
+// (BEGIN IMMEDIATE) instead of the deferred BEGIN database/sql issues.
+//
+// DF-CONSENSUS-074: a deferred transaction that reads first takes a WAL
+// snapshot at that read; when another connection (the API's per-request
+// rate-limit accounting, a message POSTed mid-turn) commits before this
+// transaction's first write, SQLite refuses the upgrade with
+// SQLITE_BUSY_SNAPSHOT (517). The busy handler is never invoked for 517 —
+// waiting cannot repair a stale snapshot — so busy_timeout cannot rescue it,
+// which is how every planning turn used to end in a WARN + retry.
+//
+// BEGIN IMMEDIATE queues on busy_timeout instead (writer-vs-writer is a
+// waitable state) and makes the transaction the writer from birth, so no
+// later statement can lose a snapshot race. Callers whose first statement is
+// a write should use this; read-only transactions keep BeginTx so a reader
+// never excludes writers.
+func (d *DB) BeginWriteTx(ctx context.Context) (db.Tx, error) {
+	// database/sql cannot issue a custom BEGIN for Tx, so own a connection
+	// explicitly: every statement on this connection runs inside the
+	// transaction until COMMIT/ROLLBACK.
+	conn, err := d.conn.Conn(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("sqlite: begin write tx: acquire connection: %w", err)
+	}
+	if _, err := conn.ExecContext(ctx, "BEGIN IMMEDIATE"); err != nil {
+		_ = conn.Close()
+		return nil, fmt.Errorf("sqlite: begin write tx: %w", err)
+	}
+	return &writeTx{conn: conn, active: true}, nil
+}
+
 // Exec executes a query without returning rows.
 func (d *DB) Exec(ctx context.Context, query string, args ...any) error {
 	_, err := d.conn.ExecContext(ctx, query, args...)
@@ -235,6 +266,110 @@ func (tx *Tx) Rollback() error {
 func (tx *Tx) IsActive() bool {
 	return tx.active
 }
+
+// ============================================================================
+// Write-intent transaction (BEGIN IMMEDIATE)
+// ============================================================================
+
+// writeTx is a transaction begun with BEGIN IMMEDIATE by BeginWriteTx. It
+// owns a dedicated connection for its whole life (database/sql's Tx cannot
+// issue SQL before BEGIN), so its statements all run inside the transaction
+// and nothing can interleave on that connection.
+type writeTx struct {
+	conn      *sql.Conn
+	sessionID string
+	active    bool
+}
+
+// Exec executes a query within the transaction.
+func (tx *writeTx) Exec(ctx context.Context, query string, args ...any) error {
+	_, err := tx.conn.ExecContext(ctx, query, args...)
+	if err != nil {
+		return fmt.Errorf("sqlite tx: exec: %w", err)
+	}
+	return nil
+}
+
+// Query executes a query that returns rows within the transaction.
+func (tx *writeTx) Query(ctx context.Context, query string, args ...any) ([]db.Row, error) {
+	rows, err := tx.conn.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, fmt.Errorf("sqlite tx: query: %w", err)
+	}
+	defer func() { _ = rows.Close() }()
+	return scanRows(rows)
+}
+
+// QueryRow executes a query that returns at most one row within the transaction.
+func (tx *writeTx) QueryRow(ctx context.Context, query string, args ...any) (db.Row, error) {
+	rows, err := tx.conn.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, fmt.Errorf("sqlite tx: query row: %w", err)
+	}
+	defer func() { _ = rows.Close() }()
+
+	if !rows.Next() {
+		return nil, fmt.Errorf("sqlite tx: no rows in result")
+	}
+
+	row, err := scanSingleRow(rows)
+	if err != nil {
+		return nil, err
+	}
+
+	if rows.Next() {
+		return nil, fmt.Errorf("sqlite tx: multiple rows returned")
+	}
+
+	return row, rows.Err()
+}
+
+// SetSessionContext stores the session ID for Go-layer RLS enforcement.
+// SQLite doesn't have native RLS, so session-filtering happens in Go hooks.
+func (tx *writeTx) SetSessionContext(_ context.Context, sessionID string) error {
+	tx.sessionID = sessionID
+	return nil
+}
+
+// Commit commits the transaction and releases its connection. The context is
+// always Background: a cancelled caller must not leave the connection bound to
+// an open write transaction (database/sql's Tx rolls back on context cancel;
+// an explicitly-owned connection has nobody else to do it).
+func (tx *writeTx) Commit() error {
+	if !tx.active {
+		return nil
+	}
+	tx.active = false
+	_, err := tx.conn.ExecContext(context.Background(), "COMMIT")
+	closeErr := tx.conn.Close()
+	if err != nil {
+		return fmt.Errorf("sqlite tx: commit: %w", err)
+	}
+	if closeErr != nil {
+		return fmt.Errorf("sqlite tx: release connection: %w", closeErr)
+	}
+	return nil
+}
+
+// Rollback aborts the transaction and releases its connection.
+func (tx *writeTx) Rollback() error {
+	if !tx.active {
+		return nil
+	}
+	tx.active = false
+	_, err := tx.conn.ExecContext(context.Background(), "ROLLBACK")
+	closeErr := tx.conn.Close()
+	if err != nil {
+		return fmt.Errorf("sqlite tx: rollback: %w", err)
+	}
+	if closeErr != nil {
+		return fmt.Errorf("sqlite tx: release connection: %w", closeErr)
+	}
+	return nil
+}
+
+// IsActive returns true if the transaction has not been committed or rolled back.
+func (tx *writeTx) IsActive() bool { return tx.active }
 
 // ============================================================================
 // Row scanning helpers

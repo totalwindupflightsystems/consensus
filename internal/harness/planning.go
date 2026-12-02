@@ -220,26 +220,27 @@ func (h *Harness) RunInteractivePlanning(ctx context.Context, sessionID string, 
 		return nil, nil // another goroutine got there first
 	}
 
-	// Open single long-running transaction (HARDEN-PLAN-01).
-	// Use context.Background() — NOT the caller's context and NOT a short
-	// timeout. database/sql's BeginTx spawns a watcher goroutine that rolls
-	// back the tx when the passed context fires. The caller's ctx (HTTP
-	// request, heartbeat tick) can expire, and a 15s timeout fires during
-	// long LLM calls (20-46s), silently killing the tx mid-planning.
-	// SQLite busy_timeout (5000ms) already handles lock contention.
-	tx, err := h.db.BeginTx(context.Background())
-	if err != nil {
-		return nil, fmt.Errorf("planning: begin tx: %w", err)
+	// The run owns ONE transaction (HARDEN-PLAN-01) but opens it lazily, on
+	// its first write, as a write-intent transaction (SQLite: BEGIN
+	// IMMEDIATE). DF-CONSENSUS-074: opening it up-front as a deferred
+	// transaction made the first write an upgrade of a snapshot taken before
+	// the LLM call — any committed write in that window (the API's
+	// per-request rate-limit accounting, a mid-turn message) made that
+	// upgrade fail with SQLITE_BUSY_SNAPSHOT (517), which busy_timeout cannot
+	// repair. Reads before the first write ride the pool; see planningTx.
+	// The transaction stays detached from the caller's short-lived context
+	// (database/sql rolls a Tx back when its begin context fires, and the
+	// planning deadline spans long LLM calls): planningTx opens with
+	// context.Background() and each statement keeps its own context.
+	tx := newPlanningTx(h.db)
+	if err := tx.SetSessionContext(ctx, sessionID); err != nil {
+		return nil, fmt.Errorf("planning: set session context: %w", err)
 	}
 	defer func() {
 		if tx.IsActive() {
 			_ = tx.Rollback()
 		}
 	}()
-
-	if err := tx.SetSessionContext(ctx, sessionID); err != nil {
-		return nil, fmt.Errorf("planning: set session context: %w", err)
-	}
 
 	// DF-CONSENSUS-27: LLM usage captured during the loop is flushed in its
 	// own committed pool transaction AFTER the iteration tx resolves. Order
@@ -525,12 +526,11 @@ func (h *Harness) RunInteractivePlanning(ctx context.Context, sessionID string, 
 				return h.handleRollbackAndEnd(ctx, tx, sessionID, turn, plan.MessageToUser)
 			}
 
-			// Re-open fresh transaction for retry
+			// Re-open a fresh transaction for retry. The lazy transaction
+			// re-opens on its next write (again as a write-intent BEGIN on
+			// SQLite), so it can never rejoin the rolled-back snapshot.
 			_ = tx.Rollback()
-			tx, err = h.db.BeginTx(ctx)
-			if err != nil {
-				return nil, fmt.Errorf("planning: re-open tx: %w", err)
-			}
+			tx.reopen()
 			_ = tx.SetSessionContext(ctx, sessionID)
 			memoryStateChanges = nil // clear pending changes
 
@@ -991,12 +991,18 @@ func isSQLiteBusyError(err error) bool {
 	return errors.As(err, &codeErr) && codeErr.Code()&0xff == 5
 }
 
-// markUserMessagesReadWithRetry recovers from a WAL read-upgrade race without
-// repeating the already-successful LLM call. SQLITE_BUSY_SNAPSHOT cannot be
-// repaired by waiting on the stale transaction: it must be rolled back and the
-// write retried in a fresh transaction. The returned transaction is always the
+// markUserMessagesReadWithRetry is defense in depth for the write-intent
+// transaction (DF-CONSENSUS-074). The planning transaction now opens as a
+// write transaction at its first write (db.WriteTxBeginner → BEGIN IMMEDIATE),
+// so it can no longer lose a read→write upgrade to a concurrent writer
+// (SQLITE_BUSY_SNAPSHOT, 517) — that was the every-turn WARN this helper used
+// to mask. What can still happen is plain writer-vs-writer contention
+// (SQLITE_BUSY, 5): another short-lived writer owns the write lock and
+// busy_timeout expired, or the BEGIN itself could not acquire the lock. That
+// state is retryable, so the bounded retry stays — now at DEBUG, because it is
+// no longer part of the normal path. The returned transaction is always the
 // one the caller must continue with or pass to its failure handler.
-func (h *Harness) markUserMessagesReadWithRetry(ctx context.Context, tx db.Tx, sessionID string, iteration int64, messages []PendingUserMessage) (db.Tx, error) {
+func (h *Harness) markUserMessagesReadWithRetry(ctx context.Context, tx *planningTx, sessionID string, iteration int64, messages []PendingUserMessage) (*planningTx, error) {
 	currentTx := tx
 	for attempt := 0; ; attempt++ {
 		err := h.markUserMessagesRead(ctx, currentTx, sessionID, iteration, messages)
@@ -1007,11 +1013,11 @@ func (h *Harness) markUserMessagesReadWithRetry(ctx context.Context, tx db.Tx, s
 			return currentTx, err
 		}
 
-		if currentTx.IsActive() {
-			_ = currentTx.Rollback()
-		}
+		// A write that could not be applied leaves the transaction's state
+		// unusable: discard it and let the next write open a fresh one.
+		currentTx.reopen()
 		delay := consumeUserMessagesBackoff << attempt
-		slog.Warn("planning: retrying user-message consumption after sqlite busy",
+		slog.Debug("planning: retrying user-message consumption after sqlite busy",
 			"session_id", sessionID, "attempt", attempt+1, "backoff", delay, "error", err)
 		timer := time.NewTimer(delay)
 		select {
@@ -1022,12 +1028,6 @@ func (h *Harness) markUserMessagesReadWithRetry(ctx context.Context, tx db.Tx, s
 			return currentTx, ctx.Err()
 		case <-timer.C:
 		}
-
-		nextTx, beginErr := h.db.BeginTx(context.Background())
-		if beginErr != nil {
-			return currentTx, fmt.Errorf("re-open transaction after sqlite busy: %w", beginErr)
-		}
-		currentTx = nextTx
 		if contextErr := currentTx.SetSessionContext(ctx, sessionID); contextErr != nil {
 			return currentTx, fmt.Errorf("restore session context after sqlite busy: %w", contextErr)
 		}

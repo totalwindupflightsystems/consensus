@@ -36,12 +36,20 @@ func TestIsSQLiteBusyErrorRecognizesPrimaryAndSnapshotCodes(t *testing.T) {
 }
 
 type busyRetryDB struct {
-	beginCalls int
-	execCalls  int
+	beginCalls      int // deferred BeginTx calls (must stay 0 on the write path)
+	beginWriteCalls int // write-intent BEGIN calls
+	execCalls       int
 }
 
 func (d *busyRetryDB) BeginTx(context.Context) (db.Tx, error) {
 	d.beginCalls++
+	return &busyRetryTx{owner: d, active: true}, nil
+}
+
+// BeginWriteTx is the write-intent path the planning transaction takes on its
+// first write (DF-CONSENSUS-074).
+func (d *busyRetryDB) BeginWriteTx(context.Context) (db.Tx, error) {
+	d.beginWriteCalls++
 	return &busyRetryTx{owner: d, active: true}, nil
 }
 func (*busyRetryDB) Exec(context.Context, string, ...any) error { return nil }
@@ -83,7 +91,7 @@ func (tx *busyRetryTx) IsActive() bool { return tx.active }
 func TestConsumeUserMessagesBusyRetriesAreBounded(t *testing.T) {
 	database := &busyRetryDB{}
 	h := &Harness{db: database}
-	initial := &busyRetryTx{owner: database, active: true}
+	initial := newPlanningTx(database)
 
 	finalTx, err := h.markUserMessagesReadWithRetry(context.Background(), initial, "session-1", 1, []PendingUserMessage{{ID: 1}})
 	if err == nil || !isSQLiteBusyError(err) {
@@ -92,8 +100,13 @@ func TestConsumeUserMessagesBusyRetriesAreBounded(t *testing.T) {
 	if got, want := database.execCalls, consumeUserMessagesMaxRetries+1; got != want {
 		t.Errorf("consume attempts = %d, want %d", got, want)
 	}
-	if got, want := database.beginCalls, consumeUserMessagesMaxRetries; got != want {
-		t.Errorf("replacement transactions = %d, want %d", got, want)
+	// Every attempt opens through the write-intent path; the deferred
+	// BeginTx is never used by the planning transaction.
+	if got, want := database.beginWriteCalls, consumeUserMessagesMaxRetries+1; got != want {
+		t.Errorf("write-intent transactions = %d, want %d", got, want)
+	}
+	if database.beginCalls != 0 {
+		t.Errorf("deferred BeginTx calls = %d, want 0 (the planning tx must open write-intent)", database.beginCalls)
 	}
 	if finalTx.IsActive() {
 		_ = finalTx.Rollback()

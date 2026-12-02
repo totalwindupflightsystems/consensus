@@ -228,6 +228,21 @@ Sample file sets `url: sqlite://dev.db?_journal_mode=WAL` and `max_open_conns: 1
 from 5 after a 16-session load test saturated the old pool; the comment in the file records
 the measurement).
 
+SQLite connection discipline (DF-CONSENSUS-074): every pooled connection is opened with
+`journal_mode=WAL`, `busy_timeout` (above), and `foreign_keys=on`, so the pool never runs a
+connection with the rollback journal or a zero busy timeout. `busy_timeout` only covers
+*waitable* lock states (writer vs writer); it does **not** cover `SQLITE_BUSY_SNAPSHOT`
+(517), which SQLite returns when a deferred transaction that already read a snapshot tries
+to become a writer after another connection committed. Waiting can never repair a stale
+snapshot. Transactions whose first statement is a write therefore open write-intent
+(`BEGIN IMMEDIATE`, `internal/db/sqlite/sqlite.go` → `BeginWriteTx`) and take the write lock
+up front; read-only transactions keep the deferred `BEGIN` so a reader never excludes
+writers. A long-lived transaction that reads before writing (the planning run) opens lazily
+on its first write for the same reason — opening it as a reader across the LLM call is what
+made every turn's first write lose the snapshot race to the API's own per-request
+rate-limit accounting. Raising `busy_timeout` does not help with 517; it only widens the
+window for plain `SQLITE_BUSY` writer contention.
+
 ### 5.5 `hitl`
 
 | Key | Type | Default (compiled) | Env override | Effect |
@@ -374,8 +389,9 @@ harness:
 
 `harness.planning_timeout_seconds` **is** the slow-model knob now (CONFIG-INERT-1): it
 bounds the entire planning session, LLM calls and SQLite writes included, and defaults to
-180s. Increase `database.busy_timeout_ms` (SQLite) as well if long planning writes collide
-with the heartbeat poller.
+180s. `database.busy_timeout_ms` (SQLite) governs how long a writer waits for a competing
+writer before returning `SQLITE_BUSY`; it does not apply to `SQLITE_BUSY_SNAPSHOT` (517),
+which the write-intent planning transaction (DF-CONSENSUS-074) is designed never to hit.
 
 ### DeepSeek direct (rate-limit tuning)
 
