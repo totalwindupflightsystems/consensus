@@ -263,10 +263,10 @@ Real client `opencode 1.18.29` against the shim. Status:
    `go build -o bin/consensus ./cmd/consensus/`, then init/serve/health-200.
 2. **Semantic retrieval has no public endpoint** (unchanged since Aug-4):
    retrieval is harness-internal; don't look for a search API.
-3. **H3 is a library, not mounted**: `consensus serve` does not expose
-   `/v1/*`; mount `internal/shim/h3` yourself (INTEGRATION.md §2.3 has a
-   runnable keyless example — reads PORT env, defaults to 8095, since
-   DOGFOOD-107 → `0389a05`).
+3. **H3 adapter**: `consensus serve` mounts the H3 adapter when
+   `adapters.h3.enabled` is true. Its registered route families are
+   `/v1/health`, `/v1/process`, `/v1/result`, `/v1/cancel`, and
+   `/v1/sessions/`. INTEGRATION.md §2.3 also has a standalone keyless example.
 4. **Session create ignores the requested model** (DF-CONSENSUS-9):
    `POST /sessions` with `model:"deepseek-chat"` (or `model_id`) still
    returns `"model":"default"` — model selection comes from config/registry.
