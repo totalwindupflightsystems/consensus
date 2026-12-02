@@ -34,8 +34,15 @@ type Migration struct {
 	SQL      string
 }
 
+// ChecksumStatus describes an applied migration's checksum provenance.
+type ChecksumStatus struct {
+	Version int
+	Status  string
+}
+
 // State represents the current schema state.
 type State struct {
+	Checksums         []ChecksumStatus
 	CurrentVersion    int
 	AppliedMigrations []string
 	PendingMigrations []string
@@ -234,6 +241,16 @@ func (r *Runner) GetState(ctx context.Context) (*State, error) {
 		embeddedByVersion[m.Version] = m
 	}
 
+	// The audit table is created lazily, so old databases remain readable.
+	provenance := make(map[int]string)
+	audits, auditErr := r.database.Query(ctx, `SELECT version, new_checksum FROM migration_checksum_normalizations`)
+	if auditErr != nil && !strings.Contains(auditErr.Error(), "does not exist") && !strings.Contains(auditErr.Error(), "no such table") {
+		return nil, fmt.Errorf("migrate: read checksum normalization audit: %w", auditErr)
+	}
+	for _, row := range audits {
+		provenance[toInt(row["version"])] = toString(row["new_checksum"])
+	}
+
 	// Drift detection: are there applied migrations that don't have embedded files?
 	for _, av := range appliedVersions {
 		m, found := embeddedByVersion[av]
@@ -243,6 +260,18 @@ func (r *Runner) GetState(ctx context.Context) (*State, error) {
 			// length-based hex (legacyChecksum) — otherwise the embedded file
 			// content differs from what was recorded (BUG-012).
 			stored := appliedChecksums[av]
+			status := "content-hash match"
+			switch {
+			case stored == "":
+				status = "checksum missing"
+			case isLegacyChecksum(stored):
+				status = "legacy-pending normalization"
+			case !strings.EqualFold(stored, migrationChecksum(m.SQL)):
+				status = "genuine drift"
+			case strings.EqualFold(provenance[av], stored):
+				status = "legacy-normalized"
+			}
+			state.Checksums = append(state.Checksums, ChecksumStatus{Version: av, Status: status})
 			if stored != "" &&
 				!strings.EqualFold(stored, migrationChecksum(m.SQL)) &&
 				!isLegacyChecksum(stored) {
@@ -261,6 +290,7 @@ func (r *Runner) GetState(ctx context.Context) (*State, error) {
 		if backendMigrationExists(av) {
 			continue
 		}
+		state.Checksums = append(state.Checksums, ChecksumStatus{Version: av, Status: "genuine drift (missing embedded file)"})
 		state.DriftDetected = true
 		state.DriftDetails += fmt.Sprintf("Applied migration version %d has no matching embedded file\n", av)
 	}
@@ -533,13 +563,34 @@ func (r *Runner) normalizeLegacyChecksums(ctx context.Context) error {
 		// Legacy length-based checksum → rewrite to the content hash. The old
 		// SQL may have a different length from the current embedded SQL, so the
 		// format check deliberately does not compare its numeric value here.
-		if err := r.database.Exec(ctx,
-			`UPDATE schema_versions SET checksum = $1 WHERE version = $2`,
-			contentHash, version); err != nil {
+		tx, err := r.database.BeginTx(ctx)
+		if err != nil {
+			return fmt.Errorf("migrate: begin checksum normalization: %w", err)
+		}
+		err = func() error {
+			defer tx.Rollback()
+			if err := tx.Exec(ctx, `CREATE TABLE IF NOT EXISTS migration_checksum_normalizations (version INTEGER PRIMARY KEY, old_checksum TEXT NOT NULL, new_checksum TEXT NOT NULL)`); err != nil {
+				return err
+			}
+			changed, err := tx.Query(ctx, `UPDATE schema_versions SET checksum = $1 WHERE version = $2 AND checksum = $3 RETURNING version`, contentHash, version, stored)
+			if err != nil {
+				return err
+			}
+			if len(changed) == 0 {
+				return nil
+			}
+			if err := tx.Exec(ctx, `INSERT INTO migration_checksum_normalizations (version, old_checksum, new_checksum) VALUES ($1, $2, $3) ON CONFLICT (version) DO UPDATE SET old_checksum = excluded.old_checksum, new_checksum = excluded.new_checksum`, version, stored, contentHash); err != nil {
+				return err
+			}
+			if err := tx.Commit(); err != nil {
+				return err
+			}
+			slog.Info("migrate: normalized legacy length-based checksum to content hash", "version", version, "old_checksum", stored, "new_content_hash", contentHash)
+			return nil
+		}()
+		if err != nil {
 			return fmt.Errorf("migrate: normalize legacy checksum for version %d: %w", version, err)
 		}
-		slog.Info("migrate: normalized legacy length-based checksum to content hash",
-			"version", version, "checksum", contentHash)
 	}
 	return nil
 }
@@ -1099,7 +1150,9 @@ func legacyChecksum(sql string) string {
 // Length-based checksums are not tied to the current SQL text: an older SQL
 // revision can legitimately produce a different short value after the file is
 // edited. Content hashes are 64 hexadecimal characters and are not accepted by
-// this format check.
+// this format check. Treating any short hex as legacy is a deliberate audited
+// compatibility trade-off: it may hide corruption, and cannot prove which SQL
+// was applied. Normalization records both values and emits a structured log.
 func isLegacyChecksum(checksum string) bool {
 	if len(checksum) == 0 || len(checksum) > 5 {
 		return false

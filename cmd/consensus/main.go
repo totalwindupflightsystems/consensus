@@ -680,6 +680,9 @@ func runMigrate(action string, dbURL string) error {
 			return err
 		}
 		fmt.Printf("Schema version: %d\n", state.CurrentVersion)
+		for _, checksum := range state.Checksums {
+			fmt.Printf("  %03d: %s\n", checksum.Version, checksum.Status)
+		}
 		if len(state.AppliedMigrations) > 0 {
 			fmt.Printf("Applied: %d\n", len(state.AppliedMigrations))
 		}
