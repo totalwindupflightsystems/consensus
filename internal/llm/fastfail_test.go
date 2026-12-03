@@ -2,6 +2,8 @@ package llm_test
 
 import (
 	"context"
+	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
@@ -11,18 +13,31 @@ import (
 )
 
 // TestLLMClient_FastFailOnInvalidKey is the cheap deterministic companion to
-// the real-LLM E2E tests (QA-CONSENSUS-19): with a deliberately invalid key
-// against the real DeepSeek endpoint, the client must fail FAST with a 401
-// auth error naming the key configuration fix, not retry-loop or hang. This
-// pins the error surface the harness E2E tests would otherwise exercise at
-// the cost of a 120s poll window on a key known in advance to be invalid.
+// the real-LLM E2E tests (QA-CONSENSUS-19): with a deliberately invalid key the
+// client must fail FAST with a 401 auth error naming the key configuration fix,
+// not retry-loop or hang.
+//
+// QA-CONSENSUS-054: the 401 is served by a local httptest server instead of the
+// public DeepSeek endpoint. The previous form needed live egress, so under the
+// chaos-disconnect cut (HTTP(S)_PROXY pointed at a dead port) the dial failed
+// before any HTTP status existed and the "401" assertion became unsatisfiable —
+// a red that said nothing about disconnect handling. This version keeps the
+// real llm.NewOpenAIClient + Call path under test while dropping the network
+// dependency: it still fails if the client stops surfacing the status and the
+// actionable key hint.
 func TestLLMClient_FastFailOnInvalidKey(t *testing.T) {
-	if testing.Short() {
-		t.Skip("live network call skipped in short mode")
-	}
+	var sawAuthorization string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		sawAuthorization = r.Header.Get("Authorization")
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusUnauthorized)
+		_, _ = w.Write([]byte(`{"error":{"message":"Incorrect API key provided","type":"invalid_request_error","code":"invalid_api_key"}}`))
+	}))
+	defer server.Close()
+
 	client := llm.NewOpenAIClient(&llm.Config{
 		Provider:  "openai",
-		BaseURL:   "https://api.deepseek.com/v1",
+		BaseURL:   server.URL + "/v1",
 		APIKey:    "test-fake-key-not-a-real-secret",
 		Model:     "deepseek-chat",
 		MaxTokens: 32,
@@ -45,5 +60,8 @@ func TestLLMClient_FastFailOnInvalidKey(t *testing.T) {
 	}
 	if !strings.Contains(err.Error(), "API key") {
 		t.Errorf("expected actionable key hint in error, got: %v", err)
+	}
+	if sawAuthorization == "" {
+		t.Error("client did not send an Authorization header to the endpoint")
 	}
 }
