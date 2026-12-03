@@ -173,6 +173,13 @@ const WorkspaceEnvVar = "CONSENSUS_TOOL_WORKSPACE"
 // column or CONSENSUS_TOOL_WORKSPACE.
 const fallbackWorkspaceDir = "consensus-workspaces"
 
+// fallbackRoot returns the OS temp root the documented fallback is built on. It
+// is a var so tests can point the fallback at a scratch directory instead of the
+// real os.TempDir(): a unit test must be able to simulate a shared root owned by
+// another uid without touching the live /tmp/consensus-workspaces that other
+// sessions are using.
+var fallbackRoot = os.TempDir
+
 // sessionWorkspaceColumns are the column names a deployment may use to pin a
 // session's workspace directory. The first non-empty one wins. The shipped
 // schema (migrations/001 §3) has none of them yet, so the env/temp fallbacks are
@@ -212,7 +219,37 @@ func ResolveWorkspace(ctx context.Context, database db.DB, sessionID string) (st
 	if name == "" {
 		name = "default"
 	}
-	return ensureWorkspaceDir(filepath.Join(os.TempDir(), fallbackWorkspaceDir, name))
+	return ensureFallbackWorkspace(name)
+}
+
+// ensureFallbackWorkspace creates the documented temp fallback workspace for a
+// session name, degrading instead of failing when the shared root exists but is
+// not writable by this uid.
+//
+// A shared /tmp root stops being usable as soon as a second OS user owns it: the
+// root is mode 0755, so MkdirAll of a per-session child returns EACCES and every
+// tool call in the session fails with "workspace: create ...: permission denied"
+// (QA-CONSENSUS-051). The fallback ladder is: shared root, then a per-uid sibling
+// root (<fallbackWorkspaceDir>-<uid>), then a fresh MkdirTemp directory. The
+// caller must never receive an unusable path.
+func ensureFallbackWorkspace(name string) (string, error) {
+	root := filepath.Join(fallbackRoot(), fallbackWorkspaceDir)
+	dir, err := ensureWorkspaceDir(filepath.Join(root, name))
+	if err == nil {
+		return dir, nil
+	}
+	if !errors.Is(err, os.ErrPermission) {
+		return "", err
+	}
+	perUIDRoot := filepath.Join(fallbackRoot(), fmt.Sprintf("%s-%d", fallbackWorkspaceDir, os.Getuid()))
+	if dir, perUIDErr := ensureWorkspaceDir(filepath.Join(perUIDRoot, name)); perUIDErr == nil {
+		return dir, nil
+	}
+	tmp, tmpErr := os.MkdirTemp("", fallbackWorkspaceDir+"-*")
+	if tmpErr != nil {
+		return "", fmt.Errorf("workspace: shared root not writable and no per-uid fallback available: %w", err)
+	}
+	return tmp, nil
 }
 
 // ensureWorkspaceDir makes dir absolute and creates it.
