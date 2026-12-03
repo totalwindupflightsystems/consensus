@@ -1,0 +1,11 @@
+# FINDING (DOC-033 scope): 'migrate run --db-url' silently falls back to REST mode
+Probe at HEAD ea5fbeaf, binary built from ./cmd/consensus:
+
+$ consensus migrate run --db-url sqlite:///tmp/x.db
+consensus: cannot connect to Consensus server at http://localhost:8090 — is it running?
+  (dial tcp 127.0.0.1:8090: connect: connection refused)
+rc=0 (exit code still 0 — the flag is ignored, not rejected)
+
+By contrast 'migrate version --db-url' honours the flag (see 03-green).
+docs/runbooks/deployment.md:71 documents 'migrate run --db-url' as a direct offline migration.
+Filed as a separate row; DOC-033 only corrects the status verb at :107.

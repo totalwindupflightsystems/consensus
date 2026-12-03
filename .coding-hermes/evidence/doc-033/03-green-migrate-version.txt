@@ -1,0 +1,40 @@
+$ consensus migrate version --db-url sqlite://doc033-probe.db   (DB bootstrapped by 'consensus init --db-url')
+Schema version: 37
+  001: content-hash match
+  002: content-hash match
+  003: content-hash match
+  004: content-hash match
+  005: content-hash match
+  006: content-hash match
+  007: content-hash match
+  008: content-hash match
+  009: content-hash match
+  010: content-hash match
+  011: content-hash match
+  012: content-hash match
+  013: content-hash match
+  014: content-hash match
+  015: content-hash match
+  016: content-hash match
+  017: content-hash match
+  019: content-hash match
+  020: content-hash match
+  021: content-hash match
+  022: content-hash match
+  023: content-hash match
+  024: content-hash match
+  025: content-hash match
+  026: content-hash match
+  027: content-hash match
+  028: content-hash match
+  029: content-hash match
+  030: content-hash match
+  031: content-hash match
+  032: content-hash match
+  033: content-hash match
+  034: content-hash match
+  035: content-hash match
+  036: content-hash match
+  037: content-hash match
+Applied: 36
+rc=0

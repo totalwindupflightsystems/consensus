@@ -1,0 +1,11 @@
+# DOC-033 evidence — 2026-12-03T12:43:50Z HEAD ea5fbeaf
+$ go build -o /tmp/consensus-doc033 ./cmd/consensus   (rc=0)
+
+$ consensus migrate --help | sed -n '/Available Commands/,/^$/p'
+Available Commands:
+  create      Create a new migration file
+  rollback    Rollback the last migration
+  run         Run all pending migrations
+  version     Show current schema version
+
+Flags:

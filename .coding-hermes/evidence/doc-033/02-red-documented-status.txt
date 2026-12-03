@@ -1,0 +1,4 @@
+$ consensus migrate status   (the verb the doc named at HEAD ea5fbeaf)
+consensus: cannot connect to Consensus server at http://localhost:8090 — is it running?
+  (dial tcp 127.0.0.1:8090: connect: connection refused)
+rc=3

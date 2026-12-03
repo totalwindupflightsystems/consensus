@@ -104,7 +104,10 @@ ledger and compare trusted backups or deployment records before accepting this
 trade-off, especially for installations where the migration history is unclear.
 Do not simply overwrite a suspected mismatch to make an upgrade proceed.
 
-`consensus migrate status` reports per-version checksum classifications:
+`consensus migrate version --db-url <database-url>` prints the schema version and
+a per-version checksum classification line for every applied migration — the same
+classification the server computes at boot. (`migrate` has no `status`
+subcommand; its verbs are `run`, `version`, `rollback`, and `create`.)
 
 | Classification | Meaning | Operator action |
 | --- | --- | --- |
