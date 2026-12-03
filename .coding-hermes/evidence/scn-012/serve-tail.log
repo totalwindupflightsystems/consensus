@@ -1,0 +1,400 @@
+time=2026-12-03T06:59:49.168-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=580 prompt_tokens=2239 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T06:59:49.168-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T06:59:49.177-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:49.177-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:49.177-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T06:59:49.179-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T06:59:49.828-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T06:59:49.829-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=649 prompt_tokens=2240 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T06:59:49.829-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T06:59:49.834-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:49.835-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:49.835-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T06:59:49.837-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T06:59:50.952-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T06:59:50.953-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1115 prompt_tokens=2240 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T06:59:50.953-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T06:59:50.959-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:50.960-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:50.960-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T06:59:50.965-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T06:59:51.679-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T06:59:51.679-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=714 prompt_tokens=2240 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T06:59:51.679-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T06:59:51.684-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:51.684-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:51.684-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T06:59:51.686-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T06:59:52.489-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T06:59:52.489-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=803 prompt_tokens=2241 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T06:59:52.489-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T06:59:52.494-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:52.494-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:52.494-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T06:59:52.496-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T06:59:53.182-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T06:59:53.182-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=686 prompt_tokens=2242 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T06:59:53.182-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T06:59:53.187-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:53.187-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:53.187-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T06:59:53.189-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T06:59:53.947-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T06:59:53.947-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=758 prompt_tokens=2243 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T06:59:53.947-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T06:59:53.952-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:53.952-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:53.952-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T06:59:53.954-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T06:59:54.888-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T06:59:54.888-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=934 prompt_tokens=2244 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T06:59:54.888-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T06:59:54.895-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:54.895-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:54.895-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T06:59:54.897-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T06:59:57.101-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T06:59:57.101-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=2203 prompt_tokens=2100 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T06:59:57.101-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T06:59:57.106-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:57.106-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:57.106-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T06:59:57.108-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T06:59:57.750-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T06:59:57.750-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=641 prompt_tokens=2098 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T06:59:57.750-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T06:59:57.755-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:57.755-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:57.755-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T06:59:57.757-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T06:59:58.627-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T06:59:58.627-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=869 prompt_tokens=2098 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T06:59:58.627-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T06:59:58.631-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:58.631-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:58.631-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T06:59:58.633-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T06:59:59.401-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T06:59:59.401-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=767 prompt_tokens=2098 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T06:59:59.401-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T06:59:59.405-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:59.405-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T06:59:59.405-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T06:59:59.407-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:00.178-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:00.178-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=771 prompt_tokens=2098 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:00.178-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:00.183-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:00.183-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:00.183-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:00.187-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:01.123-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:01.123-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=936 prompt_tokens=2098 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:01.123-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:01.128-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:01.128-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:01.128-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:01.130-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:02.091-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:02.091-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=961 prompt_tokens=2099 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:02.091-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:02.095-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:02.095-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:02.095-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:02.097-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:03.921-05:00 level=ERROR msg="planning: LLM call failed" turn=1 error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
+time=2026-12-03T07:00:03.921-05:00 level=ERROR msg="planning: LLM error" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
+time=2026-12-03T07:00:07.707-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:07.707-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:07.709-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:09.995-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=600
+time=2026-12-03T07:00:09.995-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=2286 prompt_tokens=2100 completion_tokens=200 cached_tokens=1920 reasoning_promoted=false
+time=2026-12-03T07:00:09.996-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:10.000-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:10.001-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:10.001-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:10.003-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:12.297-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=2294 prompt_tokens=2271 completion_tokens=228 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:12.297-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:12.304-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:12.304-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:12.304-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:12.307-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:15.437-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=3130 prompt_tokens=2273 completion_tokens=223 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:15.437-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:15.444-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:15.444-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:15.444-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:15.447-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:16.531-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:16.531-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1084 prompt_tokens=2275 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:16.531-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:16.544-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:16.544-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:16.544-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:16.548-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:18.357-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:18.357-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1809 prompt_tokens=2276 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:18.357-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:18.370-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:18.370-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:18.371-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:18.378-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:19.092-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:19.092-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=714 prompt_tokens=2277 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:19.092-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:19.124-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:19.124-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:19.124-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:19.128-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:20.962-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:20.962-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1834 prompt_tokens=2278 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:20.962-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:20.972-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:20.972-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:20.972-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:20.976-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:22.394-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:22.394-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1417 prompt_tokens=2279 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:22.394-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:22.405-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:22.405-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:22.405-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:22.407-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:23.912-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:23.912-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1504 prompt_tokens=2280 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:23.912-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:23.968-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:23.968-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:23.968-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:23.971-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:25.235-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:25.235-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1264 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:25.235-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:25.247-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:25.247-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:25.247-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:25.250-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:25.951-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:25.951-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=700 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:25.951-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:26.020-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:26.020-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:26.020-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:26.023-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:26.842-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:26.842-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=819 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:26.842-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:26.928-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:26.928-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:26.928-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:26.930-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:27.583-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:27.583-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=652 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:27.583-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:27.597-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:27.597-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:27.597-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:27.602-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:29.110-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:29.110-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1508 prompt_tokens=2279 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:29.110-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:29.154-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:29.154-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:29.154-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:29.156-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:31.146-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1989 prompt_tokens=2278 completion_tokens=167 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:31.146-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:31.268-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:31.268-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:31.268-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:31.271-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:33.104-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1832 prompt_tokens=2278 completion_tokens=190 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:33.104-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:33.111-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:33.111-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:33.111-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:33.223-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:34.376-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:34.376-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1153 prompt_tokens=2279 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:34.376-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:34.404-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:34.407-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:34.407-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:34.410-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:35.726-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:35.726-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1316 prompt_tokens=2279 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:35.726-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:35.799-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:35.799-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:35.799-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:35.802-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:36.736-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:36.736-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=934 prompt_tokens=2279 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:36.736-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:36.804-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:36.805-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:36.805-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:36.807-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:37.706-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:37.706-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=899 prompt_tokens=2279 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:37.706-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:37.719-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:37.719-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:37.719-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:37.722-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:38.999-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1277 prompt_tokens=2279 completion_tokens=203 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:39.000-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:39.049-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:39.049-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:39.049-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:39.051-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:40.824-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1773 prompt_tokens=2280 completion_tokens=221 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:40.824-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:40.929-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:40.929-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:40.929-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:40.932-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:41.824-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:41.824-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=892 prompt_tokens=2281 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:41.824-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:41.833-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:41.834-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:41.834-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:41.839-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:42.912-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:42.912-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1073 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:42.912-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:42.923-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:42.923-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:42.923-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:42.926-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:43.926-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:43.926-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=999 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:43.926-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:43.999-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:43.999-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:43.999-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:44.001-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:44.818-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:44.818-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=817 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:44.818-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:44.842-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:44.842-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:44.843-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:44.847-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:45.843-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:45.843-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=996 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:45.843-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:45.931-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:45.931-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:45.931-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:45.934-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:47.039-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:47.039-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1105 prompt_tokens=2281 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:47.039-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:47.090-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:47.090-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:47.090-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:47.094-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:48.311-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:48.311-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1217 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:48.311-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:48.355-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:48.355-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:48.355-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:48.485-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:49.291-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:49.291-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=806 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:49.291-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:54.080-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:54.081-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:54.081-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:54.096-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:55.305-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:55.305-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1209 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:55.305-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:55.312-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:55.312-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:55.312-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:55.320-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:56.343-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:00:56.343-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1023 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:56.343-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:56.354-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:56.355-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:56.355-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:56.358-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:00:58.529-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=2170 prompt_tokens=2281 completion_tokens=269 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:00:58.529-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:00:58.545-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:58.547-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:00:58.547-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:00:58.553-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:01:01.574-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=3020 prompt_tokens=2282 completion_tokens=237 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:01:01.574-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:01:01.580-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:01.581-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:01.581-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:01:01.587-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:01:03.442-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1854 prompt_tokens=2283 completion_tokens=128 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:01:03.442-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:01:03.451-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:03.451-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:03.451-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:01:03.454-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:01:04.161-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:01:04.161-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=706 prompt_tokens=2284 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:01:04.161-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:01:04.168-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:04.168-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:04.168-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:01:04.173-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:01:04.740-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:01:04.740-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=566 prompt_tokens=2283 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:01:04.740-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:01:04.750-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:04.750-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:04.750-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:01:04.753-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:01:05.781-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:01:05.781-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1028 prompt_tokens=2282 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:01:05.781-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:01:05.792-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:05.792-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:05.792-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:01:05.795-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:01:06.492-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:01:06.492-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=697 prompt_tokens=2282 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-03T07:01:06.492-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:01:06.499-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:06.499-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:06.499-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:01:06.502-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:01:07.064-05:00 level=ERROR msg="planning: LLM call failed" turn=1 error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
+time=2026-12-03T07:01:07.064-05:00 level=ERROR msg="planning: LLM error" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
+time=2026-12-03T07:01:07.707-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:07.707-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:01:07.710-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:01:08.986-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
+time=2026-12-03T07:01:08.986-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1276 prompt_tokens=2282 completion_tokens=5 cached_tokens=2048 reasoning_promoted=false
+time=2026-12-03T07:01:08.986-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-03T07:01:08.995-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:08.995-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:08.995-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:01:08.998-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:01:09.878-05:00 level=ERROR msg="planning: LLM call failed" turn=1 error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
+time=2026-12-03T07:01:09.878-05:00 level=ERROR msg="planning: LLM error" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
+time=2026-12-03T07:01:12.706-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:12.706-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:01:12.709-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:01:13.223-05:00 level=ERROR msg="planning: LLM call failed" turn=1 error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
+time=2026-12-03T07:01:13.223-05:00 level=ERROR msg="planning: LLM error" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
+time=2026-12-03T07:01:17.707-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
+time=2026-12-03T07:01:17.707-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
+time=2026-12-03T07:01:17.709-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
+time=2026-12-03T07:01:18.215-05:00 level=ERROR msg="planning: LLM call failed" turn=1 error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
+time=2026-12-03T07:01:18.215-05:00 level=ERROR msg="planning: LLM error" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
+time=2026-12-03T07:01:18.215-05:00 level=ERROR msg="harness: circuit breaker tripped" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe type=consecutive_errors count=3 threshold=3
+time=2026-12-03T07:01:18.216-05:00 level=INFO msg="harness: circuit breaker tripped and persisted" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe type=consecutive_errors count=3 tripped_at=2026-12-03T07:01:18.215-05:00
+time=2026-12-03T07:01:18.216-05:00 level=ERROR msg="planning: consecutive-error circuit breaker tripped, pausing session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe count=3 threshold=3
