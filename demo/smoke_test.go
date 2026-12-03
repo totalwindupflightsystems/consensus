@@ -154,7 +154,7 @@ compression:
 	// ---- Phase 5: poll until the mock answered and the session is done ----
 	callsFn := func() int { mu.Lock(); defer mu.Unlock(); return llmCalls }
 	passed, status, failMsg := pollSmokeOutcome(t, serverURL, adminKey, sid, callsFn,
-		45*time.Second, func() string { return logTail(serverLog, 40) })
+		settleBudget(t, 45*time.Second), func() string { return logTail(serverLog, 40) })
 	if !passed {
 		t.Fatalf("smoke: %s", failMsg)
 	}

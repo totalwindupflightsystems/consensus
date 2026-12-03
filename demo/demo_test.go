@@ -146,7 +146,7 @@ logging:
 
 	// Wait for heartbeat to pick it up (max 3 iterations at 3s heartbeat = ~15s)
 	fmt.Println("   Waiting for heartbeat to process session...")
-	if !waitForStatus(t, serverURL, adminKey, s1, []string{"completed", "idle"}, 75*time.Second) {
+	if !waitForStatus(t, serverURL, adminKey, s1, []string{"completed", "idle"}, settleBudget(t, 75*time.Second)) {
 		t.Fatalf("demo 1 did not reach a terminal status: %s", sessionStatus(t, serverURL, adminKey, s1))
 	}
 
@@ -164,10 +164,10 @@ logging:
 	sendMsg(t, serverURL, adminKey, s3, "Start the performance analysis now.")
 
 	fmt.Println("   Waiting for both sessions to process...")
-	if !waitForStatus(t, serverURL, adminKey, s2, []string{"completed", "idle"}, 75*time.Second) {
+	if !waitForStatus(t, serverURL, adminKey, s2, []string{"completed", "idle"}, settleBudget(t, 75*time.Second)) {
 		t.Fatalf("demo 2a did not reach a terminal status: %s", sessionStatus(t, serverURL, adminKey, s2))
 	}
-	if !waitForStatus(t, serverURL, adminKey, s3, []string{"completed", "idle"}, 75*time.Second) {
+	if !waitForStatus(t, serverURL, adminKey, s3, []string{"completed", "idle"}, settleBudget(t, 75*time.Second)) {
 		t.Fatalf("demo 2b did not reach a terminal status: %s", sessionStatus(t, serverURL, adminKey, s3))
 	}
 
@@ -184,7 +184,7 @@ logging:
 	s4 := createSession(t, serverURL, adminKey, "Record a text_block memory event in the existing memory_events table whose content is the committed crash-test result: survived=yes. Use only the existing memory_events table; do not create any new tables.")
 	sendMsg(t, serverURL, adminKey, s4, "Commit the crash test task and its memory record now.")
 	fmt.Printf("   Session %s created — waiting for one committed agent artifact...\n", s4[:20]+"...")
-	if !waitForStatus(t, serverURL, adminKey, s4, []string{"completed", "idle"}, 75*time.Second) {
+	if !waitForStatus(t, serverURL, adminKey, s4, []string{"completed", "idle"}, settleBudget(t, 75*time.Second)) {
 		// INT-CI-016: name the session and its last observed status — under
 		// host load the setup stall was a paused session, and the bare
 		// message burned the remaining budgets with no attribution.
@@ -204,7 +204,7 @@ logging:
 	// Wake a second iteration and observe the durable planning claim before
 	// killing the process. This is an in-flight crash, not a post-completion kill.
 	sendMsg(t, serverURL, adminKey, s4, "Begin a second transaction that records another memory event noting the in-flight verification pass, but do not reuse the previous result.")
-	inFlightStatus := waitForInFlightStatus(t, serverURL, adminKey, s4, 20*time.Second)
+	inFlightStatus := waitForInFlightStatus(t, serverURL, adminKey, s4, settleBudget(t, 20*time.Second))
 	if inFlightStatus == "" {
 		t.Fatal("session never entered an in-flight status; refusing to claim a crash-recovery proof")
 	}
