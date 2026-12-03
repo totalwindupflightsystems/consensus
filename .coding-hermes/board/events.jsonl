@@ -1430,3 +1430,4 @@
 {"id":1420,"timestamp":"2026-12-03T12:05:04","event_type":"task_completed","task_id":"README-12","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"150bb808\"}","tick_number":null}
 {"id":1421,"timestamp":"2026-12-03T12:06:02","event_type":"task_created","task_id":"INT-CI-017","actor":"foreman","detail":"{\"id\":\"INT-CI-017\",\"status\":\"pending\"}","tick_number":null}
 {"id":1422,"timestamp":"2026-12-03T12:06:08","event_type":"task_updated","task_id":"SCN-CONSENSUS-012","actor":"foreman","detail":"{\"status\":\"pending\"}","tick_number":null}
+{"id":1423,"timestamp":"2026-12-03T12:48:44","event_type":"task_created","task_id":"DOC-034","actor":"foreman","detail":"{\"id\":\"DOC-034\",\"status\":\"pending\"}","tick_number":null}
