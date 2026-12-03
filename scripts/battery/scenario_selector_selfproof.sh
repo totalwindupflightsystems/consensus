@@ -105,7 +105,7 @@ arm_selection "full id accepted: s13_concurrent_sessions" "s13_concurrent_sessio
 arm_selection "prefix isolation: s1 does not match s13" "s1_write_file" --scenarios s1 --dry-run
 arm_selection "multi-selector: s1,s3"                  "s1_write_file s3_bash" --scenarios s1,s3 --dry-run
 arm_selection "no selector: every registered scenario" \
-    "s1_write_file s2_read_file s3_bash s4_conversation_loop s5_containment s6_approve_resume s8_restart_durability s10_mcp_tool_call s13_concurrent_sessions" --dry-run
+    "s1_write_file s2_read_file s3_bash s4_conversation_loop s5_containment s6_approve_resume s8_restart_durability s10_mcp_tool_call s13_concurrent_sessions s15_task_completion" --dry-run
 arm_selection "whitespace + trailing comma: ' s1 , s5 ,'" "s1_write_file s5_containment" \
     --scenarios ' s1 , s5 ,' --dry-run
 
