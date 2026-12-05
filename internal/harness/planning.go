@@ -250,22 +250,14 @@ func (h *Harness) RunInteractivePlanning(ctx context.Context, sessionID string, 
 	if err := tx.SetSessionContext(ctx, sessionID); err != nil {
 		return nil, fmt.Errorf("planning: set session context: %w", err)
 	}
+	// Close the planning writer before flushing usage on every return path.
+	// A deferred flush registered separately after rollback runs first in Go
+	// and can deadlock against the very transaction it is waiting to close.
+	pendingUsage := []capturedLLMUsage{}
 	defer func() {
 		if tx.IsActive() {
 			_ = tx.Rollback()
 		}
-	}()
-
-	// DF-CONSENSUS-27: LLM usage captured during the loop is flushed in its
-	// own committed pool transaction AFTER the iteration tx resolves. Order
-	// matters — the planning tx holds the SQLite WAL write lock from turn 1
-	// (markUserMessagesRead), so a pool-level usage write issued mid-loop
-	// would block on it; Go defers run LIFO, so this flush (registered after
-	// the tx-rollback defer above) runs once the tx is closed, on EVERY
-	// terminal: commit, respond, rollback+end, tool hand-off, timeout,
-	// error, max-turns.
-	pendingUsage := []capturedLLMUsage{}
-	defer func() {
 		h.flushPendingUsage(ctx, sessionID, pendingUsage)
 	}()
 
@@ -352,16 +344,6 @@ func (h *Harness) RunInteractivePlanning(ctx context.Context, sessionID string, 
 			return h.handleLLMPlanningError(ctx, tx, sessionID, err)
 		}
 
-		// A successful first response marks the delivered user turns as consumed
-		// for future iterations. Context reads keep rows marked by this iteration
-		// visible until the session iteration rolls over.
-		if turn == 1 {
-			var consumeErr error
-			tx, consumeErr = h.markUserMessagesReadWithRetry(ctx, tx, sessionID, ic.Iteration, ic.PendingUserMessages)
-			if consumeErr != nil {
-				return h.handlePlanningError(ctx, tx, sessionID, fmt.Errorf("consume user messages: %w", consumeErr))
-			}
-		}
 		usage, usageErr := h.captureLLMUsage(ctx, sessionID, ic.Iteration, output)
 		if usageErr != nil {
 			return h.handlePlanningError(ctx, tx, sessionID, fmt.Errorf("capture LLM usage: %w", usageErr))
@@ -384,12 +366,28 @@ func (h *Harness) RunInteractivePlanning(ctx context.Context, sessionID string, 
 			}
 			if exceeded {
 				slog.Warn("planning: budget exceeded", "session_id", sessionID)
+				// The consumption stamps are still uncommitted. Discard them
+				// before the pool writes the pause, leaving the question pending.
+				if err := tx.Rollback(); err != nil {
+					return nil, fmt.Errorf("planning: rollback before budget pause: %w", err)
+				}
 				if err := h.db.Exec(ctx,
 					`UPDATE sessions SET status = 'paused', heartbeat_at = CURRENT_TIMESTAMP WHERE id = $1`,
 					sessionID); err != nil {
 					slog.Error("planning: failed to pause session for budget", "session_id", sessionID, "error", err)
 				}
 				return nil, nil
+			}
+		}
+
+		// Check the pool-backed budget before taking the SQLite writer; otherwise
+		// competing writers can exhaust the pool while this writer waits to read.
+		// A successful first response consumes only messages this run observed.
+		if turn == 1 {
+			var consumeErr error
+			tx, consumeErr = h.markUserMessagesReadWithRetry(ctx, tx, sessionID, ic.Iteration, ic.PendingUserMessages)
+			if consumeErr != nil {
+				return h.handlePlanningError(ctx, tx, sessionID, fmt.Errorf("consume user messages: %w", consumeErr))
 			}
 		}
 

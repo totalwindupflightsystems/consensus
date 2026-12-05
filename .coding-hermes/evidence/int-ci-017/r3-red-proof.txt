@@ -1,0 +1,36 @@
+2026/12/05 11:32:00 INFO planning: starting interactive session session_id=budget-lock-4 max_turns=10 timeout=3m0s
+2026/12/05 11:32:00 INFO planning: starting interactive session session_id=budget-lock-2 max_turns=10 timeout=3m0s
+2026/12/05 11:32:00 INFO planning: starting interactive session session_id=budget-lock-3 max_turns=10 timeout=3m0s
+2026/12/05 11:32:00 INFO planning: starting interactive session session_id=budget-lock-1 max_turns=10 timeout=3m0s
+2026/12/05 11:32:00 INFO planning: starting interactive session session_id=budget-lock-0 max_turns=10 timeout=3m0s
+2026/12/05 11:32:05 ERROR planning: budget check failed session_id=budget-lock-0 error="billing: budget exceeded: 2/1 cents used"
+2026/12/05 11:32:05 WARN planning: budget exceeded session_id=budget-lock-0
+2026/12/05 11:32:05 ERROR planning: atomic claim failed session_id=budget-lock-3 error="sqlite: exec: database is locked (5) (SQLITE_BUSY)"
+2026/12/05 11:32:05 ERROR planning: atomic claim failed session_id=budget-lock-1 error="sqlite: exec: database is locked (5) (SQLITE_BUSY)"
+2026/12/05 11:32:10 ERROR planning: failed to pause session for budget session_id=budget-lock-0 error="sqlite: exec: database is locked (5) (SQLITE_BUSY)"
+2026/12/05 11:32:14 WARN planning: usage flush failed, retrying once session_id=budget-lock-0 error="sqlite tx: exec: database is locked (5) (SQLITE_BUSY)"
+2026/12/05 11:32:19 ERROR planning: usage flush failed twice — LLM usage NOT recorded session_id=budget-lock-0 calls=1 prompt_tokens=1 completion_tokens=1 error="sqlite tx: exec: database is locked (5) (SQLITE_BUSY)"
+2026/12/05 11:32:19 ERROR planning: budget check failed session_id=budget-lock-2 error="billing: budget exceeded: 2/1 cents used"
+2026/12/05 11:32:19 WARN planning: budget exceeded session_id=budget-lock-2
+2026/12/05 11:32:19 ERROR planning: error error="consume user messages: planning: begin tx: sqlite: begin write tx: database is locked (5) (SQLITE_BUSY)"
+2026/12/05 11:32:23 ERROR planning: failed to pause session for budget session_id=budget-lock-2 error="sqlite: exec: database is locked (5) (SQLITE_BUSY)"
+2026/12/05 11:32:24 ERROR planning: failed to write error audit session_id=budget-lock-4 error="audit: insert: sqlite: exec: database is locked (5) (SQLITE_BUSY)"
+2026/12/05 11:32:27 WARN planning: usage flush failed, retrying once session_id=budget-lock-2 error="sqlite tx: exec: database is locked (5) (SQLITE_BUSY)"
+2026/12/05 11:32:28 ERROR planning: failed to mark staging buffer after error session_id=budget-lock-4 error="sqlite: exec: database is locked (5) (SQLITE_BUSY)"
+2026/12/05 11:32:32 ERROR planning: usage flush failed twice — LLM usage NOT recorded session_id=budget-lock-2 calls=1 prompt_tokens=1 completion_tokens=1 error="sqlite tx: exec: database is locked (5) (SQLITE_BUSY)"
+--- FAIL: TestPlanningBudgetPauseReleasesWriter (31.73s)
+    planning_budget_lock_test.go:28: planning: planning: claim session: sqlite: exec: database is locked (5) (SQLITE_BUSY)
+    planning_budget_lock_test.go:28: planning: planning: claim session: sqlite: exec: database is locked (5) (SQLITE_BUSY)
+    planning_budget_lock_test.go:33: budget-lock-0 status = planning, want paused
+    planning_budget_lock_test.go:34: budget-lock-0 usage not recorded
+    planning_budget_lock_test.go:33: budget-lock-1 status = thinking, want paused
+    planning_budget_lock_test.go:34: budget-lock-1 usage not recorded
+    planning_budget_lock_test.go:33: budget-lock-2 status = planning, want paused
+    planning_budget_lock_test.go:34: budget-lock-2 usage not recorded
+    planning_budget_lock_test.go:33: budget-lock-3 status = thinking, want paused
+    planning_budget_lock_test.go:34: budget-lock-3 usage not recorded
+    planning_budget_lock_test.go:33: budget-lock-4 status = failed, want paused
+    planning_budget_lock_test.go:34: budget-lock-4 usage not recorded
+FAIL
+FAIL	github.com/wojons/consensus/internal/harness	31.735s
+FAIL
