@@ -70,7 +70,7 @@ log()  { printf '%s\n' "$*" >&2; }
 emit() { printf '{"scenario":"%s","status":"%s","detail":%s}\n' "$1" "$2" "$(jq -Rn --arg d "$3" '$d')"; }
 
 # ---------- scenario registry + selector (validated before anything boots) ----------
-ALL="s1_write_file s2_read_file s3_bash s4_conversation_loop s5_containment s6_approve_resume s8_restart_durability s10_mcp_tool_call s13_concurrent_sessions s15_task_completion"
+ALL="s1_write_file s2_read_file s3_bash s4_conversation_loop s5_containment s6_approve_resume s8_restart_durability s9_compaction s10_mcp_tool_call s13_concurrent_sessions s15_task_completion"
 
 scenario_matches() { # $1=fn $2=selector token -> 0 when the token names this scenario
   local fn="$1" tok="$2"
@@ -129,11 +129,13 @@ STATE=$(mktemp -d "${TMPDIR:-/tmp}/consensus-scn.XXXXXX") || exit 1
 export TMPDIR="$STATE/tmp"; mkdir -p "$TMPDIR"
 LOG="$STATE/serve.log"
 SRV_PID=""
+S9_STUB_PID=""
 RESULTS=()
 FAILS=0
 RAN=0
 
 cleanup() {
+  [ -n "${S9_STUB_PID:-}" ] && kill "$S9_STUB_PID" 2>/dev/null
   [ -n "$SRV_PID" ] && kill "$SRV_PID" 2>/dev/null
   sleep 1
   if [ "$KEEP" -eq 1 ]; then echo "state kept: $STATE"; else rm -rf "$STATE"; fi
@@ -712,6 +714,242 @@ s13_concurrent_sessions() {
 
   emit "$sc" pass "4 sessions concurrent: ids distinct in DB, 4 distinct files, 4 distinct contents, no foreign marker in any workspace, all 4 idle"
   return 0
+}
+
+s9_boot_server() { # $1=log path -> 0 when the rebooted server serves :$PORT
+  CONSENSUS_API_KEY="$DK" DEEPSEEK_API_KEY="$DK" \
+  CONSENSUS_DB_URL="sqlite://$DB" \
+    "$BIN" serve --hostname 127.0.0.1 --port "$PORT" --log-level info >"$1" 2>&1 &
+  SRV_PID=$!
+  local i
+  for i in $(seq 1 40); do
+    curl -s -o /dev/null --max-time 2 "http://127.0.0.1:$PORT/openapi.json" && return 0
+    kill -0 "$SRV_PID" 2>/dev/null || return 1
+    sleep 1
+  done
+  return 1
+}
+
+s9_embed_proxy_wait() { # -> 0 when the stub answers /healthz
+  local i
+  for i in $(seq 1 20); do
+    curl -sf -o /dev/null --max-time 2 "http://127.0.0.1:$S9_STUB_PORT/healthz" && return 0
+    kill -0 "$S9_STUB_PID" 2>/dev/null || return 1
+    sleep 0.5
+  done
+  return 1
+}
+
+s9_restore() { # ALWAYS-RUN teardown: kill the stub, put the shared server back
+  # on the original provider so later scenarios in the same invocation are
+  # unaffected (s9 reboots the shared server the same way s8 does — but s9's
+  # reboot changes CONSENSUS_LLM_BASE_URL and CONSENSUS_CONFIG, so both are
+  # reverted).
+  [ -n "$S9_STUB_PID" ] && { kill "$S9_STUB_PID" 2>/dev/null; S9_STUB_PID=""; }
+  [ "${S9_OWNS_SERVER:-0}" -eq 1 ] || return 0
+  kill "$SRV_PID" 2>/dev/null
+  wait "$SRV_PID" 2>/dev/null
+  sleep 2
+  if [ -n "$S9_ORIG_BASE" ]; then
+    export CONSENSUS_LLM_BASE_URL="$S9_ORIG_BASE"
+  else
+    unset CONSENSUS_LLM_BASE_URL
+  fi
+  if [ -n "$S9_ORIG_CONFIG" ]; then
+    export CONSENSUS_CONFIG="$S9_ORIG_CONFIG"
+  else
+    unset CONSENSUS_CONFIG
+  fi
+  if s9_boot_server "$STATE/serve-s9-restore.log"; then
+    log "s9: shared server restored on the original provider (pid $SRV_PID)"
+  else
+    log "s9: WARNING — restore boot failed; any later scenario in this invocation will fail (log: $STATE/serve-s9-restore.log)"
+  fi
+  S9_OWNS_SERVER=0
+}
+
+s9_compaction_body() {
+  local sc=s9_compaction
+  local sid cb ev_id qid st smodel f dm tok_in tok_note
+  local qstatus="" summary=""
+  local i
+
+  if [ -z "$S9_ORIG_BASE" ]; then
+    emit "$sc" fail "no upstream base URL captured (set HARNESS_PROVIDER_BASE_URL) — the embeddings stub has nothing to proxy chat to"
+    return 1
+  fi
+  command -v python3 >/dev/null 2>&1 \
+    || { emit "$sc" fail "python3 not found (needed for the local embeddings stand-in)"; return 1; }
+
+  # Leg 1: local embeddings stand-in + server reboot behind it.
+  # The compression pipeline resolves chat AND embeddings from ONE base URL
+  # (cmd/consensus embeddingBaseURL), and the routed provider serves no
+  # /embeddings model — so the base URL must point at the stub, which answers
+  # /embeddings locally and proxies /chat/completions to the live provider.
+  S9_STUB_PORT=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')
+  S9_STUB_LOG="$STATE/s9-stub.log"
+  python3 "$ROOT/scripts/e2e/s9_embed_proxy.py" "$S9_ORIG_BASE" "$S9_STUB_PORT" >"$S9_STUB_LOG" 2>&1 &
+  S9_STUB_PID=$!
+  if ! s9_embed_proxy_wait; then
+    emit "$sc" fail "embeddings stub did not come up (log: $(tail -c 300 "$S9_STUB_LOG" 2>/dev/null | tr '\n' ' '))"
+    return 1
+  fi
+  log "s9: embeddings stub up on :$S9_STUB_PORT (chat proxied live to $S9_ORIG_BASE)"
+
+  kill "$SRV_PID" 2>/dev/null
+  wait "$SRV_PID" 2>/dev/null
+  sleep 2
+  export CONSENSUS_LLM_BASE_URL="http://127.0.0.1:$S9_STUB_PORT/v1"
+  # The shipped ./consensus.yaml (repo root — the usual boot cwd) ships
+  # compression DISABLED (DF-CONSENSUS-22). The scenario writes its own config
+  # file and points CONSENSUS_CONFIG at it (priority chain rank 1) so the
+  # compaction worker actually starts, with a fast poll to keep the leg short.
+  cat >"$STATE/consensus-s9.yaml" <<'YAML'
+compression:
+  enabled: true
+  poll_interval_seconds: 2
+  batch_size: 5
+  cosine_threshold: 0.85
+  embedding_model: text-embedding-3-small
+YAML
+  export CONSENSUS_CONFIG="$STATE/consensus-s9.yaml"
+  if ! s9_boot_server "$STATE/serve-s9.log"; then
+    emit "$sc" fail "server did not reboot behind the embeddings stub (log tail: $(tail -c 300 "$STATE/serve-s9.log" 2>/dev/null | tr '\n' ' '))"
+    return 1
+  fi
+  S9_OWNS_SERVER=1
+  # Assert the worker actually started (boot log) instead of assuming — a
+  # worker that never started would make every later leg hang on an empty
+  # queue. The scenario's own config file (above) is what enables it.
+  if ! grep -q "compression worker enabled" "$STATE/serve-s9.log"; then
+    emit "$sc" fail "compression worker not enabled on the rebooted server (see serve-s9.log)"
+    return 1
+  fi
+  log "s9: server rebooted behind the stub; compression worker enabled"
+
+  # Leg 2: a session with a deliberately SMALL context budget must survive a
+  # real turn. context_budget=64 tokens is far below any real turn's usage;
+  # the runtime treats the budget as an advisory constraint (it is surfaced in
+  # the prompt constraints layer and stored per session — it never pauses or
+  # fails the session), and THAT is the row's claim: the session crosses the
+  # budget and still reaches a healthy terminal state.
+  sid=$(curl -s -X POST "http://127.0.0.1:$PORT/api/v1/sessions" -H "$H" \
+    -H 'Content-Type: application/json' \
+    -d '{"agent_name":"scenario","goal":"Compaction budget check","context_budget":64}' \
+    | jq -r '.id // empty')
+  [ -n "$sid" ] || { emit "$sc" fail "no session"; return 1; }
+  cb=$(sqlite3 "$DB" "SELECT context_budget FROM sessions WHERE id='$sid';")
+  [ "$cb" = "64" ] || { emit "$sc" fail "session created without the small context budget (context_budget=${cb:-none}, sid=$sid)"; return 1; }
+  say "$sid" "Use your bash tool to run: echo -n SCN-S9-OK > s9.txt (then report DONE)."
+  await_idle "$sc" "$sid" "$LEG_TIMEOUT" || return 1
+
+  f="$(ws_dir "$sid")/s9.txt"
+  if [ ! -f "$f" ] || ! grep -q SCN-S9-OK "$f"; then
+    emit "$sc" fail "session idle but the budget-leg work file is missing or wrong: $f, sid=$sid"
+    return 1
+  fi
+
+  # tokens_used_in is the persisted LLM usage counter. When the provider
+  # reports usage, it must now EXCEED the 64-token budget — proof the budget
+  # was actually crossed. A provider that reports no usage keeps the counter
+  # at 0, which is reported honestly instead of failing the run.
+  tok_in=$(sqlite3 "$DB" "SELECT COALESCE(tokens_used_in,0) FROM sessions WHERE id='$sid';")
+  if [ "${tok_in:-0}" -gt 0 ]; then
+    if [ "$tok_in" -le "$cb" ]; then
+      emit "$sc" fail "tokens_used_in=$tok_in did not exceed context_budget=$cb — budget never crossed, sid=$sid"
+      return 1
+    fi
+    tok_note="tokens_used_in=$tok_in > context_budget=64 (budget crossed, session survived: idle, work file verified)"
+  else
+    tok_note="provider reported no token usage (tokens_used_in=0) — budget crossing not provable from counters this run; session still idle with work verified"
+  fi
+
+  # Leg 3: drive the REAL compression worker over the session's own memory
+  # event. The serve path has NO auto-enqueuer (the shim's compact-route
+  # comment describes the design intent, but nothing in cmd/consensus or
+  # internal/harness inserts into compression_queue — the documented producer
+  # seam is the model-facing "INSERT only" policy on that table, prompt.go).
+  # Scenario setup seeds one queue row for an event the session itself
+  # produced — the same sqlite seeding seam --auto-approve and s6 use — then
+  # the real worker does everything else: fetchPending → fetchMemoryEvent →
+  # tier-model lookup → LIVE summarizer call → cosine gate → summary_text +
+  # display_modes writes.
+  smodel="${CONSENSUS_LLM_MODEL:-}"
+  [ -n "$smodel" ] || smodel=$(sqlite3 "$DB" "SELECT model_id FROM sessions WHERE id='$sid';")
+  [ -n "$smodel" ] || smodel="default"
+  # Seed the summarizer's tier-1 model row. Migration 016 seeds a tier-1
+  # 'text-embedding-3-small' row at cost 0.0 that selectModelForTier would
+  # otherwise win on the `ORDER BY cost_per_m_out ASC` tiebreak (unspecified
+  # order at equal cost), sending the summarizer at an unrouteable embedding
+  # model — so the scenario model is seeded at cost -1.0 to win deterministically.
+  sqlite3 "$DB" "INSERT OR IGNORE INTO model_registry (model_id, tier, max_context, cost_per_m_in, cost_per_m_out, enabled) VALUES ('$smodel', 1, 200000, -1.0000, -1.0000, 1);" \
+    || { emit "$sc" fail "could not seed model_registry for summarizer model $smodel"; return 1; }
+
+  ev_id=$(sqlite3 "$DB" "SELECT id FROM memory_events WHERE session_id='$sid' AND content != '' ORDER BY id DESC LIMIT 1;")
+  [ -n "$ev_id" ] || { emit "$sc" fail "no memory_events row with content for sid=$sid — nothing to compact"; return 1; }
+  qid=$(sqlite3 "$DB" "INSERT INTO compression_queue (event_id) VALUES ($ev_id); SELECT last_insert_rowid();")
+  [ -n "$qid" ] || { emit "$sc" fail "failed to seed compression_queue for event $ev_id"; return 1; }
+  log "s9: seeded compression_queue id=$qid event=$ev_id (summarizer model=$smodel)"
+
+  for i in $(seq 1 60); do
+    qstatus=$(sqlite3 "$DB" "SELECT status FROM compression_queue WHERE id=$qid;" 2>/dev/null)
+    summary=$(sqlite3 "$DB" "SELECT COALESCE(summary_text,'') FROM memory_events WHERE id=$ev_id;" 2>/dev/null)
+    [ "$qstatus" = "completed" ] && [ -n "$summary" ] && break
+    sleep 2
+  done
+  dm=$(sqlite3 "$DB" "SELECT count(*) FROM display_modes WHERE memory_id=$ev_id AND mode='compressed';")
+  st=$(status_of "$sid")
+  if [ "$qstatus" = "completed" ] && [ -n "$summary" ] && [ "${dm:-0}" -ge 1 ] && [ "$st" = "idle" ]; then
+    emit "$sc" pass "$tok_note; compaction ran live: queue item $qid completed, memory event $ev_id has non-empty summary_text + display_modes=compressed (summarizer model $smodel via $S9_ORIG_BASE; embeddings via the local stand-in); session still idle"
+    return 0
+  fi
+  emit "$sc" fail "compaction did not complete: queue_status=${qstatus:-none} summary_len=${#summary} display_modes=${dm:-0} session_status=$st sid=$sid (worker log tail: $(tail -c 400 "$STATE/serve-s9.log" 2>/dev/null | tr '\n' ' '))"
+  return 1
+}
+
+s9_compaction() {
+  # S9 compaction live: survive context budget (SCN-CONSENSUS-006).
+  #
+  # What is proven live:
+  #   1. A session created with a deliberately small context_budget (64
+  #      tokens) survives a real turn — it completes its work and reaches
+  #      idle, and the persisted tokens_used_in counter exceeds the budget
+  #      (when the provider reports usage).
+  #   2. The compression/compaction subsystem (internal/compression, WI-012)
+  #      runs END TO END on this boot: the real worker claims a seeded
+  #      compression_queue row for a memory event the session produced,
+  #      calls the LIVE summarizer (chat completions through the scenario's
+  #      proxy to $S9_ORIG_BASE), computes the cosine gate, and writes
+  #      memory_events.summary_text + display_modes=compressed + queue
+  #      status=completed. The session stays healthy throughout.
+  #
+  # Honest limitations (documented, not hidden):
+  #   - Embeddings are a LOCAL stand-in (scripts/e2e/s9_embed_proxy.py): the
+  #     routed provider serves no /embeddings model, and the pipeline resolves
+  #     chat + embeddings from one base URL. The stub returns deterministic
+  #     high-similarity pseudo-embeddings, so the cosine gate deterministically
+  #     takes the ACCEPT path (threshold 0.85). The reject/escalate arm is
+  #     covered by internal/compression unit tests, not by this scenario.
+  #   - The queue row is SEEDED by the scenario (sqlite seam, same as
+  #     --auto-approve/s6): nothing in the serve path auto-enqueues from the
+  #     context budget — the "queue the harness fills from its context budget"
+  #     described in the shim's compact-route comment is design intent, not
+  #     implemented wiring. This scenario proves the worker + summarizer +
+  #     accept/write path live, not an automatic trigger.
+  #   - The server is rebooted behind the stub for the duration (s8-style
+  #     restart of the shared server against the same DB) with a scenario-owned
+  #     config file (CONSENSUS_CONFIG) that enables the compression worker
+  #     (the shipped ./consensus.yaml ships it disabled, DF-CONSENSUS-22), and
+  #     both overrides are restored to the original provider afterwards, so
+  #     later scenarios in the same invocation are unaffected.
+  local rc=0
+  S9_ORIG_BASE="${CONSENSUS_LLM_BASE_URL:-}"
+  S9_ORIG_CONFIG="${CONSENSUS_CONFIG:-}"
+  S9_STUB_PID=""
+  S9_OWNS_SERVER=0
+  s9_compaction_body || rc=$?
+  s9_restore
+  return $rc
 }
 
 run_one() {

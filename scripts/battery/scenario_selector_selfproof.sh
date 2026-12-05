@@ -7,9 +7,9 @@
 #
 # This harness pins the whole selector contract, cheaply and without a provider:
 #
-#   RED    --scenarios s9                  exit 2, names s9, no green summary
+#   RED    --scenarios s99                 exit 2, names s99, no green summary
 #   RED    --scenarios s4_conversation     exit 2, names the token (typo arm)
-#   RED    --scenarios s1,s9               exit 2 before running s1 (no partial run)
+#   RED    --scenarios s1,s99              exit 2 before running s1 (no partial run)
 #   RED    --scenarios ,                   exit 2, "names no scenario"
 #   GREEN  --scenarios s4_conversation_loop --dry-run   full id is accepted (s4 only)
 #   GREEN  --scenarios s4 --dry-run                     bare prefix (s4 only)
@@ -101,11 +101,13 @@ arm_selection "full id accepted: s4_conversation_loop" "s4_conversation_loop" --
 arm_selection "bare prefix: s4"                        "s4_conversation_loop" --scenarios s4 --dry-run
 arm_selection "bare prefix: s13 (S13 registered)"      "s13_concurrent_sessions" --scenarios s13 --dry-run
 arm_selection "full id accepted: s13_concurrent_sessions" "s13_concurrent_sessions" --scenarios s13_concurrent_sessions --dry-run
+arm_selection "bare prefix: s9 (S9 registered)"        "s9_compaction" --scenarios s9 --dry-run
+arm_selection "full id accepted: s9_compaction"        "s9_compaction" --scenarios s9_compaction --dry-run
 # Prefix isolation: 's1' must name ONLY s1 — never the longer s13 id.
 arm_selection "prefix isolation: s1 does not match s13" "s1_write_file" --scenarios s1 --dry-run
 arm_selection "multi-selector: s1,s3"                  "s1_write_file s3_bash" --scenarios s1,s3 --dry-run
 arm_selection "no selector: every registered scenario" \
-    "s1_write_file s2_read_file s3_bash s4_conversation_loop s5_containment s6_approve_resume s8_restart_durability s10_mcp_tool_call s13_concurrent_sessions s15_task_completion" --dry-run
+    "s1_write_file s2_read_file s3_bash s4_conversation_loop s5_containment s6_approve_resume s8_restart_durability s9_compaction s10_mcp_tool_call s13_concurrent_sessions s15_task_completion" --dry-run
 arm_selection "whitespace + trailing comma: ' s1 , s5 ,'" "s1_write_file s5_containment" \
     --scenarios ' s1 , s5 ,' --dry-run
 

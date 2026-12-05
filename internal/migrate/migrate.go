@@ -1509,7 +1509,13 @@ func filterForSQLite(rawSQL string) string {
 				continue
 			}
 		case strings.HasPrefix(upper, "DROP TRIGGER"):
-			continue
+			// SQLite supports DROP TRIGGER itself (needed so a later migration
+			// can REPLACE an earlier SQLite trigger — migration 038's
+			// summary_text carve-out); only the PostgreSQL "DROP TRIGGER ...
+			// ON table" spelling stays stripped.
+			if strings.Contains(upper, " ON ") {
+				continue
+			}
 		case strings.HasPrefix(upper, "CREATE POLICY"):
 			skipMode = mPolicy
 			skipDepth = 0

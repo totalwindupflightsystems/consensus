@@ -610,9 +610,9 @@ func (w *Worker) updateStatus(ctx context.Context, queueID int64, status string)
 // fetchMemoryEvent retrieves content and session info from memory_events.
 func (w *Worker) fetchMemoryEvent(ctx context.Context, eventID int64) (*MemoryEventContent, error) {
 	row, err := w.db.QueryRow(ctx, `
-		SELECT id, COALESCE(content, '') as content, COALESCE(session_id::TEXT, '') as session_id
-		FROM memory_events
-		WHERE id = $1
+	SELECT id, COALESCE(content, '') as content, COALESCE(CAST(session_id AS TEXT), '') as session_id
+	FROM memory_events
+	WHERE id = $1
 	`, eventID)
 	if err != nil {
 		return nil, fmt.Errorf("query memory_events: %w", err)
