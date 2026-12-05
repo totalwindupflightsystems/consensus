@@ -1,400 +1,400 @@
-time=2026-12-03T06:59:49.168-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=580 prompt_tokens=2239 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T06:59:49.168-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T06:59:49.177-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:49.177-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:49.177-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T06:59:49.179-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T06:59:49.828-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T06:59:49.829-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=649 prompt_tokens=2240 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T06:59:49.829-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T06:59:49.834-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:49.835-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:49.835-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T06:59:49.837-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T06:59:50.952-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T06:59:50.953-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1115 prompt_tokens=2240 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T06:59:50.953-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T06:59:50.959-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:50.960-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:50.960-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T06:59:50.965-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T06:59:51.679-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T06:59:51.679-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=714 prompt_tokens=2240 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T06:59:51.679-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T06:59:51.684-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:51.684-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:51.684-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T06:59:51.686-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T06:59:52.489-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T06:59:52.489-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=803 prompt_tokens=2241 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T06:59:52.489-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T06:59:52.494-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:52.494-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:52.494-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T06:59:52.496-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T06:59:53.182-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T06:59:53.182-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=686 prompt_tokens=2242 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T06:59:53.182-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T06:59:53.187-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:53.187-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:53.187-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T06:59:53.189-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T06:59:53.947-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T06:59:53.947-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=758 prompt_tokens=2243 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T06:59:53.947-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T06:59:53.952-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:53.952-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:53.952-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T06:59:53.954-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T06:59:54.888-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T06:59:54.888-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=934 prompt_tokens=2244 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T06:59:54.888-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T06:59:54.895-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:54.895-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:54.895-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T06:59:54.897-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T06:59:57.101-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T06:59:57.101-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=2203 prompt_tokens=2100 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T06:59:57.101-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T06:59:57.106-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:57.106-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:57.106-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T06:59:57.108-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T06:59:57.750-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T06:59:57.750-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=641 prompt_tokens=2098 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T06:59:57.750-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T06:59:57.755-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:57.755-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:57.755-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T06:59:57.757-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T06:59:58.627-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T06:59:58.627-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=869 prompt_tokens=2098 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T06:59:58.627-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T06:59:58.631-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:58.631-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:58.631-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T06:59:58.633-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T06:59:59.401-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T06:59:59.401-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=767 prompt_tokens=2098 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T06:59:59.401-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T06:59:59.405-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:59.405-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T06:59:59.405-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T06:59:59.407-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:00.178-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:00.178-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=771 prompt_tokens=2098 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:00.178-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:00.183-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:00.183-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:00.183-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:00.187-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:01.123-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:01.123-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=936 prompt_tokens=2098 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:01.123-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:01.128-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:01.128-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:01.128-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:01.130-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:02.091-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:02.091-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=961 prompt_tokens=2099 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:02.091-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:02.095-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:02.095-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:02.095-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:02.097-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:03.921-05:00 level=ERROR msg="planning: LLM call failed" turn=1 error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
-time=2026-12-03T07:00:03.921-05:00 level=ERROR msg="planning: LLM error" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
-time=2026-12-03T07:00:07.707-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:07.707-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:07.709-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:09.995-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=600
-time=2026-12-03T07:00:09.995-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=2286 prompt_tokens=2100 completion_tokens=200 cached_tokens=1920 reasoning_promoted=false
-time=2026-12-03T07:00:09.996-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:10.000-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:10.001-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:10.001-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:10.003-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:12.297-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=2294 prompt_tokens=2271 completion_tokens=228 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:12.297-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:12.304-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:12.304-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:12.304-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:12.307-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:15.437-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=3130 prompt_tokens=2273 completion_tokens=223 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:15.437-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:15.444-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:15.444-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:15.444-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:15.447-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:16.531-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:16.531-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1084 prompt_tokens=2275 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:16.531-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:16.544-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:16.544-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:16.544-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:16.548-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:18.357-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:18.357-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1809 prompt_tokens=2276 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:18.357-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:18.370-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:18.370-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:18.371-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:18.378-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:19.092-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:19.092-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=714 prompt_tokens=2277 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:19.092-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:19.124-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:19.124-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:19.124-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:19.128-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:20.962-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:20.962-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1834 prompt_tokens=2278 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:20.962-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:20.972-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:20.972-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:20.972-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:20.976-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:22.394-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:22.394-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1417 prompt_tokens=2279 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:22.394-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:22.405-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:22.405-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:22.405-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:22.407-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:23.912-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:23.912-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1504 prompt_tokens=2280 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:23.912-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:23.968-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:23.968-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:23.968-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:23.971-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:25.235-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:25.235-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1264 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:25.235-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:25.247-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:25.247-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:25.247-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:25.250-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:25.951-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:25.951-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=700 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:25.951-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:26.020-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:26.020-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:26.020-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:26.023-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:26.842-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:26.842-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=819 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:26.842-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:26.928-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:26.928-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:26.928-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:26.930-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:27.583-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:27.583-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=652 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:27.583-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:27.597-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:27.597-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:27.597-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:27.602-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:29.110-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:29.110-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1508 prompt_tokens=2279 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:29.110-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:29.154-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:29.154-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:29.154-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:29.156-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:31.146-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1989 prompt_tokens=2278 completion_tokens=167 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:31.146-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:31.268-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:31.268-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:31.268-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:31.271-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:33.104-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1832 prompt_tokens=2278 completion_tokens=190 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:33.104-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:33.111-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:33.111-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:33.111-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:33.223-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:34.376-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:34.376-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1153 prompt_tokens=2279 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:34.376-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:34.404-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:34.407-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:34.407-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:34.410-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:35.726-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:35.726-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1316 prompt_tokens=2279 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:35.726-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:35.799-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:35.799-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:35.799-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:35.802-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:36.736-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:36.736-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=934 prompt_tokens=2279 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:36.736-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:36.804-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:36.805-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:36.805-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:36.807-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:37.706-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:37.706-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=899 prompt_tokens=2279 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:37.706-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:37.719-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:37.719-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:37.719-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:37.722-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:38.999-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1277 prompt_tokens=2279 completion_tokens=203 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:39.000-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:39.049-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:39.049-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:39.049-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:39.051-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:40.824-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1773 prompt_tokens=2280 completion_tokens=221 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:40.824-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:40.929-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:40.929-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:40.929-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:40.932-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:41.824-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:41.824-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=892 prompt_tokens=2281 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:41.824-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:41.833-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:41.834-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:41.834-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:41.839-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:42.912-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:42.912-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1073 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:42.912-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:42.923-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:42.923-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:42.923-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:42.926-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:43.926-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:43.926-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=999 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:43.926-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:43.999-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:43.999-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:43.999-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:44.001-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:44.818-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:44.818-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=817 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:44.818-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:44.842-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:44.842-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:44.843-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:44.847-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:45.843-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:45.843-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=996 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:45.843-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:45.931-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:45.931-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:45.931-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:45.934-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:47.039-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:47.039-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1105 prompt_tokens=2281 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:47.039-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:47.090-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:47.090-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:47.090-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:47.094-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:48.311-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:48.311-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1217 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:48.311-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:48.355-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:48.355-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:48.355-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:48.485-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:49.291-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:49.291-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=806 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:49.291-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:54.080-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:54.081-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:54.081-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:54.096-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:55.305-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:55.305-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1209 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:55.305-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:55.312-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:55.312-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:55.312-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:55.320-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:56.343-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:00:56.343-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1023 prompt_tokens=2281 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:56.343-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:56.354-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:56.355-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:56.355-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:56.358-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:00:58.529-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=2170 prompt_tokens=2281 completion_tokens=269 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:00:58.529-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:00:58.545-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:58.547-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:00:58.547-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:00:58.553-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:01:01.574-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=3020 prompt_tokens=2282 completion_tokens=237 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:01:01.574-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:01:01.580-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:01.581-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:01.581-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:01:01.587-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:01:03.442-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1854 prompt_tokens=2283 completion_tokens=128 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:01:03.442-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:01:03.451-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:03.451-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:03.451-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:01:03.454-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:01:04.161-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:01:04.161-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=706 prompt_tokens=2284 completion_tokens=5 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:01:04.161-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:01:04.168-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:04.168-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:04.168-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:01:04.173-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:01:04.740-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:01:04.740-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=566 prompt_tokens=2283 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:01:04.740-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:01:04.750-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:04.750-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:04.750-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:01:04.753-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:01:05.781-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:01:05.781-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1028 prompt_tokens=2282 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:01:05.781-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:01:05.792-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:05.792-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:05.792-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:01:05.795-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:01:06.492-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:01:06.492-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=697 prompt_tokens=2282 completion_tokens=4 cached_tokens=1408 reasoning_promoted=false
-time=2026-12-03T07:01:06.492-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:01:06.499-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:06.499-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:06.499-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:01:06.502-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:01:07.064-05:00 level=ERROR msg="planning: LLM call failed" turn=1 error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
-time=2026-12-03T07:01:07.064-05:00 level=ERROR msg="planning: LLM error" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
-time=2026-12-03T07:01:07.707-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:07.707-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:01:07.710-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:01:08.986-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=deepseek-flash content_len=5
-time=2026-12-03T07:01:08.986-05:00 level=INFO msg="llm: response received" model=deepseek-flash elapsed_ms=1276 prompt_tokens=2282 completion_tokens=5 cached_tokens=2048 reasoning_promoted=false
-time=2026-12-03T07:01:08.986-05:00 level=INFO msg="planning: responding to user" turn=1
-time=2026-12-03T07:01:08.995-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:08.995-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:08.995-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:01:08.998-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:01:09.878-05:00 level=ERROR msg="planning: LLM call failed" turn=1 error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
-time=2026-12-03T07:01:09.878-05:00 level=ERROR msg="planning: LLM error" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
-time=2026-12-03T07:01:12.706-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:12.706-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:01:12.709-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:01:13.223-05:00 level=ERROR msg="planning: LLM call failed" turn=1 error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
-time=2026-12-03T07:01:13.223-05:00 level=ERROR msg="planning: LLM error" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
-time=2026-12-03T07:01:17.707-05:00 level=INFO msg="harness: found active session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe
-time=2026-12-03T07:01:17.707-05:00 level=INFO msg="planning: starting interactive session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe max_turns=10 timeout=3m0s
-time=2026-12-03T07:01:17.709-05:00 level=INFO msg="llm: calling provider" url=https://api.deepseek.com/v1/chat/completions model=deepseek-v4-flash messages=62
-time=2026-12-03T07:01:18.215-05:00 level=ERROR msg="planning: LLM call failed" turn=1 error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
-time=2026-12-03T07:01:18.215-05:00 level=ERROR msg="planning: LLM error" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe error="llm: parse AgentOutput JSON: unexpected end of JSON input\nRaw content: "
-time=2026-12-03T07:01:18.215-05:00 level=ERROR msg="harness: circuit breaker tripped" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe type=consecutive_errors count=3 threshold=3
-time=2026-12-03T07:01:18.216-05:00 level=INFO msg="harness: circuit breaker tripped and persisted" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe type=consecutive_errors count=3 tripped_at=2026-12-03T07:01:18.215-05:00
-time=2026-12-03T07:01:18.216-05:00 level=ERROR msg="planning: consecutive-error circuit breaker tripped, pausing session" session_id=62322f46-6a2c-4782-8354-164bad6b6bbe count=3 threshold=3
+time=2026-12-05T10:33:29.290-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:33:32.365-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3074 prompt_tokens=2219 completion_tokens=46 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:33:32.365-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:33:32.369-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:32.369-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:32.369-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:33:32.371-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:33:34.573-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2202 prompt_tokens=2219 completion_tokens=46 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:33:34.573-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:33:34.578-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:34.578-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:34.578-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:33:34.581-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:33:40.258-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=5676 prompt_tokens=2219 completion_tokens=47 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:33:40.258-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:33:40.262-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:40.262-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:40.262-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:33:40.264-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:33:43.625-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3361 prompt_tokens=2219 completion_tokens=46 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:33:43.625-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:33:43.628-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:43.628-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:43.628-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:33:43.630-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:33:46.415-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2785 prompt_tokens=2219 completion_tokens=44 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:33:46.415-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:33:46.418-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:46.418-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:46.418-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:33:46.420-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:33:50.220-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3800 prompt_tokens=2219 completion_tokens=63 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:33:50.220-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:33:50.223-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:50.223-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:50.223-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:33:50.225-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:33:52.907-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2682 prompt_tokens=2219 completion_tokens=57 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:33:52.907-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:33:52.911-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:52.911-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:52.911-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:33:52.913-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:33:56.281-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3368 prompt_tokens=2219 completion_tokens=44 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:33:56.281-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:33:56.285-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:56.285-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:56.285-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:33:56.286-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:33:59.675-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3388 prompt_tokens=2219 completion_tokens=62 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:33:59.675-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:33:59.679-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:59.679-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:33:59.679-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:33:59.680-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:02.858-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3178 prompt_tokens=2219 completion_tokens=45 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:02.858-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:02.862-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:02.862-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:02.862-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:02.864-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:05.912-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3048 prompt_tokens=2219 completion_tokens=53 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:05.912-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:05.915-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:05.915-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:05.915-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:05.918-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:08.511-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2593 prompt_tokens=2219 completion_tokens=58 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:08.511-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:08.514-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:08.514-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:08.514-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:08.516-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:12.470-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3954 prompt_tokens=2219 completion_tokens=61 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:12.470-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:12.473-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:12.473-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:12.473-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:12.475-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:15.994-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3519 prompt_tokens=2219 completion_tokens=67 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:15.994-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:15.998-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:15.998-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:15.998-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:16.000-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:19.451-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3450 prompt_tokens=2219 completion_tokens=51 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:19.451-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:19.455-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:19.455-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:19.455-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:19.456-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:22.814-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3357 prompt_tokens=2219 completion_tokens=57 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:22.814-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:22.817-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:22.817-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:22.817-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:22.818-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:26.005-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3187 prompt_tokens=2219 completion_tokens=47 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:26.005-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:26.011-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:26.011-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:26.011-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:26.013-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:29.390-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3377 prompt_tokens=2219 completion_tokens=45 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:29.390-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:29.393-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:29.393-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:29.393-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:29.395-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:32.503-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3108 prompt_tokens=2219 completion_tokens=57 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:32.503-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:32.507-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:32.507-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:32.507-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:32.510-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:35.445-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=gpt-6.1-terra content_len=8
+time=2026-12-05T10:34:35.445-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2935 prompt_tokens=2219 completion_tokens=8 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:35.445-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:35.450-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:35.450-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:35.450-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:35.452-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:37.549-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2097 prompt_tokens=2219 completion_tokens=56 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:37.549-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:37.554-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:37.554-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:37.554-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:37.557-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:40.219-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=gpt-6.1-terra content_len=8
+time=2026-12-05T10:34:40.219-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2662 prompt_tokens=2219 completion_tokens=19 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:40.219-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:40.223-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:40.223-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:40.223-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:40.225-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:43.489-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3262 prompt_tokens=2219 completion_tokens=48 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:43.489-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:43.492-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:43.492-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:43.492-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:43.494-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:46.469-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2975 prompt_tokens=2219 completion_tokens=45 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:46.469-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:46.476-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:46.476-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:46.476-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:46.478-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:49.261-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2782 prompt_tokens=2219 completion_tokens=45 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:49.261-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:49.265-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:49.265-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:49.265-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:49.267-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:52.542-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3275 prompt_tokens=2219 completion_tokens=56 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:52.542-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:52.548-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:52.548-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:52.548-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:52.550-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:55.794-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3244 prompt_tokens=2220 completion_tokens=44 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:55.794-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:55.798-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:55.798-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:55.798-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:55.800-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:34:59.136-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3336 prompt_tokens=2219 completion_tokens=46 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:34:59.136-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:34:59.140-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:59.140-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:34:59.140-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:34:59.142-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:02.646-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3504 prompt_tokens=2219 completion_tokens=70 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:02.646-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:02.650-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:02.650-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:02.650-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:02.652-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:08.129-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=5477 prompt_tokens=2219 completion_tokens=68 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:08.129-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:08.133-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:08.133-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:08.133-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:08.135-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:11.457-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3322 prompt_tokens=2219 completion_tokens=68 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:11.457-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:11.461-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:11.461-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:11.461-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:11.463-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:14.813-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3350 prompt_tokens=2219 completion_tokens=65 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:14.814-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:14.817-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:14.817-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:14.817-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:14.818-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:18.394-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3575 prompt_tokens=2219 completion_tokens=71 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:18.394-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:18.397-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:18.397-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:18.397-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:18.399-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:21.741-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3342 prompt_tokens=2219 completion_tokens=48 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:21.741-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:21.745-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:21.745-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:21.745-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:21.747-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:24.978-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3231 prompt_tokens=2219 completion_tokens=63 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:24.978-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:24.981-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:24.981-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:24.981-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:24.983-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:28.689-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3705 prompt_tokens=2219 completion_tokens=46 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:28.689-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:28.693-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:28.693-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:28.693-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:28.694-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:31.344-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=gpt-6.1-terra content_len=8
+time=2026-12-05T10:35:31.344-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2649 prompt_tokens=2219 completion_tokens=8 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:31.345-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:31.349-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:31.349-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:31.349-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:31.350-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:34.073-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2723 prompt_tokens=2219 completion_tokens=63 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:34.073-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:34.076-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:34.076-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:34.076-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:34.078-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:37.640-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3561 prompt_tokens=2219 completion_tokens=52 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:37.640-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:37.644-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:37.644-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:37.644-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:37.645-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:41.208-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3562 prompt_tokens=2219 completion_tokens=65 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:41.208-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:41.213-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:41.213-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:41.213-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:41.215-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:44.866-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3651 prompt_tokens=2219 completion_tokens=61 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:44.866-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:44.870-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:44.870-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:44.870-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:44.871-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:47.533-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2662 prompt_tokens=2219 completion_tokens=63 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:47.533-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:47.537-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:47.537-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:47.537-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:47.539-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:50.423-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2883 prompt_tokens=2219 completion_tokens=58 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:50.423-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:50.427-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:50.427-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:50.427-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:50.428-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:53.745-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3316 prompt_tokens=2219 completion_tokens=66 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:53.745-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:53.749-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:53.749-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:53.749-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:53.750-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:56.708-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2957 prompt_tokens=2219 completion_tokens=45 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:56.708-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:56.711-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:56.711-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:56.711-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:56.713-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:35:59.014-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2301 prompt_tokens=2219 completion_tokens=61 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:35:59.014-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:35:59.017-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:59.017-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:35:59.017-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:35:59.019-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:02.662-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3642 prompt_tokens=2219 completion_tokens=60 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:02.662-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:02.667-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:02.667-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:02.667-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:02.669-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:06.064-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3395 prompt_tokens=2219 completion_tokens=60 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:06.064-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:06.068-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:06.068-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:06.068-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:06.070-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:09.542-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3472 prompt_tokens=2219 completion_tokens=46 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:09.542-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:09.545-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:09.545-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:09.545-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:09.547-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:12.961-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3414 prompt_tokens=2219 completion_tokens=55 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:12.961-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:12.965-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:12.965-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:12.965-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:12.966-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:16.393-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3427 prompt_tokens=2219 completion_tokens=61 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:16.393-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:16.397-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:16.397-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:16.397-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:16.398-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:19.954-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3555 prompt_tokens=2219 completion_tokens=66 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:19.954-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:19.959-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:19.959-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:19.959-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:19.961-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:22.043-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2082 prompt_tokens=2219 completion_tokens=56 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:22.043-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:22.050-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:22.050-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:22.050-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:22.051-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:24.858-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2807 prompt_tokens=2219 completion_tokens=45 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:24.858-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:24.862-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:24.862-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:24.862-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:24.866-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:27.664-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2797 prompt_tokens=2219 completion_tokens=45 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:27.664-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:27.667-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:27.667-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:27.667-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:27.668-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:31.098-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3430 prompt_tokens=2219 completion_tokens=60 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:31.099-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:31.103-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:31.103-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:31.103-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:31.105-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:33.558-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2452 prompt_tokens=2219 completion_tokens=59 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:33.558-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:33.564-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:33.564-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:33.564-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:33.566-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:35.797-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2230 prompt_tokens=2219 completion_tokens=47 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:35.797-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:35.800-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:35.801-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:35.801-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:35.802-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:38.844-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3041 prompt_tokens=2219 completion_tokens=59 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:38.844-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:38.848-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:38.848-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:38.848-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:38.850-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:41.610-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2759 prompt_tokens=2219 completion_tokens=45 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:41.610-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:41.613-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:41.613-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:41.613-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:41.615-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:45.115-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3500 prompt_tokens=2219 completion_tokens=57 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:45.115-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:45.120-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:45.120-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:45.120-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:45.121-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:47.674-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2552 prompt_tokens=2219 completion_tokens=64 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:47.674-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:47.678-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:47.678-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:47.678-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:47.680-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:50.840-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3159 prompt_tokens=2219 completion_tokens=47 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:50.840-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:50.843-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:50.843-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:50.843-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:50.845-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:53.814-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2968 prompt_tokens=2219 completion_tokens=56 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:53.814-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:53.818-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:53.818-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:53.818-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:53.820-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:57.737-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=3916 prompt_tokens=2219 completion_tokens=45 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:57.737-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:36:57.741-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:57.741-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:36:57.741-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:36:57.743-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
+time=2026-12-05T10:36:59.996-05:00 level=INFO msg="llm: response received" model=gpt-6.1-terra elapsed_ms=2253 prompt_tokens=2219 completion_tokens=45 cached_tokens=0 reasoning_promoted=false
+time=2026-12-05T10:36:59.996-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T10:37:00.003-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:37:00.003-05:00 level=INFO msg="harness: found active session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de
+time=2026-12-05T10:37:00.003-05:00 level=INFO msg="planning: starting interactive session" session_id=dfcb36de-0fb0-43ca-809c-ca0941ac62de max_turns=10 timeout=3m0s
+time=2026-12-05T10:37:00.006-05:00 level=INFO msg="llm: calling provider" url=http://100.99.183.108:20128/v1/chat/completions model=cx/gpt-6.1-terra messages=62
