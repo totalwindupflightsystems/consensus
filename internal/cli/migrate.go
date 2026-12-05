@@ -17,6 +17,21 @@ import (
 // When nil, falls back to REST proxy mode.
 var MigrateFunc func(action string, dbURL string) error
 
+// directDBURL returns the --db-url value a command was invoked with,
+// checking the command's (fully merged) flag set first and then the flags
+// inherited from its parents. A non-empty result means the user asked for
+// direct (offline) database mode, so no server interaction — including the
+// root command's pre-flight identity check — may happen (DOC-034).
+func directDBURL(cmd *cobra.Command) string {
+	if f := cmd.Flags().Lookup("db-url"); f != nil && f.Value.String() != "" {
+		return f.Value.String()
+	}
+	if f := cmd.InheritedFlags().Lookup("db-url"); f != nil {
+		return f.Value.String()
+	}
+	return ""
+}
+
 func newMigrateCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "migrate",
@@ -48,7 +63,7 @@ Without --db-url, sends requests to the running Consensus server.`,
 
 // migrateRun is the shared implementation for both `consensus migrate` and `consensus migrate run`.
 func runMigrateRun(cmd *cobra.Command, args []string) error {
-	dbURL, _ := cmd.Flags().GetString("db-url")
+	dbURL := directDBURL(cmd)
 
 	// Direct mode: run migrations directly against the database.
 	if dbURL != "" {
@@ -91,7 +106,7 @@ func newMigrateVersionCmd() *cobra.Command {
 		Use:   "version",
 		Short: "Show current schema version",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			dbURL, _ := cmd.Flags().GetString("db-url")
+			dbURL := directDBURL(cmd)
 
 			// Direct mode: query the database directly.
 			if dbURL != "" {
@@ -125,7 +140,7 @@ func newMigrateRollbackCmd() *cobra.Command {
 		Use:   "rollback",
 		Short: "Rollback the last migration",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			dbURL, _ := cmd.Flags().GetString("db-url")
+			dbURL := directDBURL(cmd)
 
 			// Direct mode.
 			if dbURL != "" {

@@ -116,6 +116,15 @@ approvals, running migrations, and inspecting system state.`,
 			case "serve", "init", "mcp-stdio", "completion", "help", "consensus", "version":
 				return nil
 			}
+			// DOC-034: a non-empty --db-url means direct (offline) database
+			// mode — the command never talks to a server, so verifying the
+			// default server's identity here would kill e.g. `consensus
+			// migrate run --db-url ...` with a bogus "cannot connect" error
+			// before direct mode could run. (`migrate version` only worked
+			// by accident: "version" is in the name skip-list above.)
+			if directDBURL(cmd) != "" {
+				return nil
+			}
 			// Skip when the user explicitly pointed at a non-default server.
 			// Default URL + no env override = "user is using the implicit
 			// localhost:8090", which is exactly the case we want to verify.

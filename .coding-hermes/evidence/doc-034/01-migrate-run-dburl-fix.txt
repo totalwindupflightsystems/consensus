@@ -1,0 +1,100 @@
+DOC-034: `consensus migrate run --db-url` silently fell back to REST — fix evidence
+Worktree: /home/kara/worktrees/consensus-DOC-034-R2 (branch wt/DOC-034-R2, base ad0104e3)
+Binaries: pre-fix and post-fix built via `go build -o /tmp/consensus-doc034[-prefix] ./cmd/consensus`
+Probes ran from /tmp (no ./consensus.yaml in CWD) against throwaway sqlite DBs; nothing listening on localhost:8090.
+
+ROOT CAUSE (empirical, not a flag-resolution bug):
+The parent's persistent --db-url flag WAS visible to every subcommand (both
+`migrate run --help` and `migrate version --help` listed it, and with a
+non-default --server the run/rollback verbs honored it). The failure was the
+ROOT command's PersistentPreRunE (internal/cli/root.go): for any command whose
+NAME is not in the skip list, with the default --server, it calls
+client.VerifyIdentity() against http://localhost:8090 BEFORE RunE executes.
+Names "migrate", "run" and "rollback" are not skipped, so the pre-flight died
+with "cannot connect to Consensus server" and direct mode never ran.
+`migrate version` only worked by accident — "version" is in the skip list
+(meant for the root `consensus version` command).
+
+FIX:
+- internal/cli/migrate.go: new directDBURL(cmd) helper (local merged flags,
+  then inherited) used by run/version/rollback handlers.
+- internal/cli/root.go: PersistentPreRunE now skips the server identity
+  pre-flight whenever the resolved command carries a non-empty --db-url
+  (direct offline mode). REST behavior without --db-url is unchanged.
+- Regression tests: internal/cli/cli_test.go TestMigrateDBURL_DirectMode
+  (table: bare migrate / run / version / rollback through the real
+  NewRootCommand path) + TestMigrateRun_NoDBURL_StaysREST.
+  Red-proof: with the product fix stashed, the table test FAILS on
+  bare/run/rollback with the exact production symptom
+  ("cannot connect to Consensus server at http://localhost:8090") and passes
+  on version — matching the field report.
+
+=== PRE-FIX (binary from unmodified tree) ===
+$ /tmp/consensus-doc034-prefix migrate run --db-url sqlite:///tmp/doc034-pre.db
+consensus: cannot connect to Consensus server at http://localhost:8090 — is it running?
+  (dial tcp 127.0.0.1:8090: connect: connection refused)
+rc=3
+$ ls /tmp/doc034-pre.db
+ls: cannot access '/tmp/doc034-pre.db': No such file or directory   <- nothing ran
+
+=== POST-FIX (same command, fresh throwaway DB) ===
+$ /tmp/consensus-doc034 migrate run --db-url sqlite:///tmp/doc034-post.db
+Applied 36 migration(s):
+  - 001_initial_schema.sql
+  - ... (037_seed_edit_file_alias.sql)
+rc=0
+-rw-r--r-- 1 kara kara 520192 Dec  5 01:18 /tmp/doc034-post.db      <- DB created+populated
+
+$ /tmp/consensus-doc034 migrate run --db-url sqlite:///tmp/doc034-post.db   (idempotent re-run)
+Schema is current — no pending migrations.
+rc=0
+
+$ /tmp/consensus-doc034 migrate version --db-url sqlite:///tmp/doc034-post.db
+Schema version: 37
+  001..037: content-hash match
+Applied: 36
+rc=0
+
+=== REST path unchanged when --db-url is absent ===
+$ /tmp/consensus-doc034 migrate run
+consensus: cannot connect to Consensus server at http://localhost:8090 — is it running?
+  (dial tcp 127.0.0.1:8090: connect: connection refused)
+rc=3
+
+=== migrate --help (post-fix binary) ===
+Run all pending database migrations. This is an alias for 'consensus migrate run'.
+
+The Consensus server auto-migrates on startup. This command enables
+deliberate offline migration.
+
+With --db-url, runs directly against the database (offline mode).
+Without --db-url, sends requests to the running Consensus server.
+
+Usage:
+  consensus migrate [flags]
+  consensus migrate [command]
+
+Available Commands:
+  create      Create a new migration file
+  rollback    Rollback the last migration
+  run         Run all pending migrations
+  version     Show current schema version
+
+Flags:
+      --db-url string   Database URL for direct migration (e.g. sqlite://dev.db)
+  -h, --help            help for migrate
+
+Global Flags:
+      --api-key string   API key for authentication (env: CONSENSUS_API_KEY)
+      --config string    Config file path (default: ./consensus.yaml or ~/.consensus/config.yaml)
+      --format string    Output format: table, json, yaml (default "table")
+      --quiet            Suppress non-essential output
+      --server string    Consensus server base URL (env: CONSENSUS_SERVER, default: http://localhost:8090)
+
+Use "consensus migrate [command] --help" for more information about a command.
+
+=== Gates ===
+$ go test -short -count=1 ./internal/cli
+ok  github.com/wojons/consensus/internal/cli  0.050s
+$ go build ./...
+(clean)

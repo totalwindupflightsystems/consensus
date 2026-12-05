@@ -1555,6 +1555,98 @@ func TestMigrateCreate_Success(t *testing.T) {
 	}
 }
 
+// TestMigrateDBURL_DirectMode is the DOC-034 regression test: a non-empty
+// --db-url must drive direct (offline) mode for every migrate verb through
+// the REAL command path (the root command, including the PersistentPreRunE
+// server identity pre-flight) — never silently fall back to REST. The
+// pre-flight used to kill `migrate run --db-url ...` with "cannot connect
+// to Consensus server at http://localhost:8090" before RunE could see the
+// flag; only `migrate version` survived, by accident of sharing its name
+// with the root `version` command's pre-flight skip.
+//
+// The default --server target is left in place on purpose (same convention
+// as TestRootCommandVersionSubcommand): nothing listens on localhost:8090
+// in the test environment, so if the DOC-034 skip regresses, the
+// VerifyIdentity dial fails and this test goes red — a green run IS the
+// proof no REST client was constructed.
+func TestMigrateDBURL_DirectMode(t *testing.T) {
+	dbURL := "sqlite:///tmp/doc034-regression-test.db"
+	tests := []struct {
+		name       string
+		args       []string
+		wantAction string
+	}{
+		{"bare migrate --db-url", []string{"migrate", "--db-url", dbURL}, "up"},
+		{"migrate run --db-url", []string{"migrate", "run", "--db-url", dbURL}, "up"},
+		{"migrate version --db-url", []string{"migrate", "version", "--db-url", dbURL}, "status"},
+		{"migrate rollback --db-url", []string{"migrate", "rollback", "--db-url", dbURL}, "down"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var calls int
+			var gotAction, gotURL string
+			prevMigrate := MigrateFunc
+			MigrateFunc = func(action, u string) error {
+				calls++
+				gotAction, gotURL = action, u
+				return nil
+			}
+			defer func() { MigrateFunc = prevMigrate }()
+
+			cmd := NewRootCommand()
+			cmd.SetArgs(tt.args)
+			if err := cmd.Execute(); err != nil {
+				t.Fatalf("%v: unexpected error: %v", tt.args, err)
+			}
+			if calls != 1 {
+				t.Fatalf("expected MigrateFunc called exactly once, got %d", calls)
+			}
+			if gotAction != tt.wantAction {
+				t.Errorf("MigrateFunc action = %q, want %q", gotAction, tt.wantAction)
+			}
+			if gotURL != dbURL {
+				t.Errorf("MigrateFunc dbURL = %q, want %q", gotURL, dbURL)
+			}
+		})
+	}
+}
+
+// TestMigrateRun_NoDBURL_StaysREST is the DOC-034 companion: without
+// --db-url, `migrate run` keeps the REST proxy path and never calls
+// MigrateFunc.
+func TestMigrateRun_NoDBURL_StaysREST(t *testing.T) {
+	var hits int
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits++
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"version": "1.0.0", "applied_at": "2026-05-07T00:00:00Z", "status": "ok",
+		})
+	}))
+	defer srv.Close()
+	t.Setenv("CONSENSUS_SERVER", srv.URL)
+
+	var calls int
+	prevMigrate := MigrateFunc
+	MigrateFunc = func(action, u string) error {
+		calls++
+		return nil
+	}
+	defer func() { MigrateFunc = prevMigrate }()
+
+	cmd := NewRootCommand()
+	cmd.SetArgs([]string{"migrate", "run"})
+	if err := cmd.Execute(); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if calls != 0 {
+		t.Errorf("REST path must not call MigrateFunc; got %d call(s)", calls)
+	}
+	if hits == 0 {
+		t.Error("expected the REST proxy path to contact the server, got 0 requests")
+	}
+}
+
 // ============================================================================
 // Config Command Tests (with mock API server)
 // ============================================================================
