@@ -14,6 +14,7 @@ package api
 import (
 	"context"
 	"fmt"
+	"log/slog"
 	"strings"
 	"time"
 
@@ -487,16 +488,79 @@ func (svc *MessageService) SendMessage(ctx context.Context, input SendMessageInp
 	// Sessions are born 'booting' (CreateSession); a message must wake them
 	// so the heartbeat loop claims them. (Native HTTP handler + shim both
 	// route through here via Service.SendMessage.)
+	//
+	// BUG-014 / INT-CI-CONSENSUS-005: the transition MUST be a
+	// compare-and-set keyed on the status+iteration observed before the
+	// insert, never a blind UPDATE. Under host load a fast publisher can
+	// observe the inserted user_message, write its response, and settle the
+	// session back to idle (handleCommitV2 / handleRespond bump the
+	// iteration) BEFORE this statement runs — the pre-fix blind UPDATE then
+	// overwrote the completed idle back to 'thinking', and the opencode
+	// shim's response waiter (which only accepts a text_block while the
+	// session is idle) starved until its context budget expired (the
+	// full-suite 504s). When the CAS matches zero rows the session already
+	// has an owner — a sibling send's transition, an in-flight turn, or a
+	// completed turn whose settle already re-armed or answered the message
+	// (DF-CONSENSUS-084 requeueArrivedUserMessages covers mid-run
+	// arrivals) — so the correct action is to leave the row alone, and the
+	// thinking event must not be published for a transition that did not
+	// happen.
 	if status == "idle" || status == "booting" {
-		_ = svc.db.Exec(ctx,
-			`UPDATE sessions SET status = 'thinking', heartbeat_at = $1, iteration = iteration + 1 WHERE id = $2`,
-			now, input.SessionID)
-		if svc.events != nil {
+		transitioned, casErr := svc.transitionToThinkingIfUnchanged(ctx, input.SessionID, status, iteration, now)
+		if casErr != nil {
+			// The message row is durably stored; a failed transition leaves
+			// the session with its current owner (same tolerance as the
+			// pre-fix best-effort UPDATE, now loud instead of silent).
+			slog.Warn("send message: thinking transition failed; message stored, session left with its current owner",
+				"session_id", input.SessionID, "error", casErr)
+		}
+		if transitioned && svc.events != nil {
 			svc.events.PublishSessionUpdate(input.SessionID, "thinking", iteration+1)
 		}
 	}
 
 	return nil
+}
+
+// transitionToThinkingIfUnchanged atomically moves a session to 'thinking'
+// and advances its iteration, but ONLY when the row still carries the exact
+// status and iteration the caller observed before inserting its
+// user_message (compare-and-set). The UPDATE ... RETURNING shape makes the
+// check-and-write a single statement, so a concurrent turn completion that
+// settled the session (status/iteration changed) makes the statement match
+// zero rows instead of overwriting the settled state. Returns true when the
+// transition was applied by this call.
+func (svc *MessageService) transitionToThinkingIfUnchanged(ctx context.Context, sessionID, observedStatus string, observedIteration int64, now string) (bool, error) {
+	return transitionToThinkingIfUnchanged(ctx, svc.db, sessionID, observedStatus, observedIteration, now)
+}
+
+// sessionStatusQuerier is the query surface transitionToThinkingIfUnchanged
+// needs — satisfied by both db.DB (plain path) and db.Tx (the idempotent
+// message path, where the CAS must run inside the open transaction).
+type sessionStatusQuerier interface {
+	Query(ctx context.Context, query string, args ...any) ([]db.Row, error)
+}
+
+// transitionToThinkingIfUnchanged is the shared compare-and-set admission
+// guard for every message-admission path (service layer, native REST
+// handler, idempotent REST handler): the observed status+iteration must
+// still be on the row at write time, or the transition does not happen and
+// no 'thinking' event may be published for it. completed_at is reset along
+// with the status — a session woken to thinking is not completed (the
+// 'failed'-recovery arm in the REST handler relies on this; for
+// idle/booting rows completed_at is already NULL, so the reset is a no-op
+// there).
+func transitionToThinkingIfUnchanged(ctx context.Context, q sessionStatusQuerier, sessionID, observedStatus string, observedIteration int64, now string) (bool, error) {
+	rows, err := q.Query(ctx,
+		`UPDATE sessions
+		    SET status = 'thinking', heartbeat_at = $1, iteration = iteration + 1, completed_at = NULL
+		 WHERE id = $2 AND status = $3 AND iteration = $4
+		 RETURNING id`,
+		now, sessionID, observedStatus, observedIteration)
+	if err != nil {
+		return false, err
+	}
+	return len(rows) > 0, nil
 }
 
 func (svc *MessageService) getSessionStatus(ctx context.Context, sessionID string) (string, int64, error) {

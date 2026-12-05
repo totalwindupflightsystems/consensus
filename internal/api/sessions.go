@@ -441,12 +441,22 @@ func (s *Server) handleSessionMessage(w http.ResponseWriter, r *http.Request, id
 	queued := false
 	switch currentStatus {
 	case "idle", "booting", "failed":
-		if err := s.db.Exec(ctx,
-			`UPDATE sessions SET status = 'thinking', heartbeat_at = $1, iteration = iteration + 1, completed_at = NULL WHERE id = $2`,
-			now, id); err != nil {
-			slog.Error("api: failed to wake session for message", "session_id", id, "error", err)
+		// BUG-014 / INT-CI-CONSENSUS-005: compare-and-set on the observed
+		// status+iteration, never a blind UPDATE — a turn that completed
+		// between the status read above and this statement already settled
+		// the session, and overwriting that settle strands the session in
+		// 'thinking' (the shim waiter then starves on the already-present
+		// answer). A missed CAS means the session has an owner: the row
+		// queues behind it (same as the busy-status arms below).
+		transitioned, casErr := transitionToThinkingIfUnchanged(ctx, s.db, id, currentStatus, currentIteration, now)
+		if casErr != nil {
+			slog.Error("api: failed to wake session for message", "session_id", id, "error", casErr)
 			writeError(w, r, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to resume session")
 			return
+		}
+		if !transitioned {
+			queued = true
+			break
 		}
 		s.events.PublishSessionUpdate(id, "thinking", currentIteration+1)
 		// PERF-CONSENSUS-11 fire-on-message wake: signal the harness to
@@ -604,13 +614,18 @@ func (s *Server) handleIdempotentSessionMessage(w http.ResponseWriter, r *http.R
 
 	wakeSession := currentStatus == "idle" || currentStatus == "booting" || currentStatus == "failed"
 	if wakeSession {
-		if err := tx.Exec(ctx,
-			`UPDATE sessions SET status = 'thinking', heartbeat_at = $1, iteration = iteration + 1, completed_at = NULL WHERE id = $2`,
-			now, id); err != nil {
-			slog.Error("api: failed to wake session for idempotent message", "session_id", id, "error", err)
+		// BUG-014 / INT-CI-CONSENSUS-005: same compare-and-set guard as the
+		// other admission paths, evaluated inside this transaction — on
+		// Postgres READ COMMITTED the statement sees the latest committed
+		// row, so a turn that settled after our SELECT makes the CAS match
+		// zero rows and the completed idle is never overwritten.
+		transitioned, casErr := transitionToThinkingIfUnchanged(ctx, tx, id, currentStatus, currentIteration, now)
+		if casErr != nil {
+			slog.Error("api: failed to wake session for idempotent message", "session_id", id, "error", casErr)
 			writeError(w, r, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to resume session")
 			return
 		}
+		wakeSession = transitioned
 	}
 
 	if err := tx.Exec(ctx,
