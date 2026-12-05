@@ -72,7 +72,7 @@ fi
 
 GATE_LOG="$EVIDENCE/gate-arm.log"
 log "gate arm: harness-scenarios.sh --scenarios s4_conversation_loop on port $PORT"
-( cd "$ROOT" && PORT="$PORT" CONSENSUS_E2E_AUTO_APPROVE=1 \
+( cd "$ROOT" && env PORT="$PORT" CONSENSUS_E2E_AUTO_APPROVE=1 \
   HARNESS_PROVIDER_KEY="$DK" ${HARNESS_PROVIDER_BASE_URL:+HARNESS_PROVIDER_BASE_URL="$HARNESS_PROVIDER_BASE_URL"} \
   ${HARNESS_MODEL:+HARNESS_MODEL="$HARNESS_MODEL"} \
   bash scripts/e2e/harness-scenarios.sh --scenarios s4_conversation_loop --auto-approve ) \

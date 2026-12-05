@@ -1,0 +1,19 @@
+# 'database is locked' occurrences — full serve.log of run worker-20261205T070837Z
+# (kept state: /mnt/ssd/tmp/consensus-soak-s9.VJ83w3, deleted after extraction)
+
+51:time=2026-12-05T02:10:32.349-05:00 level=ERROR msg="api: failed to insert memory event" error="sqlite: exec: database is locked (5) (SQLITE_BUSY)"
+88:time=2026-12-05T02:10:52.515-05:00 level=ERROR msg="api: failed to insert memory event" error="sqlite: exec: database is locked (5) (SQLITE_BUSY)"
+90:time=2026-12-05T02:10:52.617-05:00 level=ERROR msg="api: failed to insert memory event" error="sqlite: exec: database is locked (5) (SQLITE_BUSY)"
+
+# context of first occurrence (lines 47-53):
+time=2026-12-05T02:10:23.543-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5843 prompt_tokens=1742 completion_tokens=54 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T02:10:26.486-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4472 prompt_tokens=1766 completion_tokens=73 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T02:10:28.106-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5525 prompt_tokens=1760 completion_tokens=66 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T02:10:30.531-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T02:10:32.349-05:00 level=ERROR msg="api: failed to insert memory event" error="sqlite: exec: database is locked (5) (SQLITE_BUSY)"
+time=2026-12-05T02:10:32.349-05:00 level=WARN msg="api: error" method=POST path=/api/v1/sessions/a68a673c-5195-43fd-84d1-edf3b9215c84/message status=500 code=INTERNAL_ERROR
+time=2026-12-05T02:10:32.444-05:00 level=INFO msg="harness: found active session" session_id=331f5cf5-a28a-439e-ad45-6d899a5ad89f
+
+# all three are the same statement: api: failed to insert memory event
+# (POST /api/v1/sessions/{id}/message, autocommit INSERT) — NOT one of the
+# INT-CI-017 repro statements (planning claim / respond persistence).
