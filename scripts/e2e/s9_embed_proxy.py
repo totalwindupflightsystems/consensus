@@ -94,7 +94,13 @@ class Handler(BaseHTTPRequestHandler):
 
         # Everything else goes to the real provider, byte-exact, so the session
         # planner AND the compression summarizer run against the live model.
-        url = UPSTREAM + self.path
+        # Collapse a doubled version prefix: an upstream base already ending in
+        # /v1 plus a request path starting with /v1 must forward to
+        # <base>/chat/completions, never <base>/v1/v1/chat/completions.
+        path = self.path
+        if UPSTREAM.endswith("/v1") and (path == "/v1" or path.startswith("/v1/")):
+            path = path[len("/v1"):]
+        url = UPSTREAM + path
         headers = {}
         for h in ("Authorization", "Content-Type", "Accept"):
             if self.headers.get(h):
