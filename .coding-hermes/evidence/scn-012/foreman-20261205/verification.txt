@@ -1,0 +1,18 @@
+INT-CI-017 foreman verification (2026-12-05)
+
+Product: commit of the turn-boundary planning transaction fix in this worktree.
+Verification run from /home/kara/worktrees/consensus-INT-CI-017-R2:
+
+1. go build ./... -> exit 0.
+2. go test -short -count=1 ./internal/harness/... ./internal/db/sqlite/... ->
+   ok internal/harness 11.066s; ok internal/db/sqlite 0.411s.
+3. go test -count=1 -run TestPlanningReleasesWriteLockAcrossLLMCalls -v ./internal/harness ->
+   PASS (0.13s). Five sessions claim and persist while one peer's second LLM call is blocked.
+4. Bounded smoke soak (SOAK_SECONDS=180, SOAK_SESSIONS=5, PORT=18080) was attempted by the
+   worker at 06:35:54Z. The gate arm failed before the soak window:
+   {"scenario":"s4","status":"fail","detail":"paused: no pending approval row ... no error text recorded"}.
+   That is a provider/LLM pause, not the SQLITE_BUSY signature; it does not satisfy the row's
+   acceptance soak and is NOT claimed as a pass. Full 3600s proof remains open.
+
+No 3600s soak was run in this tick. INT-CI-017 stays in_progress until its own acceptance command
+completes with database_locked_count=0 and claim_bail_count=0.
