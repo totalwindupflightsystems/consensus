@@ -3,7 +3,39 @@ package migrate
 import (
 	"strings"
 	"testing"
+
+	"github.com/wojons/consensus/internal/db"
 )
+
+type migrationDialectDB struct {
+	db.DB
+	backend db.Backend
+}
+
+func (d migrationDialectDB) Backend() db.Backend { return d.backend }
+
+func TestMigration038DialectSelection(t *testing.T) {
+	for _, tc := range []struct {
+		backend db.Backend
+		want038 bool
+	}{{db.BackendSQLite, true}, {db.BackendPostgres, false}} {
+		t.Run(string(tc.backend), func(t *testing.T) {
+			runner := New(migrationDialectDB{backend: tc.backend})
+			if err := runner.LoadMigrations(); err != nil {
+				t.Fatal(err)
+			}
+			found := false
+			for _, migration := range runner.migrations {
+				if migration.Version == 38 {
+					found = true
+				}
+			}
+			if found != tc.want038 {
+				t.Errorf("migration 038 included = %v, want %v", found, tc.want038)
+			}
+		})
+	}
+}
 
 // TestFilterForSQLite_DropTriggerCarveout pins the DROP TRIGGER filter rule
 // introduced with migration 038 (SCN-CONSENSUS-006): SQLite-native

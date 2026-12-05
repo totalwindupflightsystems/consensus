@@ -1,0 +1,101 @@
+CONSENSUS_TEST_POSTGRES_URL="${CONSENSUS_TEST_POSTGRES_URL:-postgres://consensus:consensus@localhost:5432/consensus?sslmode=disable}" \
+	CGO_ENABLED=0 go test ./internal/migrate -run 'TestPostgresFullIntegration|TestPostgresMigration034BuiltinRepair' -v -count=1
+=== RUN   TestPostgresFullIntegration
+    postgres_full_test.go:53: Connected to Postgres: postgres://ci018:ci018@127.0.0.1:32771/ci018?sslmode=disable
+=== RUN   TestPostgresFullIntegration/ApplyAllMigrations
+    postgres_full_test.go:64: ✓ schema_versions table created
+    postgres_full_test.go:69: Loaded 34 embedded migrations
+    postgres_full_test.go:73:   migration 001: 001_initial_schema.sql (50780 bytes)
+    postgres_full_test.go:73:   migration 002: 002_shim_session_map.sql (3249 bytes)
+    postgres_full_test.go:73:   migration 003: 003_circuit_breakers.sql (743 bytes)
+    postgres_full_test.go:73:   migration 004: 004_staging_buffer.sql (2365 bytes)
+    postgres_full_test.go:73:   migration 005: 005_agent_budget_limits.sql (1646 bytes)
+    postgres_full_test.go:73:   migration 006: 006_dynamic_entity_generator.sql (10625 bytes)
+    postgres_full_test.go:73:   migration 007: 007_webhook_tables.sql (2721 bytes)
+    postgres_full_test.go:73:   migration 008: 008_hitl_tables.sql (5391 bytes)
+    postgres_full_test.go:73:   migration 010: 010_quarantine_scanner.sql (1344 bytes)
+    postgres_full_test.go:73:   migration 012: 012_tool_sandbox.sql (2821 bytes)
+    postgres_full_test.go:73:   migration 013: 013_trust_level.sql (829 bytes)
+    postgres_full_test.go:73:   migration 014: 014_active_context_view_enhanced.sql (6734 bytes)
+    postgres_full_test.go:73:   migration 015: 015_projects_and_scope.sql (5502 bytes)
+    postgres_full_test.go:73:   migration 016: 016_embedding_model.sql (4926 bytes)
+    postgres_full_test.go:73:   migration 018: 018_postgres_memory_events_append_only.sql (1057 bytes)
+    postgres_full_test.go:73:   migration 019: 019_test_results.sql (564 bytes)
+    postgres_full_test.go:73:   migration 020: 020_model_registry_sync_source.sql (663 bytes)
+    postgres_full_test.go:73:   migration 021: 021_grant_roles_to_app_user.sql (753 bytes)
+    postgres_full_test.go:73:   migration 022: 022_budget_limit_cents.sql (260 bytes)
+    postgres_full_test.go:73:   migration 023: 023_tenant_id_defaults.sql (2410 bytes)
+    postgres_full_test.go:73:   migration 024: 024_soft_delete_sessions.sql (695 bytes)
+    postgres_full_test.go:73:   migration 025: 025_idempotency_keys.sql (749 bytes)
+    postgres_full_test.go:73:   migration 026: 026_external_events_delivery_outcome.sql (2356 bytes)
+    postgres_full_test.go:73:   migration 027: 027_rls_session_setting_missing_ok.sql (11069 bytes)
+    postgres_full_test.go:73:   migration 028: 028_grant_pool_tables_to_agent_role.sql (8196 bytes)
+    postgres_full_test.go:73:   migration 029: 029_seed_default_chat_model.sql (4203 bytes)
+    postgres_full_test.go:73:   migration 030: 030_grant_sequences_usage_to_agent_role.sql (2477 bytes)
+    postgres_full_test.go:73:   migration 032: 032_seed_builtin_tools.sql (4782 bytes)
+    postgres_full_test.go:73:   migration 033: 033_seed_filesystem_tools.sql (2498 bytes)
+    postgres_full_test.go:73:   migration 034: 034_repair_filesystem_builtin_tools.sql (2192 bytes)
+    postgres_full_test.go:73:   migration 035: 035_seed_shell_tool_aliases.sql (3047 bytes)
+    postgres_full_test.go:73:   migration 036: 036_memory_events_session_order.sql (2026 bytes)
+    postgres_full_test.go:73:   migration 037: 037_seed_edit_file_alias.sql (2313 bytes)
+    postgres_full_test.go:73:   migration 038: 038_compression_summary_carveout_sqlite.sql (1972 bytes)
+    postgres_full_test.go:78: Up failed: migrate: failed to apply migration 038_compression_summary_carveout_sqlite.sql (version 38): postgres: exec: ERROR: syntax error at or near ";" (SQLSTATE 42601)
+=== RUN   TestPostgresFullIntegration/VerifyAllTables
+    postgres_full_test.go:154: extra table in public schema: event_embeddings_view
+    postgres_full_test.go:154: extra table in public schema: idempotency_keys
+    postgres_full_test.go:154: extra table in public schema: active_context_view
+    postgres_full_test.go:154: extra table in public schema: test_results
+    postgres_full_test.go:158: Verified 36 expected tables present
+=== RUN   TestPostgresFullIntegration/VerifyIndexes
+    postgres_full_test.go:228: All 37 expected indexes present
+=== RUN   TestPostgresFullIntegration/VerifyTriggers
+    postgres_full_test.go:261: ✓ trigger session_status_notify exists
+    postgres_full_test.go:261: ✓ trigger session_create_notify exists
+    postgres_full_test.go:261: ✓ trigger approval_request_notify exists
+    postgres_full_test.go:261: ✓ trigger approval_status_notify exists
+=== RUN   TestPostgresFullIntegration/CRUDOperations
+    postgres_full_test.go:288: ✓ created session 00000000-0000-0000-0000-000000000001
+    postgres_full_test.go:305: ✓ queried session: agent=test-agent status=idle
+    postgres_full_test.go:316: ✓ created task 00000000-0000-0000-0000-000000000002
+    postgres_full_test.go:331: ✓ queried task: title=test task
+    postgres_full_test.go:341: ✓ inserted memory event
+    postgres_full_test.go:357:   memory event: type=text_block content="Hello from integration test"
+    postgres_full_test.go:359: ✓ queried 1 memory events
+=== RUN   TestPostgresFullIntegration/FKConstraint
+    postgres_full_test.go:375: ✓ FK constraint enforced: postgres: exec: ERROR: insert or update on table "tasks" violates foreign key constraint "tasks_session_id_fkey" (SQLSTATE 23503)
+    postgres_full_test.go:386: ✓ FK constraint on memory_events enforced: postgres: exec: ERROR: insert or update on table "memory_events" violates foreign key constraint "memory_events_session_id_fkey" (SQLSTATE 23503)
+=== RUN   TestPostgresFullIntegration/AppendOnly
+    postgres_full_test.go:404: ✓ enforce_memory_events_append_only function exists
+    postgres_full_test.go:415: ✓ 2 append-only triggers installed on memory_events
+    postgres_full_test.go:425: testing append-only on memory event id=1
+    postgres_full_test.go:433: ✓ UPDATE blocked: postgres: exec: ERROR: memory_events is append-only: UPDATE is not permitted (SQLSTATE P0001)
+    postgres_full_test.go:442: ✓ DELETE blocked: postgres: exec: ERROR: memory_events is append-only: DELETE is not permitted (SQLSTATE P0001)
+=== RUN   TestPostgresFullIntegration/VerifySeedData
+    postgres_full_test.go:464: ✓ embedding model seeded: text-embedding-3-small tags=[embedding]
+    postgres_full_test.go:476: ✓ system_settings.embedding_model = text-embedding-3-small
+=== RUN   TestPostgresFullIntegration/VerifyProjectsScope
+    postgres_full_test.go:495: ✓ created project 00000000-0000-0000-0000-000000000010
+    postgres_full_test.go:504: ✓ sessions.project_id column exists
+    postgres_full_test.go:514: ✓ tasks.project_id column exists
+=== RUN   TestPostgresFullIntegration/VerifyTrustLevel
+    postgres_full_test.go:530: ✓ sessions.trust_level: type=text default='high'::text
+=== NAME  TestPostgresFullIntegration
+    postgres_full_test.go:535: === Postgres full integration test complete ===
+--- FAIL: TestPostgresFullIntegration (0.99s)
+    --- FAIL: TestPostgresFullIntegration/ApplyAllMigrations (0.95s)
+    --- PASS: TestPostgresFullIntegration/VerifyAllTables (0.00s)
+    --- PASS: TestPostgresFullIntegration/VerifyIndexes (0.00s)
+    --- PASS: TestPostgresFullIntegration/VerifyTriggers (0.00s)
+    --- PASS: TestPostgresFullIntegration/CRUDOperations (0.01s)
+    --- PASS: TestPostgresFullIntegration/FKConstraint (0.00s)
+    --- PASS: TestPostgresFullIntegration/AppendOnly (0.00s)
+    --- PASS: TestPostgresFullIntegration/VerifySeedData (0.00s)
+    --- PASS: TestPostgresFullIntegration/VerifyProjectsScope (0.01s)
+    --- PASS: TestPostgresFullIntegration/VerifyTrustLevel (0.00s)
+=== RUN   TestPostgresMigration034BuiltinRepair
+    postgres_reserved_builtins_test.go:62: baseline AutoMigrate: migrate: failed to apply migration 038_compression_summary_carveout_sqlite.sql (version 38): postgres: exec: ERROR: syntax error at or near ";" (SQLSTATE 42601)
+--- FAIL: TestPostgresMigration034BuiltinRepair (0.02s)
+FAIL
+FAIL	github.com/wojons/consensus/internal/migrate	1.015s
+FAIL
+make: *** [Makefile:270: test-pg-full] Error 1
