@@ -1436,3 +1436,4 @@
 {"id":1426,"timestamp":"2026-12-05T05:48:59","event_type":"task_updated","task_id":"INT-CI-017","actor":"foreman","detail":"{\"status\":\"in_progress\"}","tick_number":null}
 {"id":1427,"timestamp":"2026-12-05T05:49:06","event_type":"task_updated","task_id":"INT-CI-CONSENSUS-005","actor":"foreman","detail":"{\"status\":\"in_progress\"}","tick_number":null}
 {"id":1428,"timestamp":"2026-12-05T05:49:44","event_type":"task_updated","task_id":"DOC-034","actor":"foreman","detail":"{\"status\":\"in_progress\"}","tick_number":null}
+{"id":1429,"timestamp":"2026-12-05T06:26:41","event_type":"task_completed","task_id":"DOC-034","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"e073c7e2\"}","tick_number":null}
