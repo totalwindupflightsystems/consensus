@@ -69,7 +69,7 @@ func TestAC027_ExecuteStagedSQL_WithTransaction(t *testing.T) {
 	}
 
 	// Execute the staged command
-	rawResult, execErr := th.executeStagedEntry(th.ctx, tx, entry, 1)
+	rawResult, execErr := th.executeStagedEntry(th.ctx, tx, entry, 1, "high")
 	if execErr != nil {
 		t.Fatalf("AC-027: execute staged entry: %v", execErr)
 	}
@@ -131,7 +131,7 @@ func TestAC027_StageAndExecuteMultipleCommands(t *testing.T) {
 		if err := th.insertStagingEntry(th.ctx, tx, sessionID, entry, DefaultPlanningConfig()); err != nil {
 			t.Fatalf("AC-027: insert entry %d: %v", i, err)
 		}
-		result, execErr := th.executeStagedEntry(th.ctx, tx, entry, 1)
+		result, execErr := th.executeStagedEntry(th.ctx, tx, entry, 1, "high")
 		if execErr != nil {
 			t.Fatalf("AC-027: execute entry %d: %v", i, execErr)
 		}
@@ -275,7 +275,7 @@ func TestAC027_StagedCommandFailure(t *testing.T) {
 		t.Fatalf("AC-027: insert entry: %v", err)
 	}
 
-	_, execErr := th.executeStagedEntry(th.ctx, tx, entry, 1)
+	_, execErr := th.executeStagedEntry(th.ctx, tx, entry, 1, "high")
 	if execErr == nil {
 		t.Fatal("AC-027: expected error from command on nonexistent table, got nil")
 	}

@@ -235,16 +235,29 @@ func (h *Harness) executeInTransaction(ctx context.Context, sessionID string, ic
 	return result, nil
 }
 
-// executeStatement classifies a SQL statement, checks tier-aware policy,
-// injects secrets, and executes it (SPEC-008 §5.4).
+// prepareStatementForExecution applies the shared SQL policy pipeline that
+// every model-authored statement must pass on BOTH the commit path
+// (executeStatement) and the staged path (executeStagedEntry):
 //
-// The execution tier is determined by the session's trust level:
-//   - low    → Tier 1 (stored-procedure-only)
-//   - medium → Tier 2 (parameterized SQL)
-//   - high   → Tier 3 (raw SQL with classifier + whitelist)
-func (h *Harness) executeStatement(ctx context.Context, tx interface {
-	Exec(context.Context, string, ...any) error
-}, stmt string, sessionID string, trustLevel string) error {
+//	Sanitize → fixLLMSQLDefaults → ParseTrustLevel →
+//	EnforceTieredPolicy(NewTableWhitelist) → secretStore.Inject
+//
+// REVIEW-CONSENSUS-20261205-01: this helper exists so the two execution
+// paths can never drift — the staged path previously executed agent SQL raw
+// inside a SAVEPOINT with no Sanitize, no tier policy, and no secret
+// injection, bypassing the trust model entirely.
+//
+// It returns the statement ready to execute plus the parsed trust level
+// (the commit path's apostrophe-repair retry re-validates the repaired
+// statement against the same policy). A statement that sanitizes to empty
+// is a no-op: ("", TrustUnspecified, nil).
+//
+// Dynamic tables: both paths build their whitelist through the same
+// security.NewTableWhitelist constructor, so whatever the tier policy
+// authorizes at commit time (static core tables, plus any dynamic tables
+// registered into the whitelist) is authorized identically at
+// staged-execution time — one consistent policy, by construction.
+func (h *Harness) prepareStatementForExecution(stmt string, sessionID string, trustLevel string) (string, security.TrustLevel, error) {
 	// Sanitize
 	stmt = security.Sanitize(stmt)
 	// Fix common LLM SQL generation error: LLMs copy DEFAULT (CURRENT_TIMESTAMP)
@@ -253,7 +266,7 @@ func (h *Harness) executeStatement(ctx context.Context, tx interface {
 	stmt = fixLLMSQLDefaults(stmt)
 
 	if stmt == "" {
-		return nil
+		return "", security.TrustUnspecified, nil
 	}
 
 	// Parse trust level
@@ -267,7 +280,7 @@ func (h *Harness) executeStatement(ctx context.Context, tx interface {
 	whitelist := security.NewTableWhitelist()
 	tierResult := security.EnforceTieredPolicy(stmt, level, whitelist, nil)
 	if !tierResult.Allowed {
-		return fmt.Errorf("tier %s policy: %s", tierResult.Tier, tierResult.Reason)
+		return "", level, fmt.Errorf("tier %s policy: %s", tierResult.Tier, tierResult.Reason)
 	}
 
 	// Inject secrets from session-scoped store
@@ -277,6 +290,27 @@ func (h *Harness) executeStatement(ctx context.Context, tx interface {
 		// and the DB will reject it if it's invalid
 		slog.Warn("harness: unresolved secret aliases", "session_id", sessionID, "error", err)
 		stmtWithSecrets = stmt // fallback to original (uninjected) statement
+	}
+
+	return stmtWithSecrets, level, nil
+}
+
+// executeStatement classifies a SQL statement, checks tier-aware policy,
+// injects secrets, and executes it (SPEC-008 §5.4).
+//
+// The execution tier is determined by the session's trust level:
+//   - low    → Tier 1 (stored-procedure-only)
+//   - medium → Tier 2 (parameterized SQL)
+//   - high   → Tier 3 (raw SQL with classifier + whitelist)
+func (h *Harness) executeStatement(ctx context.Context, tx interface {
+	Exec(context.Context, string, ...any) error
+}, stmt string, sessionID string, trustLevel string) error {
+	stmtWithSecrets, level, err := h.prepareStatementForExecution(stmt, sessionID, trustLevel)
+	if err != nil {
+		return err
+	}
+	if stmtWithSecrets == "" {
+		return nil
 	}
 
 	// Execute
@@ -292,7 +326,7 @@ func (h *Harness) executeStatement(ctx context.Context, tx interface {
 		// tier policy, so containment/trust classification is not weakened. If
 		// the repaired statement also fails, report the ORIGINAL error.
 		if repaired, changed := repairUnescapedQuotes(stmtWithSecrets); changed {
-			if tierResult := security.EnforceTieredPolicy(repaired, level, whitelist, nil); tierResult.Allowed {
+			if tierResult := security.EnforceTieredPolicy(repaired, level, security.NewTableWhitelist(), nil); tierResult.Allowed {
 				if retryErr := tx.Exec(ctx, repaired); retryErr == nil {
 					slog.Warn("harness: repaired unescaped apostrophe in model SQL",
 						"session_id", sessionID, "original_error", err)

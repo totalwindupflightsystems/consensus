@@ -422,7 +422,7 @@ func (h *Harness) RunInteractivePlanning(ctx context.Context, sessionID string, 
 
 				if exec {
 					// Execute within the open transaction
-					result, execErr := h.executeStagedEntry(ctx, tx, entry, ic.Iteration)
+					result, execErr := h.executeStagedEntry(ctx, tx, entry, ic.Iteration, ic.TrustLevel)
 					if execErr != nil {
 						// Don't fail the whole session — persist the failure so the agent can recover next turn.
 						failureResult, _ := json.Marshal(map[string]string{
@@ -669,23 +669,45 @@ func (h *Harness) updateStagingResult(ctx context.Context, tx db.Tx, entryID int
 	`, string(*result), entryID)
 }
 
-func (h *Harness) executeStagedEntry(ctx context.Context, tx db.Tx, entry *StagingEntry, iteration int64) (*json.RawMessage, error) {
+func (h *Harness) executeStagedEntry(ctx context.Context, tx db.Tx, entry *StagingEntry, iteration int64, trustLevel string) (*json.RawMessage, error) {
 	switch entry.CmdType {
 	case CmdSQL:
-		// For SQL commands, execute directly
 		sqlStr := string(entry.Payload)
 		if sqlStr == "" {
 			return nil, fmt.Errorf("empty SQL payload")
 		}
+		// REVIEW-CONSENSUS-20261205-01: staged SQL must pass the SAME policy
+		// pipeline as the commit path (executeStatement →
+		// prepareStatementForExecution) BEFORE it touches the database. The
+		// staged path previously ran agent SQL raw inside a SAVEPOINT with no
+		// Sanitize, no tier-policy enforcement, no table whitelist, and no
+		// secret injection — a low-trust session could stage DDL or writes to
+		// non-whitelisted tables that the commit path would reject.
+		//
+		// Policy rejections happen BEFORE the SAVEPOINT is created, so a
+		// rejected statement never touches the transaction at all — strictly
+		// stronger than savepoint isolation, and the tx stays usable.
+		prepared, _, err := h.prepareStatementForExecution(sqlStr, entry.SessionID, trustLevel)
+		if err != nil {
+			return nil, err
+		}
+		if prepared == "" {
+			// Statement sanitized to a no-op; mirror the commit path.
+			result, _ := json.Marshal(map[string]string{"status": "ok"})
+			return (*json.RawMessage)(&result), nil
+		}
 		// Isolate the statement in a SAVEPOINT so a SQL error can't poison
-		// the surrounding transaction. Without this, modernc/sqlite marks the
-		// tx done after certain statement failures (e.g. "no such column"),
-		// and the NEXT turn's insert dies with "transaction has already been
-		// committed or rolled back" — killing the whole planning session.
+		// the surrounding transaction. Backend isolation boundary: on SQLite
+		// (modernc driver) a failed statement can mark the tx done (e.g.
+		// "no such column"), after which the NEXT turn's insert dies with
+		// "transaction has already been committed or rolled back" — killing
+		// the whole planning session; on Postgres any error inside a tx
+		// poisons it until ROLLBACK. The SAVEPOINT confines the failure on
+		// both backends, which share this code path.
 		if err := tx.Exec(ctx, "SAVEPOINT staged_exec"); err != nil {
 			return nil, fmt.Errorf("sql: savepoint: %w", err)
 		}
-		if err := tx.Exec(ctx, sqlStr); err != nil {
+		if err := tx.Exec(ctx, prepared); err != nil {
 			// Roll back only this statement's effects; the tx stays usable.
 			_ = tx.Exec(ctx, "ROLLBACK TO SAVEPOINT staged_exec")
 			_ = tx.Exec(ctx, "RELEASE SAVEPOINT staged_exec")
