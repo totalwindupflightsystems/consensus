@@ -57,6 +57,13 @@ func TestAutoMigrate_SummaryTextCarveoutOnAppendOnlyLedger(t *testing.T) {
 		t.Error("mixed summary_text+content UPDATE must be rejected by the append-only trigger")
 	}
 
+	// REJECTED: the primary key stays immutable too (judge reproduction:
+	// UPDATE memory_events SET id=2 WHERE id=1 must not be accepted).
+	if err := database.Exec(ctx,
+		`UPDATE memory_events SET id = id + 1000 WHERE session_id = 'sess-s9'`); err == nil {
+		t.Error("id UPDATE must be rejected by the append-only trigger (primary key is append-only)")
+	}
+
 	// REJECTED: DELETE stays append-only.
 	if err := database.Exec(ctx,
 		`DELETE FROM memory_events WHERE session_id = 'sess-s9'`); err == nil {

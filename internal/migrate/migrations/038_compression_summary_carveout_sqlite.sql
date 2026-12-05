@@ -30,4 +30,5 @@ WHEN OLD.type IS NOT NEW.type
   OR OLD.created_at IS NOT NEW.created_at
   OR OLD.linked_memory_pages IS NOT NEW.linked_memory_pages
   OR OLD.embedding IS NOT NEW.embedding
+  OR OLD.id IS NOT NEW.id
 BEGIN SELECT RAISE(ABORT, 'memory_events is append-only: UPDATE is not permitted (only summary_text may change — compression carve-out, migration 038)'); END;
