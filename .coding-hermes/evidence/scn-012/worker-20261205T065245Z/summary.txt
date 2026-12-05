@@ -1,0 +1,18 @@
+S9 SOAK — SCN-CONSENSUS-012
+window_start=2026-12-05T06:54:22Z
+window_end=2026-12-05T06:57:23Z
+soak_seconds=180
+sessions=5
+port=18080
+gate_arm_rc=0
+gate_arm_line={"scenario":"s4","status":"pass","detail":"two turns, two files"}
+gate_arm_note=harness-scenarios.sh boots its own throwaway serve on the same port by contract; the soak serve then owns :18080 for the window
+claim_bail_count=0
+database_locked_count=0
+sessions_final=
+  1:planning:not-terminal-or-forbidden:planning
+  2:planning:not-terminal-or-forbidden:planning
+  3:idle:ok
+  4:planning:not-terminal-or-forbidden:planning
+  5:idle:ok
+VERDICT=FAIL (non_terminal_or_forbidden_sessions=3 claim_bail=0 database_locked=0)

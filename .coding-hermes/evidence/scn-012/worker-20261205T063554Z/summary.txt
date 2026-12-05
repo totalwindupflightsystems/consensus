@@ -1,0 +1,4 @@
+S9 SOAK — GATE ARM FAILED
+gate_rc=1
+gate_line={"scenario":"s4","status":"fail","detail":"paused: no pending approval row — consecutive-error circuit breaker (or other non-approval pause), sid=492f8829-6dbd-4ba5-9667-fb7d4af9d8a4; no error text recorded (no audit_logs.error_message, no is_error=1 tool_results)"}
+gate_log=/home/kara/worktrees/consensus-INT-CI-017-R2/.coding-hermes/evidence/scn-012/worker-20261205T063554Z/gate-arm.log

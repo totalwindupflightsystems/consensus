@@ -1,12 +1,16 @@
 // Package harness: interactive multi-turn planning (SPEC-020).
 //
-// The agent works through multiple turns within a single database transaction:
-// staging SQL, executing batches, reviewing results, requesting tools, and
-// finally committing or rolling back. The staging buffer is persisted to the
-// database so that crash recovery works reliably.
+// The agent works through multiple turns, staging SQL, executing batches,
+// reviewing results, requesting tools, and finally committing or rolling
+// back. The staging buffer is persisted to the database so that crash
+// recovery works reliably.
 //
 // Key SPEC-020 contract changes from earlier implementation:
-//   - Single long-running transaction for all planning turns (not per-turn auto-commit)
+//   - One write-intent transaction per turn: opened lazily on the turn's
+//     first write (SQLite: BEGIN IMMEDIATE) and committed at the turn
+//     boundary, so the SQLite write lock is never held across an LLM call
+//     (INT-CI-017). Staged rows stay durable between turns and are promoted
+//     by status (committed / rolled_back / failed) at the terminal action.
 //   - Staging buffer persisted to staging_buffer table (not in-memory)
 //   - respond action: reply to user without committing
 //   - Command type system: sql, file_write, file_edit, file_delete, memory_write, tool_call_ref
@@ -220,14 +224,24 @@ func (h *Harness) RunInteractivePlanning(ctx context.Context, sessionID string, 
 		return nil, nil // another goroutine got there first
 	}
 
-	// The run owns ONE transaction (HARDEN-PLAN-01) but opens it lazily, on
-	// its first write, as a write-intent transaction (SQLite: BEGIN
-	// IMMEDIATE). DF-CONSENSUS-074: opening it up-front as a deferred
-	// transaction made the first write an upgrade of a snapshot taken before
-	// the LLM call — any committed write in that window (the API's
-	// per-request rate-limit accounting, a mid-turn message) made that
-	// upgrade fail with SQLITE_BUSY_SNAPSHOT (517), which busy_timeout cannot
-	// repair. Reads before the first write ride the pool; see planningTx.
+	// The run opens its write transaction lazily, on its first write, as a
+	// write-intent transaction (SQLite: BEGIN IMMEDIATE). DF-CONSENSUS-074:
+	// opening it up-front as a deferred transaction made the first write an
+	// upgrade of a snapshot taken before the LLM call — any committed write
+	// in that window (the API's per-request rate-limit accounting, a
+	// mid-turn message) made that upgrade fail with SQLITE_BUSY_SNAPSHOT
+	// (517), which busy_timeout cannot repair. Reads before the first write
+	// ride the pool; see planningTx.
+	//
+	// INT-CI-017: the transaction is committed at every turn boundary (the
+	// CommitBurst at the bottom of the loop) and reopens lazily on the next
+	// write, so BEGIN IMMEDIATE is held only for each turn's short
+	// post-response write burst — never across an h.LLMClient.Call. Before
+	// this, one session pinned SQLite's single write lock from turn 1's
+	// markUserMessagesRead until the terminal action, and every other
+	// session's atomic claim / respond persistence failed with
+	// "database is locked (5)" once busy_timeout expired.
+	//
 	// The transaction stays detached from the caller's short-lived context
 	// (database/sql rolls a Tx back when its begin context fires, and the
 	// planning deadline spans long LLM calls): planningTx opens with
@@ -519,7 +533,11 @@ func (h *Harness) RunInteractivePlanning(ctx context.Context, sessionID string, 
 				slog.Error("planning: max rollbacks exceeded", "count", rollbackCount, "max", config.MaxRollbacks)
 				return h.handleMaxRollbacksV2(ctx, tx, sessionID, turn)
 			}
-			// Rollback and reset in-memory state; staging_buffer rows remain for audit
+			// Rollback and reset in-memory state. Rows staged by earlier turns
+			// are already durable (the INT-CI-017 turn-boundary commit), so
+			// discarding them is a status transition on committed rows rather
+			// than a transaction rollback; the buffer the next turn loads then
+			// matches what a physical rollback used to show (empty).
 			slog.Info("planning: rolling back", "turn", turn, "rollback_count", rollbackCount)
 
 			if plan.EndIteration {
@@ -533,6 +551,13 @@ func (h *Harness) RunInteractivePlanning(ctx context.Context, sessionID string, 
 			tx.reopen()
 			_ = tx.SetSessionContext(ctx, sessionID)
 			memoryStateChanges = nil // clear pending changes
+			if discardErr := h.db.Exec(ctx, `
+				UPDATE staging_buffer SET status = 'rolled_back'
+				WHERE session_id = $1 AND status IN ('staged', 'executed')
+			`, sessionID); discardErr != nil {
+				slog.Error("planning: failed to mark rolled-back staging rows",
+					"session_id", sessionID, "error", discardErr)
+			}
 
 		case ActionRespond:
 			slog.Info("planning: responding to user", "turn", turn)
@@ -540,6 +565,15 @@ func (h *Harness) RunInteractivePlanning(ctx context.Context, sessionID string, 
 
 		case ActionNoOp:
 			slog.Info("planning: no-op turn", "turn", turn)
+		}
+
+		// INT-CI-017: commit the turn's durable prefix at the turn boundary,
+		// BEFORE the next LLM call. Terminal actions (commit / respond /
+		// rollback+end / tool hand-off) returned above, so this only runs for
+		// turns that continue the loop — exactly the window in which the write
+		// lock used to be pinned across h.LLMClient.Call latency.
+		if err := tx.CommitBurst(); err != nil {
+			return h.handlePlanningError(ctx, tx, sessionID, err)
 		}
 
 		// Refresh context for next turn
@@ -1124,6 +1158,23 @@ func (h *Harness) flushPendingUsage(ctx context.Context, sessionID string, pendi
 	defer cancel()
 
 	flush := func() error {
+		// INT-CI-017: compute all costs BEFORE opening the transaction.
+		// calculateCostUSD reads model pricing through the pool, and doing
+		// that read INSIDE the tx made the flush hold a dedicated pool
+		// connection — upgraded to the SQLite write lock by the UPDATE
+		// below — while needing another pool connection for the pricing
+		// read. With MaxOpenConns=4 and concurrent sessions flushing
+		// together, two flushes plus a claim starved the pool: flush A held
+		// the write lock waiting for a connection, flush B held a
+		// connection waiting for the write lock, and the atomic claim died
+		// at busy_timeout with "database is locked (5)". Pre-computing the
+		// costs keeps this tx pure-writes, so it holds the connection and
+		// the lock only for microseconds.
+		costs := make([]float64, len(pending))
+		for i, usage := range pending {
+			costs[i] = h.calculateCostUSD(flushCtx, usage.modelID, usage.promptTokens, usage.completionTokens, usage.cacheReadTokens, usage.cacheWriteTokens)
+		}
+
 		tx, err := h.db.BeginTx(flushCtx)
 		if err != nil {
 			return fmt.Errorf("begin usage tx: %w", err)
@@ -1144,14 +1195,13 @@ func (h *Harness) flushPendingUsage(ctx context.Context, sessionID string, pendi
 		`, promptTotal, completionTotal, sessionID); err != nil {
 			return err
 		}
-		for _, usage := range pending {
-			costUSD := h.calculateCostUSD(flushCtx, usage.modelID, usage.promptTokens, usage.completionTokens, usage.cacheReadTokens, usage.cacheWriteTokens)
+		for i, usage := range pending {
 			if err := tx.Exec(flushCtx, `
 				INSERT INTO agent_billing
 					(session_id, iteration, model_id, category, prompt_tokens, completion_tokens,
 					 cache_read_tokens, cache_write_tokens, cost_usd)
 				VALUES ($1, $2, $3, 'cognition', $4, $5, $6, $7, $8)
-			`, sessionID, usage.iteration, usage.modelID, usage.promptTokens, usage.completionTokens, usage.cacheReadTokens, usage.cacheWriteTokens, costUSD); err != nil {
+			`, sessionID, usage.iteration, usage.modelID, usage.promptTokens, usage.completionTokens, usage.cacheReadTokens, usage.cacheWriteTokens, costs[i]); err != nil {
 				return err
 			}
 		}
@@ -1227,16 +1277,26 @@ func (h *Harness) handleMaxRollbacksV2(ctx context.Context, tx db.Tx, sessionID 
 func (h *Harness) handlePlanningTimeout(ctx context.Context, tx db.Tx, sessionID string, turn int, err error) (*IterationResult, error) {
 	slog.Error("planning: timeout", "session_id", sessionID, "turn", turn)
 
-	_ = tx.Exec(ctx, `
+	// INT-CI-017: prior turns' staged rows are durable (committed at the
+	// turn boundary), so mark them failed through the pool — an in-tx
+	// update would be discarded by the rollback below. The caller's
+	// context is expired (that IS the timeout), so these final writes use
+	// a detached, bounded context to actually land.
+	_ = tx.Rollback()
+
+	cleanupCtx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+
+	if uErr := h.db.Exec(cleanupCtx, `
 		UPDATE staging_buffer SET status = 'failed'
 		WHERE session_id = $1 AND status IN ('staged', 'executed')
-	`, sessionID)
-
-	if err := h.db.Exec(ctx, `UPDATE sessions SET status = 'failed' WHERE id = $1`, sessionID); err != nil {
-		slog.Error("planning: failed to update session on timeout", "error", err)
+	`, sessionID); uErr != nil {
+		slog.Error("planning: failed to mark staging buffer on timeout", "error", uErr)
 	}
 
-	_ = tx.Rollback()
+	if sErr := h.db.Exec(cleanupCtx, `UPDATE sessions SET status = 'failed' WHERE id = $1`, sessionID); sErr != nil {
+		slog.Error("planning: failed to update session on timeout", "error", sErr)
+	}
 
 	return &IterationResult{
 		Status:        "error",
@@ -1402,6 +1462,21 @@ func (h *Harness) handleToolCallDuringPlanning(ctx context.Context, tx db.Tx, se
 	defer func() { _ = handoffTx.Rollback() }()
 	if err := handoffTx.SetSessionContext(ctx, sessionID); err != nil {
 		return nil, fmt.Errorf("set tool handoff session context: %w", err)
+	}
+	// INT-CI-017: this run's user-message consumption stamps are durable
+	// (committed at the turn boundary), and the hand-off below advances
+	// sessions.iteration — which would hide the stamped messages from the
+	// continuation run's context read. Delete this iteration's 'hidden'
+	// stamps inside the same handoff transaction so the continuation
+	// re-delivers the question, restoring the state the planning-tx
+	// rollback used to leave behind (SCN-CONSENSUS-010). On a turn-1
+	// hand-off the stamps are still inside the rolled-back tx and this
+	// delete is a no-op; on a later-turn hand-off it is the parity restore.
+	if err := handoffTx.Exec(ctx, `
+		DELETE FROM display_modes
+		WHERE session_id = $1 AND mode = 'hidden' AND set_by_iteration = $2
+	`, sessionID, iteration); err != nil {
+		return nil, fmt.Errorf("restore consumed user messages: %w", err)
 	}
 	for _, toolReq := range plan.ToolRequests {
 		paramsJSON, err := json.Marshal(toolReq.Parameters)

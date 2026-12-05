@@ -1,0 +1,400 @@
+time=2026-12-05T01:49:31.139-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:49:31.139-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:31.141-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=21
+time=2026-12-05T01:49:31.212-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:49:31.212-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:31.218-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=23
+time=2026-12-05T01:49:32.115-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5613 prompt_tokens=1908 completion_tokens=68 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:49:32.116-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:32.740-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:49:32.740-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:32.748-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=21
+time=2026-12-05T01:49:36.064-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5652 prompt_tokens=1874 completion_tokens=63 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:49:36.064-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:36.378-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5419 prompt_tokens=1950 completion_tokens=61 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:49:36.378-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:36.427-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=grok-4.3 content_len=1
+time=2026-12-05T01:49:36.427-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5208 prompt_tokens=1947 completion_tokens=1 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:49:36.427-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:36.577-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:49:36.577-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:36.582-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=17
+time=2026-12-05T01:49:36.752-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5610 prompt_tokens=1930 completion_tokens=73 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:49:36.752-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:37.098-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:49:37.098-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:37.101-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=25
+time=2026-12-05T01:49:37.329-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:49:37.329-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:37.340-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=23
+time=2026-12-05T01:49:37.398-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:49:37.398-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:37.409-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=25
+time=2026-12-05T01:49:37.468-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4720 prompt_tokens=1928 completion_tokens=65 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:49:37.469-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:37.898-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:49:37.898-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:37.902-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=23
+time=2026-12-05T01:49:40.882-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3542 prompt_tokens=1950 completion_tokens=59 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:49:40.883-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:41.054-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3953 prompt_tokens=1970 completion_tokens=59 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:49:41.055-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:41.220-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:49:41.220-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:41.222-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=27
+time=2026-12-05T01:49:41.468-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:49:41.468-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:41.470-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=25
+time=2026-12-05T01:49:42.489-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=1267 prompt_tokens=1990 completion_tokens=63 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:49:42.490-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:43.237-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=grok-4.3 content_len=1
+time=2026-12-05T01:49:43.237-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5828 prompt_tokens=1964 completion_tokens=1 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:49:43.238-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:44.656-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:49:44.657-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:44.663-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=27
+time=2026-12-05T01:49:44.738-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:49:44.738-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:44.742-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=8160 prompt_tokens=1894 completion_tokens=65 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:49:44.745-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=29
+time=2026-12-05T01:49:44.746-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:44.920-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=7018 prompt_tokens=1948 completion_tokens=75 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:49:44.920-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:46.063-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=1318 prompt_tokens=2010 completion_tokens=88 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:49:48.108-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:49:48.108-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:48.852-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=19
+time=2026-12-05T01:49:49.179-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=7709 prompt_tokens=1970 completion_tokens=71 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:49:49.279-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:49:49.279-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:49.284-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=25
+time=2026-12-05T01:49:49.333-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:49.447-05:00 level=INFO msg="planning: no-op turn" turn=1
+time=2026-12-05T01:49:49.543-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=grok-4.3 content_len=1
+time=2026-12-05T01:49:49.543-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4879 prompt_tokens=1981 completion_tokens=1 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:49:50.020-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=29
+time=2026-12-05T01:49:50.072-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:51.224-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=1203 prompt_tokens=2010 completion_tokens=74 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:49:51.224-05:00 level=INFO msg="planning: responding to user" turn=2
+time=2026-12-05T01:49:53.206-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:49:53.206-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:53.520-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4668 prompt_tokens=1914 completion_tokens=69 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:49:53.875-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=27
+time=2026-12-05T01:49:54.202-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4917 prompt_tokens=1968 completion_tokens=58 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:49:54.568-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:49:54.568-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:54.613-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=29
+time=2026-12-05T01:49:54.675-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:54.706-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:56.248-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:49:56.248-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:56.660-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=31
+time=2026-12-05T01:49:57.513-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:49:57.513-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:49:58.032-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4157 prompt_tokens=1990 completion_tokens=74 cached_tokens=256 reasoning_promoted=false
+time=2026-12-05T01:49:58.965-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=grok-4.3 content_len=1
+time=2026-12-05T01:49:58.965-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4352 prompt_tokens=1998 completion_tokens=1 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:49:58.974-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:49:58.974-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=21
+time=2026-12-05T01:49:59.037-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:01.584-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4923 prompt_tokens=2030 completion_tokens=61 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:03.372-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4398 prompt_tokens=1934 completion_tokens=67 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:04.744-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:04.878-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:04.953-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:50:04.953-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:05.021-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=29
+time=2026-12-05T01:50:05.073-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:50:05.073-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:05.090-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=27
+time=2026-12-05T01:50:05.107-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:50:05.107-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:05.118-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=31
+time=2026-12-05T01:50:07.842-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:50:07.842-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:07.844-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=33
+time=2026-12-05T01:50:07.926-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:50:07.926-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:07.930-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=23
+time=2026-12-05T01:50:08.742-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3654 prompt_tokens=1988 completion_tokens=65 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:08.743-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:09.429-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:50:09.429-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:09.436-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=29
+time=2026-12-05T01:50:10.458-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=grok-4.3 content_len=1
+time=2026-12-05T01:50:10.458-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5340 prompt_tokens=2015 completion_tokens=1 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:10.458-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:11.330-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:50:11.330-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:11.333-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=33
+time=2026-12-05T01:50:12.026-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=grok-4.3 content_len=1
+time=2026-12-05T01:50:12.026-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=693 prompt_tokens=2032 completion_tokens=1 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:12.026-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:12.229-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=7208 prompt_tokens=2010 completion_tokens=72 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:12.230-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:12.403-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:50:12.403-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:12.407-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=35
+time=2026-12-05T01:50:13.241-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:50:13.241-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:13.244-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=31
+time=2026-12-05T01:50:13.747-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5817 prompt_tokens=1954 completion_tokens=67 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:13.748-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:13.812-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5967 prompt_tokens=2050 completion_tokens=68 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:13.812-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:14.034-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:50:14.034-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:14.037-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=35
+time=2026-12-05T01:50:14.196-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:50:14.196-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:14.198-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=25
+time=2026-12-05T01:50:14.286-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=1042 prompt_tokens=2030 completion_tokens=64 cached_tokens=256 reasoning_promoted=false
+time=2026-12-05T01:50:14.286-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:15.324-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:50:15.324-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:15.327-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=33
+time=2026-12-05T01:50:16.057-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=6621 prompt_tokens=2008 completion_tokens=73 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:16.057-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:16.631-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:50:16.631-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:16.635-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=31
+time=2026-12-05T01:50:18.281-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4244 prompt_tokens=2070 completion_tokens=58 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:18.282-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:18.840-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3513 prompt_tokens=2050 completion_tokens=60 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:18.840-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:19.109-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4910 prompt_tokens=1974 completion_tokens=60 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:19.110-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:19.205-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:50:19.205-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:19.209-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=37
+time=2026-12-05T01:50:19.436-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=7029 prompt_tokens=2049 completion_tokens=80 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:19.437-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:19.489-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:50:19.489-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:19.494-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=27
+time=2026-12-05T01:50:19.507-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:50:19.507-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:19.511-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=35
+time=2026-12-05T01:50:19.622-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:50:19.623-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:19.626-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=37
+time=2026-12-05T01:50:20.404-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=grok-4.3 content_len=1
+time=2026-12-05T01:50:20.404-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=778 prompt_tokens=2069 completion_tokens=1 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:20.404-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:20.684-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:50:20.684-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:20.687-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=39
+time=2026-12-05T01:50:20.887-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4252 prompt_tokens=2028 completion_tokens=58 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:20.887-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:21.787-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:50:21.787-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:21.791-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=33
+time=2026-12-05T01:50:24.384-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=grok-4.3 content_len=1
+time=2026-12-05T01:50:24.384-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3696 prompt_tokens=2086 completion_tokens=1 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:24.384-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:24.527-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5016 prompt_tokens=2070 completion_tokens=51 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:24.527-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:24.665-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:50:24.665-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:24.667-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=37
+time=2026-12-05T01:50:24.795-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:50:24.795-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:24.799-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=41
+time=2026-12-05T01:50:24.831-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5621 prompt_tokens=2090 completion_tokens=63 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:24.831-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:25.343-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:50:25.343-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:25.346-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=39
+time=2026-12-05T01:50:25.811-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=1144 prompt_tokens=2090 completion_tokens=66 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:25.811-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:25.879-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=6384 prompt_tokens=1994 completion_tokens=67 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:25.879-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:26.263-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4472 prompt_tokens=2048 completion_tokens=59 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:26.263-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:26.691-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:50:26.691-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:26.694-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=29
+time=2026-12-05T01:50:26.742-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:50:26.742-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:26.746-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=39
+time=2026-12-05T01:50:26.921-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:50:26.921-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:26.925-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=35
+time=2026-12-05T01:50:27.467-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=grok-4.3 content_len=1
+time=2026-12-05T01:50:27.467-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=2667 prompt_tokens=2103 completion_tokens=1 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:27.467-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:27.893-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:50:27.893-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:27.897-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=43
+time=2026-12-05T01:50:29.220-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3874 prompt_tokens=2110 completion_tokens=61 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:29.220-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:29.506-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:50:29.506-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:29.508-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=41
+time=2026-12-05T01:50:30.778-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3853 prompt_tokens=2068 completion_tokens=64 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:30.779-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:30.806-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4112 prompt_tokens=2014 completion_tokens=54 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:30.806-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:31.058-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:50:31.058-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:31.063-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=37
+time=2026-12-05T01:50:31.448-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4702 prompt_tokens=2115 completion_tokens=71 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:31.448-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:31.861-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:50:31.861-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:31.863-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=31
+time=2026-12-05T01:50:31.935-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:50:31.936-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:31.942-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=41
+time=2026-12-05T01:50:33.052-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3543 prompt_tokens=2130 completion_tokens=58 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:33.052-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:33.677-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:50:33.677-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:33.680-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=43
+time=2026-12-05T01:50:34.817-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3754 prompt_tokens=2088 completion_tokens=61 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:34.818-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:35.187-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:50:35.187-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:35.189-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=39
+time=2026-12-05T01:50:35.417-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=1737 prompt_tokens=2150 completion_tokens=152 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:35.417-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:35.772-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:50:35.772-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:35.774-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=45
+time=2026-12-05T01:50:37.541-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5677 prompt_tokens=2034 completion_tokens=58 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:37.541-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:38.014-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:50:38.014-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:38.021-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=33
+time=2026-12-05T01:50:38.239-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=6296 prompt_tokens=2135 completion_tokens=60 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:38.239-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:38.767-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3578 prompt_tokens=2108 completion_tokens=83 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:38.767-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:39.126-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:50:39.126-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:39.128-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=43
+time=2026-12-05T01:50:39.182-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=11285 prompt_tokens=2120 completion_tokens=73 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:39.182-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:39.299-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:50:39.299-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:39.304-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=41
+time=2026-12-05T01:50:40.190-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:50:40.190-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:40.194-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=45
+time=2026-12-05T01:50:42.206-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3077 prompt_tokens=2155 completion_tokens=55 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:42.206-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:42.466-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=6692 prompt_tokens=2178 completion_tokens=71 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:42.466-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:42.951-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:50:42.951-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:42.953-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=47
+time=2026-12-05T01:50:43.237-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:50:43.237-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:43.241-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=45
+time=2026-12-05T01:50:43.415-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4111 prompt_tokens=2128 completion_tokens=62 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:43.416-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:44.090-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=6068 prompt_tokens=2054 completion_tokens=69 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:44.090-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:44.195-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:50:44.195-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:44.199-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=35
+time=2026-12-05T01:50:44.456-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:50:44.456-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:44.461-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=43
+time=2026-12-05T01:50:45.608-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=1146 prompt_tokens=2148 completion_tokens=75 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:45.608-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:46.082-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3129 prompt_tokens=2198 completion_tokens=64 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:46.082-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:46.456-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=6263 prompt_tokens=2140 completion_tokens=67 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:46.456-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:46.539-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:50:46.539-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:46.543-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=45
+time=2026-12-05T01:50:47.078-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:50:47.078-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:47.082-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=49
+time=2026-12-05T01:50:47.358-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:50:47.359-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:47.363-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=47
+time=2026-12-05T01:50:47.514-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3315 prompt_tokens=2074 completion_tokens=65 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:47.514-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:47.678-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=1135 prompt_tokens=2168 completion_tokens=82 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:47.683-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:48.230-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=1148 prompt_tokens=2218 completion_tokens=69 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:48.230-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:48.303-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:50:48.303-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:48.307-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=37
+time=2026-12-05T01:50:48.641-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:50:48.641-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:48.646-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=47
+time=2026-12-05T01:50:48.756-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5514 prompt_tokens=2175 completion_tokens=64 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:48.756-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:49.153-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:50:49.153-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:49.158-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=51
+time=2026-12-05T01:50:49.376-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:50:49.376-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:49.379-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=47
+time=2026-12-05T01:50:50.499-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=1120 prompt_tokens=2195 completion_tokens=70 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:50.500-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:51.428-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=2781 prompt_tokens=2188 completion_tokens=60 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:51.428-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:51.483-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:50:51.483-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:51.490-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=49
+time=2026-12-05T01:50:51.495-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3188 prompt_tokens=2094 completion_tokens=60 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:51.495-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:51.742-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:50:51.742-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:51.745-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=49
+time=2026-12-05T01:50:52.441-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:50:52.441-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:52.447-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=39
+time=2026-12-05T01:50:52.915-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=1170 prompt_tokens=2208 completion_tokens=74 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:52.916-05:00 level=INFO msg="planning: no-op turn" turn=1
+time=2026-12-05T01:50:52.919-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=49
+time=2026-12-05T01:50:53.060-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5697 prompt_tokens=2160 completion_tokens=55 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:53.061-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:53.539-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:50:53.539-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:53.543-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=49
+time=2026-12-05T01:50:53.590-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=1145 prompt_tokens=2114 completion_tokens=64 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:53.591-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:54.119-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=grok-4.3 content_len=1
+time=2026-12-05T01:50:54.119-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=576 prompt_tokens=2180 completion_tokens=1 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:54.119-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:54.185-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=1266 prompt_tokens=2208 completion_tokens=68 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:54.185-05:00 level=INFO msg="planning: responding to user" turn=2
+time=2026-12-05T01:50:54.455-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=5297 prompt_tokens=2246 completion_tokens=64 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:54.455-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:54.541-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:50:54.541-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:54.545-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=41
+time=2026-12-05T01:50:54.614-05:00 level=INFO msg="harness: found active session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a
+time=2026-12-05T01:50:54.614-05:00 level=INFO msg="planning: starting interactive session" session_id=057e5f71-4aaa-4fa6-af6e-810be26d9d3a max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:54.618-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=51
+time=2026-12-05T01:50:54.840-05:00 level=INFO msg="harness: found active session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722
+time=2026-12-05T01:50:54.840-05:00 level=INFO msg="planning: starting interactive session" session_id=8fac998a-1b2a-49f3-8086-ec0db6dd6722 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:54.844-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=51
+time=2026-12-05T01:50:55.302-05:00 level=INFO msg="harness: found active session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba
+time=2026-12-05T01:50:55.302-05:00 level=INFO msg="planning: starting interactive session" session_id=b1b4b97b-19d3-40c7-aabd-39893a4bb7ba max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:55.309-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=53
+time=2026-12-05T01:50:56.377-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4887 prompt_tokens=2220 completion_tokens=65 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:50:56.378-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:56.654-05:00 level=INFO msg="harness: found active session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf
+time=2026-12-05T01:50:56.654-05:00 level=INFO msg="planning: starting interactive session" session_id=6866f07b-86f9-40f5-bf7f-b2900d2b20bf max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:56.657-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=51
+time=2026-12-05T01:50:59.370-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=4825 prompt_tokens=2134 completion_tokens=67 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:50:59.371-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:50:59.721-05:00 level=INFO msg="harness: found active session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7
+time=2026-12-05T01:50:59.721-05:00 level=INFO msg="planning: starting interactive session" session_id=9b96e389-b6d5-4364-9ed0-e2ba94e0b6a7 max_turns=10 timeout=3m0s
+time=2026-12-05T01:50:59.729-05:00 level=INFO msg="llm: calling provider" url=https://api.x.ai/v1/chat/completions model=grok-4-fast messages=43
+time=2026-12-05T01:51:00.621-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=3963 prompt_tokens=2240 completion_tokens=66 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:51:00.621-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:51:01.509-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=6664 prompt_tokens=2228 completion_tokens=64 cached_tokens=128 reasoning_promoted=false
+time=2026-12-05T01:51:01.512-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:51:02.239-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=6930 prompt_tokens=2266 completion_tokens=68 cached_tokens=256 reasoning_promoted=false
+time=2026-12-05T01:51:02.240-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-05T01:51:02.476-05:00 level=INFO msg="llm: response received" model=grok-4.3 elapsed_ms=7857 prompt_tokens=2197 completion_tokens=68 cached_tokens=1536 reasoning_promoted=false
+time=2026-12-05T01:51:02.476-05:00 level=INFO msg="planning: responding to user" turn=1

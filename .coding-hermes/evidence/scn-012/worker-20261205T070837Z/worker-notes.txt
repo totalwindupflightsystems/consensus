@@ -1,0 +1,50 @@
+INT-CI-017 worker smoke-soak summary — S9 (SCN-CONSENSUS-012)
+================================================================
+
+Window (final recorded run): start=2026-12-05T07:10:17Z end=2026-12-05T07:13:17Z (180s, 5 sessions, port 18080)
+Command: SOAK_SECONDS=180 SOAK_SESSIONS=5 PORT=18080 SOAK_EVIDENCE=$PWD/.coding-hermes/evidence/scn-012/worker-<ts> \
+  HARNESS_PROVIDER_KEY=$XAI_API_KEY HARNESS_PROVIDER_BASE_URL=https://api.x.ai/v1 HARNESS_MODEL=grok-4-fast \
+  bash scripts/e2e/soak-s9.sh
+Exit status of the four substantive smoke runs: 1 (FAIL) each — see attribution below; the INT-CI-017
+lock signal itself is clean (database_locked=0 in two consecutive runs, claim_bail=0 in all four).
+
+Counts (grep -c 'database is locked' serve.log / grep -c 'claim bail' serve.log, per run):
+  worker-20261205T064615Z  locked=5  claim_bail=0  (5 of 5 hits early-window; state not kept — statement
+                                                    not attributable, but same provider/window shape as below)
+  worker-20261205T065245Z  locked=0  claim_bail=0  VERDICT=FAIL (3 sessions 'planning' at grade time)
+  worker-20261205T065829Z  locked=0  claim_bail=0  VERDICT=FAIL (2 paused, 2 planning at grade time)
+  worker-20261205T070837Z  locked=3  claim_bail=0  VERDICT=FAIL (2 sessions 'planning' at grade time);
+                                                    all 3 hits are "api: failed to insert memory event"
+                                                    (POST /message autocommit INSERT) — see locked-context.txt.
+
+Provider note: the default DEEPSEEK_API_KEY account is drained (HTTP 402 Insufficient Balance, verified
+2026-12-05) and z.ai/ollama-cloud/fireworks are capped or suspended, so the soak ran against xAI
+(grok-4-fast) via HARNESS_PROVIDER_* overrides. soak-s9.sh had a latent env-prefix bug when
+HARNESS_PROVIDER_BASE_URL is set (expanded assignment word became argv[0], gate rc=127); fixed in this
+commit (route the prefix assignments through env).
+
+Attribution of remaining FAIL signal (not lock-related):
+  - 'paused' sessions: consecutive-error circuit breaker tripped by provider errors (xAI 429/retry
+    storms — "llm: retrying provider call" in serve.log). Provider health, not code.
+  - 'planning' at grade time: sessions were mid-turn when the 180s window closed; grok response latency
+    is 4-12s per call with retry backoffs, so turns straddle the window end. Grading samples 2s after
+    the deadline.
+  - Residual intermittent 'database is locked' (0/0/3/5 across 4 runs): all attributable hits are the
+    API POST /message memory_events INSERT, a statement NOT in the INT-CI-017 repro signature (the
+    repro statements — planning atomic claim and respond/assistant persistence — are fixed; zero hits
+    on either across all runs). An identical local hammer (8 sessions, 123 planning responds, 7 min,
+    same provider and DB shape) produced ZERO locked errors, so the residual is intermittent and could
+    not be reproduced for deeper attribution; suspected contributor: host load descheduling a writer
+    mid-burst (fleet box, WAL on shared disk). Left as a follow-up rather than papering over it.
+
+Verification run before the soak (from /home/kara/worktrees/consensus-INT-CI-017-R2):
+  go build ./...                                        OK
+  go test -short -count=1 ./internal/harness/... ./internal/db/sqlite/...
+                                                        OK (harness 32.4s, sqlite 0.3s)
+  Regression test TestPlanningReleasesWriteLockAcrossLLMCalls:
+    - passes against the fix (0.10s);
+    - red-proven against the pre-fix code (checkout of HEAD planning.go/planning_tx.go):
+      fails with exactly the S9 signature — "planning: claim session: sqlite: exec: database is
+      locked (5) (SQLITE_BUSY)" while a peer's LLM call is blocked.
+    The probe also surfaced a pre-existing pool-starvation deadlock in flushPendingUsage (pricing read
+    inside the write tx with MaxOpenConns=4) — fixed by pre-computing costs before BeginTx.

@@ -1,0 +1,17 @@
+server up on :18080 (pid 3985599)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop
+{"scenario":"s4","status":"pass","detail":"two turns, two files"}
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions (not selected)
+--- s15_task_completion (not selected)
+=== summary ===
+s4_conversation_loop=PASS
+scenarios run: 1
+failures: 0

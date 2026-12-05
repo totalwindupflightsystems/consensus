@@ -1,0 +1,17 @@
+server up on :18080 (pid 3680775)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop
+{"scenario":"s4","status":"fail","detail":"paused: no pending approval row — consecutive-error circuit breaker (or other non-approval pause), sid=492f8829-6dbd-4ba5-9667-fb7d4af9d8a4; no error text recorded (no audit_logs.error_message, no is_error=1 tool_results)"}
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions (not selected)
+--- s15_task_completion (not selected)
+=== summary ===
+s4_conversation_loop=FAIL
+scenarios run: 1
+failures: 1
