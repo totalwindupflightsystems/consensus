@@ -1,0 +1,4 @@
+S9 SOAK — GATE ARM FAILED
+gate_rc=127
+gate_line=<none>
+gate_log=/home/kara/worktrees/consensus-INT-CI-017-R2/.coding-hermes/evidence/scn-012/worker-20261205T064236Z/gate-arm.log

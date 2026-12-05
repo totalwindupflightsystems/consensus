@@ -10,32 +10,44 @@ import (
 	"github.com/wojons/consensus/internal/db"
 )
 
-// planningTx is the planning run's single transaction, opened lazily on its
-// first write.
+// planningTx is the planning run's write-transaction handle, opened lazily
+// on its first write and committed at every conversational turn boundary.
 //
-// HARDEN-PLAN-01 keeps ONE transaction alive across a planning run so the
-// staged work and the user-message consumption stamps commit atomically.
-// Opening that transaction up-front as a deferred transaction (the old
-// shape) made the run's first write an upgrade of a read snapshot taken
-// BEFORE the LLM call. Any committed write in that window — the API's
+// HARDEN-PLAN-01 keeps ONE transaction per conversational turn so the
+// staged work and the user-message consumption stamps of that turn commit
+// atomically. Opening that transaction up-front as a deferred transaction
+// (the old shape) made the run's first write an upgrade of a read snapshot
+// taken BEFORE the LLM call. Any committed write in that window — the API's
 // per-request rate-limit accounting on a status poll, a message POSTed
 // mid-turn — made SQLite answer the upgrade with SQLITE_BUSY_SNAPSHOT (517),
 // which busy_timeout cannot repair (the busy handler is not invoked for a
 // stale snapshot). Every turn therefore ended in a WARN and a rollback/retry
 // (DF-CONSENSUS-074).
 //
-// The transaction now opens on the first WRITE, through db.WriteTxBeginner
+// The transaction opens on the first WRITE, through db.WriteTxBeginner
 // (SQLite: BEGIN IMMEDIATE), so it is the writer from birth and never
 // upgrades a snapshot. Reads issued before the first write ride the pool:
 // the transaction holds no uncommitted state yet, so there is nothing it
-// could show that the pool would not. The write lock is consequently held
-// only from the first write onward, exactly like the previous code's
-// post-retry shape — one short burst per conversational turn instead of a
-// snapshot pinned across the LLM call.
+// could show that the pool would not.
+//
+// INT-CI-017: the turn's transaction is committed at the turn boundary
+// (CommitBurst), before the next h.LLMClient.Call, and reopens lazily on the
+// next write. The previous shape kept BEGIN IMMEDIATE open from turn 1's
+// first write (markUserMessagesRead) until the terminal action — one
+// session therefore held SQLite's single write lock across EVERY LLM call
+// in the planning loop, and every other session's pool writes (the atomic
+// claim UPDATE, the respond reply insert) failed after busy_timeout with
+// "database is locked (5)". The write lock is now held only for the short
+// post-response write burst of each turn — never across LLM latency. The
+// durable planning prefix (consumption stamps, staged rows, executed
+// effects) commits at each boundary; terminal handlers promote staged rows
+// by status (committed / rolled_back / failed), so the externally visible
+// commit/rollback outcome is preserved without holding the lock.
 //
 // On backends without write-intent transactions (Postgres) the transaction
-// opens on the first operation, read or write, keeping the original
-// deferred/RLS behavior unchanged.
+// opens on the first operation, read or write, keeps its single long-lived
+// shape (CommitBurst is a no-op), and the deferred/RLS behavior is
+// unchanged — Postgres has no single-writer lock to release.
 type planningTx struct {
 	database db.DB
 
@@ -144,6 +156,27 @@ func (p *planningTx) Commit() error {
 	err := p.tx.Commit()
 	p.tx = nil
 	return err
+}
+
+// CommitBurst commits the open transaction WITHOUT ending the run: the
+// wrapper resets so the next write opens a fresh write-intent transaction.
+// This is the INT-CI-017 turn-boundary commit — it releases SQLite's write
+// lock before the next LLM call while keeping the turn's durable prefix
+// (consumption stamps, staged rows, executed effects) committed. A no-op
+// when no transaction is open, and a no-op on Postgres, which keeps its
+// single long-lived transaction (no single-writer lock to release).
+func (p *planningTx) CommitBurst() error {
+	if p.database.Backend() != db.BackendSQLite {
+		return nil
+	}
+	if p.tx == nil {
+		return nil
+	}
+	if err := p.tx.Commit(); err != nil {
+		return fmt.Errorf("planning: turn-boundary commit: %w", err)
+	}
+	p.tx = nil
+	return nil
 }
 
 // Rollback aborts the transaction (a no-op when it was never opened).
