@@ -358,7 +358,7 @@ CREATE TABLE event_embeddings (
 -- agent_circuit_breakers — circuit breaker persistence (SPEC-006 §Circuit Breakers)
 CREATE TABLE agent_circuit_breakers (
     session_id    TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
-    breaker_type  TEXT NOT NULL CHECK (breaker_type IN ('consecutive_errors', 'iterations', 'budget')),
+    breaker_type  TEXT NOT NULL CHECK (breaker_type IN ('consecutive_errors', 'iterations', 'budget', 'provider_shape_parse')),
     threshold     INTEGER NOT NULL DEFAULT 5,
     current_count INTEGER NOT NULL DEFAULT 0,
     tripped_at    TEXT,

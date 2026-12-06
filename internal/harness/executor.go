@@ -606,9 +606,37 @@ func (h *Harness) handleLLMError(ctx context.Context, sessionID string, ic *Iter
 	// toward the consecutive-errors breaker — otherwise soak sessions
 	// permanently pause on any provider that occasionally emits prose.
 	// The failure stays observable via the audit entry above and the
-	// slog warning here. The claimed task is returned to 'pending' so the
-	// next heartbeat re-claims and retries it.
+	// slog warning here.
+	//
+	// SCN-CONSENSUS-032: the requeue-to-'pending' path below is unbounded on
+	// its own — a persistently shape-broken provider re-claimed the task
+	// forever. Consecutive shape failures persist a provider_shape_parse
+	// counter; past the threshold the claimed task is marked 'failed'
+	// (terminal) instead of requeued. Below the threshold the 'pending'
+	// requeue (transient-noise tolerance) is unchanged.
 	if IsProviderShapeParse(err) {
+		shapeCount := h.currentBreakerCount(ctx, sessionID, BreakerProviderShape) + 1
+		shapeTripped, shapeErr := h.CheckCircuitBreaker(ctx, sessionID, BreakerProviderShape, shapeCount, h.maxProviderShapeParseRetries())
+		if shapeErr != nil {
+			slog.Error("harness: provider-shape breaker check failed during llm error handling", "session_id", sessionID, "error", shapeErr)
+		}
+		if shapeTripped {
+			slog.Error("harness: provider-shape parse failures exceeded threshold — marking task 'failed'",
+				"session_id", sessionID, "count", shapeCount,
+				"threshold", h.maxProviderShapeParseRetries(), "error", errMsg)
+			if failErr := h.db.Exec(ctx, `
+				UPDATE tasks SET status = 'failed', completed_at = CURRENT_TIMESTAMP
+				WHERE session_id = $1 AND status IN ('pending', 'claimed', 'in_progress')
+			`, sessionID); failErr != nil {
+				slog.Error("harness: failed to fail task after provider-shape escalation", "session_id", sessionID, "error", failErr)
+			}
+			return &IterationResult{
+				Status:        "error",
+				Error:         err,
+				ErrorInjected: fmt.Sprintf("LLM call failed: %v", err),
+				AuditEntry:    audit,
+			}, nil
+		}
 		slog.Warn("harness: provider-shape AgentOutput parse failure — not counted toward the consecutive-error breaker",
 			"session_id", sessionID, "error", errMsg)
 		if resetErr := h.db.Exec(ctx, `UPDATE tasks SET status = 'pending' WHERE session_id = $1 AND status = 'in_progress'`, sessionID); resetErr != nil {
