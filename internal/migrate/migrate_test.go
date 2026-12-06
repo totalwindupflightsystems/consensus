@@ -773,7 +773,13 @@ func TestMigrationUnderLoad(t *testing.T) {
 	// literal: the invariant under test is "every embedded migration is applied"
 	// (a hard-coded number rots on each new migration — PG-GRANT-42501 / 028).
 	wantVersion := 0
-	probe := &Runner{}
+	// The probe must carry the SAME database as the runner under test:
+	// LoadMigrations filters per-backend migrations (*_sqlite_* / *_postgres_*)
+	// only when a database is set, and the expectation here is "every embedded
+	// migration applicable to THIS backend is applied" — not the unfiltered
+	// global max (a backend-skewed pair like 039_sqlite/040_postgres would
+	// otherwise compare a filtered apply against an unfiltered maximum).
+	probe := New(database)
 	if err := probe.LoadMigrations(); err != nil {
 		t.Fatalf("LoadMigrations (expected version probe) failed: %v", err)
 	}

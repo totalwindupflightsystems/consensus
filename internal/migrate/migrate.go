@@ -846,8 +846,11 @@ func (r *Runner) repairCircuitBreakers(ctx context.Context) error {
 	defs := []colDef{
 		{
 			name: "breaker_type",
-			pg:   `ALTER TABLE agent_circuit_breakers ADD COLUMN IF NOT EXISTS breaker_type TEXT NOT NULL DEFAULT 'consecutive_errors' CHECK (breaker_type IN ('consecutive_errors', 'iterations', 'budget'))`,
-			sql:  `ALTER TABLE agent_circuit_breakers ADD COLUMN breaker_type TEXT NOT NULL DEFAULT 'consecutive_errors' CHECK (breaker_type IN ('consecutive_errors', 'iterations', 'budget'))`,
+			// SCN-CONSENSUS-032: include 'provider_shape_parse' so a repaired
+			// drifted table carries the same CHECK vocabulary as migrations
+			// 039/040 (which widen it canonically on the versioned path).
+			pg:  `ALTER TABLE agent_circuit_breakers ADD COLUMN IF NOT EXISTS breaker_type TEXT NOT NULL DEFAULT 'consecutive_errors' CHECK (breaker_type IN ('consecutive_errors', 'iterations', 'budget', 'provider_shape_parse'))`,
+			sql: `ALTER TABLE agent_circuit_breakers ADD COLUMN breaker_type TEXT NOT NULL DEFAULT 'consecutive_errors' CHECK (breaker_type IN ('consecutive_errors', 'iterations', 'budget', 'provider_shape_parse'))`,
 		},
 		{
 			name: "threshold",

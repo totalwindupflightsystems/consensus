@@ -884,8 +884,10 @@ func (h *Harness) handleCommitV2(ctx context.Context, tx db.Tx, sessionID string
 	}
 
 	// Successful planning run — a clean LLM round-trip breaks any
-	// consecutive-error streak (DOGFOOD-003).
+	// consecutive-error streak (DOGFOOD-003) and any provider-shape parse
+	// streak (SCN-CONSENSUS-032).
 	h.resetConsecutiveErrors(ctx, sessionID)
+	h.resetProviderShapeParse(ctx, sessionID)
 
 	return &IterationResult{
 		Status:     "success",
@@ -933,6 +935,7 @@ func (h *Harness) handleRespond(ctx context.Context, tx *planningTx, sessionID s
 	}
 
 	h.resetConsecutiveErrors(ctx, sessionID)
+	h.resetProviderShapeParse(ctx, sessionID)
 	return &IterationResult{
 		Status:     "success",
 		NextStatus: string(session.StatusIdle),
@@ -1366,11 +1369,59 @@ func (h *Harness) handleLLMPlanningError(ctx context.Context, tx db.Tx, sessionI
 	// returned empty or non-JSON content. That is a shape problem with the
 	// model's reply, not an infrastructure failure, so it does NOT count
 	// toward the consecutive-errors breaker — otherwise soak sessions
-	// permanently pause on any provider that occasionally emits prose. The
-	// failure stays observable via the slog warning. The session returns to
-	// 'thinking' (same as the below-threshold path) so the next heartbeat
-	// tick retries the planning call.
+	// permanently pause on any provider that occasionally emits prose.
+	//
+	// SCN-CONSENSUS-032: the bare exemption is unbounded — a provider that
+	// persistently returns reasoning_content-shaped output (promoted
+	// last-resort at internal/llm/openai_client.go buildResponse) fails the
+	// AgentOutput parse on EVERY call, and the 'thinking' requeue below
+	// re-entered turn 1 forever, never terminal (attempt6 soak: sessions
+	// stuck 'planning' for the whole 3600s window). Consecutive shape
+	// failures now persist a provider_shape_parse counter; past the
+	// threshold the session is driven TERMINAL 'failed' with the parse
+	// reason in audit_logs. Below the threshold the 'thinking' retry
+	// (transient-noise tolerance) is unchanged.
 	if IsProviderShapeParse(err) {
+		shapeCount := h.currentBreakerCount(ctx, sessionID, BreakerProviderShape) + 1
+		shapeTripped, shapeErr := h.CheckCircuitBreaker(ctx, sessionID, BreakerProviderShape, shapeCount, h.maxProviderShapeParseRetries())
+		if shapeErr != nil {
+			slog.Error("planning: provider-shape breaker check failed", "session_id", sessionID, "error", shapeErr)
+		}
+		if shapeTripped {
+			slog.Error("planning: provider-shape parse failures exceeded threshold — driving session to terminal 'failed'",
+				"session_id", sessionID, "count", shapeCount,
+				"threshold", h.maxProviderShapeParseRetries(), "error", err)
+			iteration := int64(0)
+			if row, qErr := h.db.QueryRow(ctx, `SELECT iteration FROM sessions WHERE id = $1`, sessionID); qErr == nil && row != nil {
+				iteration = toInt64(row["iteration"])
+			}
+			if auditErr := h.WriteAuditLog(ctx, &AuditEntry{
+				SessionID:    sessionID,
+				Iteration:    iteration,
+				Result:       "rolled_back",
+				ErrorMessage: fmt.Sprintf("planning: terminal after %d consecutive provider-shape parse failures: %v", shapeCount, err),
+			}); auditErr != nil {
+				slog.Error("planning: failed to write provider-shape escalation audit", "session_id", sessionID, "error", auditErr)
+			}
+			if stageErr := h.db.Exec(ctx, `
+				UPDATE staging_buffer SET status = 'failed'
+				WHERE session_id = $1 AND status IN ('staged', 'executed')
+			`, sessionID); stageErr != nil {
+				slog.Error("planning: failed to mark staging buffer after provider-shape escalation", "session_id", sessionID, "error", stageErr)
+			}
+			if failErr := h.db.Exec(ctx, `UPDATE sessions SET status = 'failed', heartbeat_at = CURRENT_TIMESTAMP WHERE id = $1`, sessionID); failErr != nil {
+				slog.Error("planning: failed to fail session after provider-shape escalation", "session_id", sessionID, "error", failErr)
+			} else {
+				// DF-CONSENSUS-56: publish the harness-applied transition so
+				// SSE clients observe the terminal escalation.
+				h.publishStatus(sessionID, "failed", 0)
+			}
+			return &IterationResult{
+				Status:        "error",
+				Error:         err,
+				ErrorInjected: fmt.Sprintf("LLM call failed: %v", err),
+			}, nil
+		}
 		slog.Warn("planning: provider-shape AgentOutput parse failure — not counted toward the consecutive-error breaker",
 			"session_id", sessionID, "error", err)
 		if resetErr := h.db.Exec(ctx, `UPDATE sessions SET status = 'thinking', heartbeat_at = CURRENT_TIMESTAMP WHERE id = $1`, sessionID); resetErr != nil {
