@@ -893,17 +893,33 @@ func (h *Harness) handleCommitV2(ctx context.Context, tx db.Tx, sessionID string
 	}, nil
 }
 
-func (h *Harness) handleRespond(ctx context.Context, tx db.Tx, sessionID string, iteration int64, plan TurnPlan) (*IterationResult, error) {
+func (h *Harness) handleRespond(ctx context.Context, tx *planningTx, sessionID string, iteration int64, plan TurnPlan) (*IterationResult, error) {
 	message := strings.TrimSpace(plan.MessageToUser)
 	if message == "" {
 		return h.handlePlanningError(ctx, tx, sessionID, fmt.Errorf("respond action requires message_to_user"))
 	}
 
-	if err := tx.Exec(ctx, `
-		INSERT INTO memory_events (type, content, session_id, iteration_created, created_at)
-		VALUES ('text_block', $1, $2, $3, CURRENT_TIMESTAMP)
-	`, message, sessionID, iteration); err != nil {
-		return h.handlePlanningError(ctx, tx, sessionID, fmt.Errorf("respond: persist assistant message: %w", err))
+	// INT-CI-017 residual: after the final LLM call this persist lazily
+	// reopens the planning transaction (BEGIN IMMEDIATE) — the first writer
+	// to grab SQLite's write lock after the turn-boundary CommitBurst. Under
+	// concurrent sibling write bursts that BEGIN can wait out busy_timeout
+	// and fail with "database is locked (5)"; the S9 soak (attempt5) showed
+	// the error propagating and HARD-FAILING the session directly from here
+	// ("respond: persist assistant message: planning: begin tx: ..."). The
+	// failure is retryable writer contention, not a genuine rollback case,
+	// so the persist routes through the same bounded busy-retry seam as the
+	// turn-boundary writes. On a genuine failure (non-busy, or budget
+	// exhausted) the error propagates to handlePlanningError, which rolls
+	// back — rollback semantics unchanged.
+	var persistErr error
+	tx, persistErr = retryOnSQLiteBusy(ctx, tx, sessionID, func(currentTx *planningTx) error {
+		return currentTx.Exec(ctx, `
+			INSERT INTO memory_events (type, content, session_id, iteration_created, created_at)
+			VALUES ('text_block', $1, $2, $3, CURRENT_TIMESTAMP)
+		`, message, sessionID, iteration)
+	})
+	if persistErr != nil {
+		return h.handlePlanningError(ctx, tx, sessionID, fmt.Errorf("respond: persist assistant message: %w", persistErr))
 	}
 	if err := tx.Exec(ctx, `
 		UPDATE sessions
@@ -1029,8 +1045,11 @@ func (h *Harness) buildPlanningMessages(ic *IterationContext, buffer *StagingBuf
 }
 
 const (
-	consumeUserMessagesMaxRetries = 3
-	consumeUserMessagesBackoff    = 10 * time.Millisecond
+	// sqliteBusyMaxRetries / sqliteBusyBackoffBase bound the shared
+	// retry-with-backoff seam for the planning loop's contended SQLite
+	// writes (user-message consumption, INT-CI-017 respond persist).
+	sqliteBusyMaxRetries  = 3
+	sqliteBusyBackoffBase = 10 * time.Millisecond
 )
 
 type sqliteCodeError interface {
@@ -1057,21 +1076,41 @@ func isSQLiteBusyError(err error) bool {
 // no longer part of the normal path. The returned transaction is always the
 // one the caller must continue with or pass to its failure handler.
 func (h *Harness) markUserMessagesReadWithRetry(ctx context.Context, tx *planningTx, sessionID string, iteration int64, messages []PendingUserMessage) (*planningTx, error) {
+	return retryOnSQLiteBusy(ctx, tx, sessionID, func(currentTx *planningTx) error {
+		return h.markUserMessagesRead(ctx, currentTx, sessionID, iteration, messages)
+	})
+}
+
+// retryOnSQLiteBusy is the shared bounded retry seam for the planning loop's
+// contended SQLite writes. The op is re-run up to sqliteBusyMaxRetries times
+// when it fails with a busy-class error (SQLITE_BUSY / SQLITE_BUSY_SNAPSHOT);
+// any other error, or exhaustion of the budget, returns the last error to the
+// caller for its normal failure path (rollback semantics preserved).
+//
+// Because the planning transaction opens as BEGIN IMMEDIATE
+// (db.WriteTxBeginner), writer-vs-writer contention can only surface at the
+// lazy open — once BEGIN IMMEDIATE holds the write lock, the transaction's
+// own writes cannot lose the lock to a sibling. A failed open leaves the
+// transaction nil, so reopen() before the next attempt is the complete
+// recovery: no uncommitted turn state can be discarded by the retry. (A busy
+// inside an already-open write-intent transaction is not a reachable state
+// for these write seams; if it ever were, the op must be idempotent.)
+func retryOnSQLiteBusy(ctx context.Context, tx *planningTx, sessionID string, op func(currentTx *planningTx) error) (*planningTx, error) {
 	currentTx := tx
 	for attempt := 0; ; attempt++ {
-		err := h.markUserMessagesRead(ctx, currentTx, sessionID, iteration, messages)
+		err := op(currentTx)
 		if err == nil {
 			return currentTx, nil
 		}
-		if !isSQLiteBusyError(err) || attempt >= consumeUserMessagesMaxRetries {
+		if !isSQLiteBusyError(err) || attempt >= sqliteBusyMaxRetries {
 			return currentTx, err
 		}
 
 		// A write that could not be applied leaves the transaction's state
 		// unusable: discard it and let the next write open a fresh one.
 		currentTx.reopen()
-		delay := consumeUserMessagesBackoff << attempt
-		slog.Debug("planning: retrying user-message consumption after sqlite busy",
+		delay := sqliteBusyBackoffBase << attempt
+		slog.Debug("planning: retrying write after sqlite busy",
 			"session_id", sessionID, "attempt", attempt+1, "backoff", delay, "error", err)
 		timer := time.NewTimer(delay)
 		select {
