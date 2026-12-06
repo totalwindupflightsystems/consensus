@@ -600,6 +600,28 @@ func (h *Harness) handleLLMError(ctx context.Context, sessionID string, ic *Iter
 		slog.Error("harness: audit write failed during llm error handling", "error", werr)
 	}
 
+	// Provider-shape parse failures (SCN-CONSENSUS-030): the provider
+	// returned empty or non-JSON content. That is a shape problem with the
+	// model's reply, not an infrastructure failure, so it does NOT count
+	// toward the consecutive-errors breaker — otherwise soak sessions
+	// permanently pause on any provider that occasionally emits prose.
+	// The failure stays observable via the audit entry above and the
+	// slog warning here. The claimed task is returned to 'pending' so the
+	// next heartbeat re-claims and retries it.
+	if IsProviderShapeParse(err) {
+		slog.Warn("harness: provider-shape AgentOutput parse failure — not counted toward the consecutive-error breaker",
+			"session_id", sessionID, "error", errMsg)
+		if resetErr := h.db.Exec(ctx, `UPDATE tasks SET status = 'pending' WHERE session_id = $1 AND status = 'in_progress'`, sessionID); resetErr != nil {
+			slog.Error("harness: failed to return task to pending after provider-shape parse failure", "session_id", sessionID, "error", resetErr)
+		}
+		return &IterationResult{
+			Status:        "error",
+			Error:         err,
+			ErrorInjected: fmt.Sprintf("LLM call failed: %v", err),
+			AuditEntry:    audit,
+		}, nil
+	}
+
 	// Consecutive-errors circuit breaker (AC-040, AC-HARDEN-04, C-GAP-011):
 	// same pattern as handleLLMPlanningError. Every LLM failure reaching this
 	// terminal branch (including a failed truncation retry) increments the

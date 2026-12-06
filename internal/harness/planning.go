@@ -1265,6 +1265,27 @@ func (h *Harness) handleLLMPlanningError(ctx context.Context, tx db.Tx, sessionI
 		_ = tx.Rollback()
 	}
 
+	// Provider-shape parse failures (SCN-CONSENSUS-030): the provider
+	// returned empty or non-JSON content. That is a shape problem with the
+	// model's reply, not an infrastructure failure, so it does NOT count
+	// toward the consecutive-errors breaker — otherwise soak sessions
+	// permanently pause on any provider that occasionally emits prose. The
+	// failure stays observable via the slog warning. The session returns to
+	// 'thinking' (same as the below-threshold path) so the next heartbeat
+	// tick retries the planning call.
+	if IsProviderShapeParse(err) {
+		slog.Warn("planning: provider-shape AgentOutput parse failure — not counted toward the consecutive-error breaker",
+			"session_id", sessionID, "error", err)
+		if resetErr := h.db.Exec(ctx, `UPDATE sessions SET status = 'thinking', heartbeat_at = CURRENT_TIMESTAMP WHERE id = $1`, sessionID); resetErr != nil {
+			slog.Error("planning: failed to return session to thinking after provider-shape parse failure", "session_id", sessionID, "error", resetErr)
+		}
+		return &IterationResult{
+			Status:        "error",
+			Error:         err,
+			ErrorInjected: fmt.Sprintf("LLM call failed: %v", err),
+		}, nil
+	}
+
 	threshold := h.maxConsecutiveErrors()
 	errorCount := h.currentBreakerCount(ctx, sessionID, BreakerConsecutiveErrors) + 1
 

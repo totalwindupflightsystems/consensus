@@ -379,6 +379,7 @@ func InterpretResponsesResponse(resp *ResponsesResponse) (*harness.LLMResponse, 
 
 	var output harness.AgentOutput
 	if err := json.Unmarshal([]byte(stripMarkdownCodeBlock(content)), &output); err != nil {
+		parseErr := &harness.ProviderShapeError{Source: "responses", Raw: truncateStr(content, 500), Err: err}
 		// PERF-CONSENSUS-014: prose on a plain conversational turn is the
 		// reply, not a call failure — see proseFallbackOutput in client.go.
 		if len(toolCalls) == 0 {
@@ -391,7 +392,7 @@ func InterpretResponsesResponse(resp *ResponsesResponse) (*harness.LLMResponse, 
 				return turn, nil
 			}
 		}
-		return turn, fmt.Errorf("llm: responses parse AgentOutput JSON: %w\nRaw content: %s", err, truncateStr(content, 500))
+		return turn, parseErr
 	}
 	turn.Output = &output
 	return turn, nil

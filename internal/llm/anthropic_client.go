@@ -567,8 +567,10 @@ func (c *anthropicClient) buildAnthropicResponse(msgResp *anthropicMessageRespon
 
 	var output harness.AgentOutput
 	if err := json.Unmarshal([]byte(parseTarget), &output); err != nil {
+		parseErr := &harness.ProviderShapeError{Source: "anthropic", Raw: truncateStr(parseTarget, 500), Err: err}
 		if promoted {
-			return resp, fmt.Errorf("llm: promoted reasoning content (last-resort) did not parse as AgentOutput JSON: %w\nRaw content: %s", err, truncateStr(parseTarget, 500))
+			parseErr.Source = "promoted reasoning content (last-resort)"
+			return resp, parseErr
 		}
 		// PERF-CONSENSUS-014: prose on a plain conversational turn is the
 		// reply, not a call failure — see proseFallbackOutput. Retrying the
@@ -584,7 +586,7 @@ func (c *anthropicClient) buildAnthropicResponse(msgResp *anthropicMessageRespon
 				return resp, nil
 			}
 		}
-		return resp, fmt.Errorf("llm: anthropic parse AgentOutput JSON: %w\nRaw content: %s", err, truncateStr(parseTarget, 500))
+		return resp, parseErr
 	}
 	resp.Output = &output
 	return resp, nil

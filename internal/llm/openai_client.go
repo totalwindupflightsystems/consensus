@@ -898,8 +898,10 @@ func (c *openaiClient) buildResponse(chatResp *openaiChatResponse, startTime tim
 
 	var output harness.AgentOutput
 	if err := json.Unmarshal([]byte(content), &output); err != nil {
+		parseErr := &harness.ProviderShapeError{Source: "openai", Raw: truncateStr(content, 500), Err: err}
 		if promoted {
-			return resp, fmt.Errorf("llm: promoted reasoning_content (last-resort) did not parse as AgentOutput JSON: %w\nRaw content: %s", err, truncateStr(content, 500))
+			parseErr.Source = "promoted reasoning_content (last-resort)"
+			return resp, parseErr
 		}
 		// PERF-CONSENSUS-014: a plain conversational turn is a real reply.
 		// Providers answer chat in prose even when a JSON protocol was asked
@@ -923,10 +925,10 @@ func (c *openaiClient) buildResponse(chatResp *openaiChatResponse, startTime tim
 				)
 				resp.Output = fb
 			} else {
-				return resp, fmt.Errorf("llm: parse AgentOutput JSON: %w\nRaw content: %s", err, truncateStr(content, 500))
+				return resp, parseErr
 			}
 		} else {
-			return resp, fmt.Errorf("llm: parse AgentOutput JSON: %w\nRaw content: %s", err, truncateStr(content, 500))
+			return resp, parseErr
 		}
 	} else {
 		resp.Output = &output
