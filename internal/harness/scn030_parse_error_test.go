@@ -192,7 +192,7 @@ func TestSCN030_GenuineFailuresStillTripBreaker_RunAgentIteration(t *testing.T) 
 // inactiveTx is a no-op db.Tx for direct handleLLMPlanningError calls.
 type inactiveTx struct{}
 
-func (inactiveTx) Exec(context.Context, string, ...any) error             { return nil }
+func (inactiveTx) Exec(context.Context, string, ...any) error              { return nil }
 func (inactiveTx) Query(context.Context, string, ...any) ([]db.Row, error) { return nil, nil }
 func (inactiveTx) QueryRow(context.Context, string, ...any) (db.Row, error) {
 	return nil, errors.New("not used")
