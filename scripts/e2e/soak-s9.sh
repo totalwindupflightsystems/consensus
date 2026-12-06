@@ -18,6 +18,11 @@
 #   PORT           listen port (default 8080)
 #   SOAK_SECONDS   soak window in seconds (default 3600)
 #   SOAK_SESSIONS  concurrent session count (default 5)
+#   CONSENSUS_E2E_DRAIN_SECONDS  stop posting NEW messages this many
+#                  seconds before the deadline so in-flight turns finish
+#                  and sessions grade idle rather than mid-turn
+#                  (default 60; workload pacing only — window length and
+#                  grading are unchanged)
 #   SOAK_EVIDENCE  evidence dir (default .coding-hermes/evidence/scn-012)
 #   HARNESS_PROVIDER_KEY / HARNESS_PROVIDER_BASE_URL / HARNESS_MODEL
 #                  forwarded to the server exactly as harness-scenarios.sh does;
@@ -47,6 +52,8 @@ log() { printf '%s\n' "$*" >&2; }
 case "$SOAK_SECONDS" in ''|*[!0-9]*) log "bad SOAK_SECONDS: $SOAK_SECONDS"; exit 2 ;; esac
 case "$SOAK_SESSIONS" in ''|*[!0-9]*) log "bad SOAK_SESSIONS: $SOAK_SESSIONS"; exit 2 ;; esac
 [ "$SOAK_SESSIONS" -ge 1 ] || { log "SOAK_SESSIONS must be >= 1"; exit 2; }
+DRAIN=${CONSENSUS_E2E_DRAIN_SECONDS:-60}
+case "$DRAIN" in ''|*[!0-9]*) log "bad CONSENSUS_E2E_DRAIN_SECONDS: $DRAIN"; exit 2 ;; esac
 
 mkdir -p "$EVIDENCE"
 STATE=$(mktemp -d "${TMPDIR:-/tmp}/consensus-soak-s9.XXXXXX") || exit 1
@@ -150,8 +157,15 @@ for i in $(seq 1 "$SOAK_SESSIONS"); do
   log "created soak session $i: $sid"
 done
 
-# One worker loop per session: post a short prompt, wait for idle, repeat until deadline.
+# One worker loop per session: post a short prompt, wait for idle, repeat until
+# deadline. INT-CI-017: no NEW messages during the drain window (the last
+# DRAIN seconds before the deadline) — a message posted 1-2s before the
+# deadline left sessions status=planning at grade time (the runner shut the
+# server down with the turn still open). In-flight turns keep their full
+# LEG_TIMEOUT grace; the window length itself is unchanged.
 DEADLINE=$(( $(date +%s) + SOAK_SECONDS ))
+[ "$DRAIN" -le "$SOAK_SECONDS" ] || DRAIN=$SOAK_SECONDS
+LAST_POST=$(( DEADLINE - DRAIN ))
 TURN_PROMPT='Reply with exactly: ack'
 LOOP_PIDS=()
 for idx in "${!SIDS[@]}"; do
@@ -159,6 +173,10 @@ for idx in "${!SIDS[@]}"; do
   (
     turn=0
     while [ "$(date +%s)" -lt "$DEADLINE" ]; do
+      if [ "$(date +%s)" -ge "$LAST_POST" ]; then
+        sleep 1  # drain window: let in-flight turns settle, post nothing new
+        continue
+      fi
       st=$(status_of "$sid")
       case "$st" in
         failed|paused) log "session $sid reached $st; stopping its loop"; exit 0 ;;
