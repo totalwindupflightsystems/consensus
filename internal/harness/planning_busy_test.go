@@ -97,12 +97,12 @@ func TestConsumeUserMessagesBusyRetriesAreBounded(t *testing.T) {
 	if err == nil || !isSQLiteBusyError(err) {
 		t.Fatalf("retry result error = %v, want SQLITE_BUSY_SNAPSHOT", err)
 	}
-	if got, want := database.execCalls, consumeUserMessagesMaxRetries+1; got != want {
+	if got, want := database.execCalls, sqliteBusyMaxRetries+1; got != want {
 		t.Errorf("consume attempts = %d, want %d", got, want)
 	}
 	// Every attempt opens through the write-intent path; the deferred
 	// BeginTx is never used by the planning transaction.
-	if got, want := database.beginWriteCalls, consumeUserMessagesMaxRetries+1; got != want {
+	if got, want := database.beginWriteCalls, sqliteBusyMaxRetries+1; got != want {
 		t.Errorf("write-intent transactions = %d, want %d", got, want)
 	}
 	if database.beginCalls != 0 {
