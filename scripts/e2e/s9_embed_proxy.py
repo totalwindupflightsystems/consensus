@@ -105,6 +105,12 @@ class Handler(BaseHTTPRequestHandler):
         for h in ("Authorization", "Content-Type", "Accept"):
             if self.headers.get(h):
                 headers[h] = self.headers[h]
+        # Explicit User-Agent: the upstream sits behind Cloudflare, which
+        # signature-bans urllib's default "Python-urllib/3.x" UA with HTTP 403
+        # "error code: 1010" (live-probed 2026-12-06: Python-urllib UA -> 403
+        # 1010, any other UA -> 200), while the identical request with a
+        # non-Python UA passes. Send a plain product UA on every proxied call.
+        headers["User-Agent"] = "consensus-s9-embed-proxy/1.0"
         req = urllib.request.Request(url, data=body, headers=headers, method=self.command)
         try:
             with urllib.request.urlopen(req, timeout=180) as resp:
