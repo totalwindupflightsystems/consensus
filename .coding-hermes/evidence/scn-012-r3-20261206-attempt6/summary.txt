@@ -1,0 +1,18 @@
+S9 SOAK — SCN-CONSENSUS-012
+window_start=2026-12-06T20:31:41Z
+window_end=2026-12-06T21:31:41Z
+soak_seconds=3600
+sessions=5
+port=18098
+gate_arm_rc=0
+gate_arm_line={"scenario":"s4","status":"pass","detail":"two turns, two files"}
+same_serve_witness=ONE live server process pid=667234 on port 18098 against db=/mnt/ssd/tmp/consensus-soak-s9.9mOFzs/db.sqlite; the gate arm (s4_conversation_loop) and all 5 soak sessions ran on this same server process and database (harness ATTACH mode, no second serve booted); the gate arm ran inside this same serve.log window, so claim_bail_count and database_locked_count cover the gate arm as well as the soak sessions
+claim_bail_count=0
+database_locked_count=16
+sessions_final=
+  1:failed:terminal-failure-with-reason
+  2:planning:not-terminal-or-forbidden:planning
+  3:failed:terminal-failure-with-reason
+  4:planning:not-terminal-or-forbidden:planning
+  5:planning:not-terminal-or-forbidden:planning
+VERDICT=FAIL (non_terminal_or_forbidden_sessions=3 claim_bail=0 database_locked=16)
