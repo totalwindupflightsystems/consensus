@@ -1,0 +1,18 @@
+server up on :18464 (pid 3634048)
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s9_compaction (not selected)
+--- s10_mcp_tool_call
+{"scenario":"s10_mcp_tool_call","status":"pass","detail":"MCP get_session_status tool result echoed SCN-S10-MCP-ECHO; session idle; sid=653d18fa-9df8-4e41-8c4b-383df2608118"}
+--- s13_concurrent_sessions (not selected)
+--- s15_task_completion (not selected)
+=== summary ===
+s10_mcp_tool_call=PASS
+scenarios run: 1
+failures: 0
+RC=0
