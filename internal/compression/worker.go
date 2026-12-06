@@ -144,13 +144,25 @@ func NewOpenAISummarizer(baseURL, apiKey string) Summarizer {
 	}
 }
 
+// summarizerUserContent frames the staged content explicitly inside the user
+// turn. Call shape (SCN-CONSENSUS-031): sending the content as a bare user
+// message with instructions only in the system prompt let the live summarizer
+// (z-ai/glm-5.3-flashx via commandcode) intermittently answer the degenerate
+// "No content was provided to compress" fallback against non-empty content.
+// Inlining an explicit instruction plus <content> markers in the SAME turn
+// makes the payload's presence unambiguous.
+func summarizerUserContent(content string) string {
+	return "Summarize the following content. The full content to compress is provided " +
+		"between the <content> markers below.\n\n<content>\n" + content + "\n</content>"
+}
+
 // Summarize sends messages to the chat completions API and returns the response text.
 func (s *openaiSummarizer) Summarize(ctx context.Context, systemPrompt, content string, modelID string) (string, error) {
 	reqBody := chatCompletionRequest{
 		Model: modelID,
 		Messages: []chatMessage{
 			{Role: "system", Content: systemPrompt},
-			{Role: "user", Content: content},
+			{Role: "user", Content: summarizerUserContent(content)},
 		},
 		MaxTokens:   1024,
 		Temperature: 0.3,
@@ -437,14 +449,13 @@ func (w *Worker) processOne(ctx context.Context, item *QueueItem) error {
 		slog.Warn("compression: model_registry query failed, using default", "error", err)
 	}
 
-	// Step 4: If content has already been compressed (has summary_text), use the
-	// existing summary_text as the source for further compression.
+	// Step 4: source content guard. The summarizer must NEVER be called
+	// without staged content — a "no content" reply from the model is then a
+	// correct answer, and the fallback string could ship as summary_text
+	// (SCN-CONSENSUS-031). This holds at every tier, not just re-compression.
 	sourceContent := me.Content
-	// Check if the event already has a summary (re-compression)
-	// In this case, the source for abstract/canonical tiers is the summary
-	if item.CurrentTier > 1 && me.Content == "" {
-		// Fall back to empty content — error out
-		return fmt.Errorf("memory event %d has no content", item.EventID)
+	if strings.TrimSpace(sourceContent) == "" {
+		return fmt.Errorf("memory event %d has empty content; refusing to summarize", item.EventID)
 	}
 
 	// Step 5: Generate embedding of the original content
@@ -465,6 +476,27 @@ func (w *Worker) processOne(ctx context.Context, item *QueueItem) error {
 	summary, err := w.summarizer.Summarize(ctx, systemPrompt, sourceContent, summaryModel)
 	if err != nil {
 		return fmt.Errorf("summarize: %w", err)
+	}
+	// Degenerate-fallback guard (SCN-CONSENSUS-031): LLM summarizers
+	// intermittently answer the "No content was provided to compress" fallback
+	// even when non-empty staged content was delivered in the same turn. That
+	// reply must NEVER be stored as summary_text: retry once, then fail the
+	// queue item loudly (pollAndProcess marks it failed) so the compressed
+	// record cannot ship with a useless summary.
+	if IsDegenerateSummary(summary) {
+		slog.Warn("compression: degenerate summarizer reply, retrying once",
+			"event_id", item.EventID,
+			"model", summaryModel,
+			"reply_len", len(summary),
+		)
+		summary, err = w.summarizer.Summarize(ctx, systemPrompt, sourceContent, summaryModel)
+		if err != nil {
+			return fmt.Errorf("summarize (retry after degenerate reply): %w", err)
+		}
+		if IsDegenerateSummary(summary) {
+			return fmt.Errorf("summarizer replied with the degenerate no-content fallback for non-empty event %d (model %s); refusing to store it as summary_text",
+				item.EventID, summaryModel)
+		}
 	}
 	w.recordSummarizationBilling(ctx, me.SessionID, summaryModel, len(sourceContent), len(summary))
 
