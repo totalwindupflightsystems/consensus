@@ -18,6 +18,7 @@ package compression
 
 import (
 	"fmt"
+	"strings"
 )
 
 // ============================================================================
@@ -223,4 +224,41 @@ func CosineThresholdForTier(tier DisplayTier) float64 {
 	default:
 		return 0.85
 	}
+}
+
+// ============================================================================
+// Degenerate Summarizer Replies (SCN-CONSENSUS-031)
+// ============================================================================
+
+// degenerateSummaryPhrases are lower-cased fragments of the known "no content"
+// fallback replies LLM summarizers emit when they believe no input was
+// supplied. Observed live 2026-12-06 (s9 run 3, evidence
+// scn-006-20261206T201218Z): the summarizer answered "No content was provided
+// to compress. Please supply the text you'd like distilled into an abstract."
+// against non-empty staged content.
+var degenerateSummaryPhrases = []string{
+	"no content was provided",
+	"no text was provided",
+	"no input text",
+	"no content to compress",
+	"nothing to compress",
+	"please supply the text",
+	"please provide the text",
+}
+
+// IsDegenerateSummary reports whether a summarizer reply is the degenerate
+// "no content" fallback rather than a genuine summary of the staged content.
+// Empty/whitespace replies return false — the caller is responsible for
+// rejecting those (they never reach the store as a write).
+func IsDegenerateSummary(summary string) bool {
+	s := strings.ToLower(strings.TrimSpace(summary))
+	if s == "" {
+		return false
+	}
+	for _, phrase := range degenerateSummaryPhrases {
+		if strings.Contains(s, phrase) {
+			return true
+		}
+	}
+	return false
 }
