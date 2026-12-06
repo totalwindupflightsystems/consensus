@@ -93,10 +93,14 @@ func auditHasParseFailure(t *testing.T, th *testHarness, sessionID string) bool 
 	return false
 }
 
-// TestSCN030_ParseFailuresDoNotTripBreaker_RunAgentIteration: five consecutive
+// TestSCN030_ParseFailuresDoNotTripBreaker_RunAgentIteration: consecutive
 // provider-shape parse failures on the task-claim path (handleLLMError) must
-// leave the breaker counter untouched, the session unpaused, and must keep the
-// failure observable in the audit log.
+// leave the consecutive-ERRORS breaker counter untouched and the session
+// unpaused, and must keep the failure observable in the audit log.
+// SCN-CONSENSUS-032 bounds the retry: only the iterations BELOW the
+// provider-shape threshold stay 'pending'; at the threshold the task is
+// driven terminal 'failed' (covered by scn032_shape_escalation_test.go) —
+// this test asserts the below-threshold behavior only.
 func TestSCN030_ParseFailuresDoNotTripBreaker_RunAgentIteration(t *testing.T) {
 	th, err := newTestHarness(failingMockLLM(shapeParseError("I am prose, not JSON")))
 	if err != nil {
@@ -118,7 +122,7 @@ func TestSCN030_ParseFailuresDoNotTripBreaker_RunAgentIteration(t *testing.T) {
 		t.Fatalf("failed to insert in_progress task: %v", err)
 	}
 
-	for i := 1; i <= 5; i++ {
+	for i := 1; i < th.maxProviderShapeParseRetries(); i++ {
 		result, runErr := th.RunAgentIteration(context.Background(), sessionID)
 		if runErr != nil {
 			t.Fatalf("iteration %d: unexpected Go error: %v", i, runErr)
@@ -204,8 +208,12 @@ func (inactiveTx) IsActive() bool                                  { return fals
 
 // TestSCN030_ParseFailuresDoNotTripBreaker_PlanningPath: on the planning path
 // (handleLLMPlanningError) provider-shape parse failures must keep the session
-// in 'thinking' (retry) and leave the breaker untouched, while three genuine
-// failures trip the breaker and pause the session.
+// retrying (never 'paused', never counted toward the consecutive-errors
+// breaker), while three genuine failures trip the breaker and pause the
+// session. SCN-CONSENSUS-032 bounds the shape retry itself: past the
+// provider-shape threshold the session goes terminal 'failed' (covered by
+// scn032_shape_escalation_test.go) — never 'paused', so this test's assertions
+// hold across the whole loop.
 func TestSCN030_ParseFailuresDoNotTripBreaker_PlanningPath(t *testing.T) {
 	th, err := newTestHarness(newMockLLM(minimalOutput()))
 	if err != nil {

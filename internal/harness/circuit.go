@@ -25,6 +25,16 @@ const (
 	BreakerConsecutiveErrors BreakerType = "consecutive_errors"
 	BreakerIterations        BreakerType = "iterations"
 	BreakerBudget            BreakerType = "budget"
+	// BreakerProviderShape counts CONSECUTIVE provider-shape AgentOutput
+	// parse failures (SCN-CONSENSUS-032). SCN-030 exempted shape failures
+	// from BreakerConsecutiveErrors so transient noise cannot pause a
+	// session — but that exemption is unbounded on its own: a provider that
+	// persistently returns reasoning_content-shaped output (empty content,
+	// CoT only) re-queues the session forever and it never reaches a
+	// terminal state. This breaker bounds the retry: past the threshold the
+	// planning/executor error handlers drive the work unit TERMINAL
+	// ('failed' with the parse reason) instead of re-entering the loop.
+	BreakerProviderShape BreakerType = "provider_shape_parse"
 )
 
 // ============================================================================
@@ -156,6 +166,34 @@ func (h *Harness) resetConsecutiveErrors(ctx context.Context, sessionID string) 
 		WHERE session_id = $1 AND breaker_type = $2 AND current_count <> 0
 	`, sessionID, string(BreakerConsecutiveErrors)); err != nil {
 		slog.Warn("harness: failed to reset consecutive-errors counter", "session_id", sessionID, "error", err)
+	}
+}
+
+// maxProviderShapeParseRetries returns how many consecutive provider-shape
+// AgentOutput parse failures are tolerated before the bounded escalation
+// (SCN-CONSENSUS-032) drives the work unit terminal. It shares the
+// max_consecutive_errors config — the same "consecutive provider
+// misbehavior" budget — falling back to the spec default of 3.
+func (h *Harness) maxProviderShapeParseRetries() int {
+	if h.MaxConsecutiveErrors <= 0 {
+		return 3
+	}
+	return h.MaxConsecutiveErrors
+}
+
+// resetProviderShapeParse clears the provider-shape parse counter after a
+// successful planning commit (SCN-CONSENSUS-032): the escalation counts
+// CONSECUTIVE shape failures, so a good turn breaks the streak. No-op when no
+// row exists or the count is already 0.
+func (h *Harness) resetProviderShapeParse(ctx context.Context, sessionID string) {
+	if h.db == nil {
+		return
+	}
+	if err := h.db.Exec(ctx, `
+		UPDATE agent_circuit_breakers SET current_count = 0
+		WHERE session_id = $1 AND breaker_type = $2 AND current_count <> 0
+	`, sessionID, string(BreakerProviderShape)); err != nil {
+		slog.Warn("harness: failed to reset provider-shape parse counter", "session_id", sessionID, "error", err)
 	}
 }
 
