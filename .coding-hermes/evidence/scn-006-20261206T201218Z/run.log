@@ -1,0 +1,24 @@
+server up on :18462 (pid 5780)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s9_compaction
+s9: embeddings stub up on :42543 (chat proxied live to https://api.commandcode.ai/provider/v1)
+s9: server rebooted behind the stub; compression worker enabled
+s9: seeded compression_queue id=1 event=2 (summarizer model=z-ai/glm-5.3-flashx)
+{"scenario":"s9_compaction","status":"pass","detail":"tokens_used_in=3222 > context_budget=64 (budget crossed, session survived: idle, work file verified); compaction ran live: queue item 1 completed, memory event 2 has non-empty summary_text + display_modes=compressed (summarizer model z-ai/glm-5.3-flashx via https://api.commandcode.ai/provider/v1; embeddings via the local stand-in); session still idle"}
+s9: shared server restored on the original provider (pid 12710)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions (not selected)
+--- s15_task_completion (not selected)
+=== summary ===
+s9_compaction=PASS
+scenarios run: 1
+failures: 0
+state kept: /mnt/ssd/tmp/consensus-scn.rLZCsg
+EXIT=0

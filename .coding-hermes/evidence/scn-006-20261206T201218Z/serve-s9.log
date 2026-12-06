@@ -1,0 +1,41 @@
+time=2026-12-06T15:10:13.509-05:00 level=WARN msg="consensus: CONSENSUS_API_KEY was used as the LLM key because it set llm.api_key (ladder rank 1) — DEEPSEEK_API_KEY is also exported but rank 1 overwrites it, so every LLM call will 401; unset CONSENSUS_API_KEY (it is the HTTP auth key, a Bearer cs_ak_... secret) and keep only the provider key"
+consensus: first_admin_key created=false key_prefix=cs_ak_38 id=f317fcc4-e80b-48d6-bcd9-074869e93438 created_at=2026-12-06T20:10:10Z
+time=2026-12-06T15:10:13.653-05:00 level=INFO msg="llm key probe ok (...EBj6)" provider=openai base_url=http://127.0.0.1:42543/v1
+time=2026-12-06T15:10:13.653-05:00 level=INFO msg="tool_executor: started" poll_ms=500 timeout=30s
+time=2026-12-06T15:10:13.653-05:00 level=INFO msg="harness: heartbeat loop started" interval=5s
+time=2026-12-06T15:10:13.653-05:00 level=INFO msg="pprof: debug listener started (loopback only)" addr=127.0.0.1:18090 endpoints="/debug/pprof/, /debug/pprof/heap, /debug/pprof/goroutine?debug=2"
+time=2026-12-06T15:10:13.653-05:00 level=INFO msg="compression: worker started" interval=2s batch_size=5 threshold=0.85
+time=2026-12-06T15:10:13.653-05:00 level=INFO msg="consensus: compression worker enabled" model=text-embedding-3-small interval=2s threshold=0.85
+time=2026-12-06T15:10:13.653-05:00 level=INFO msg="webhook: starting event routing loop" interval=5s
+time=2026-12-06T15:10:13.661-05:00 level=INFO msg="consensus: HITL manager started" expiry_interval=5m
+time=2026-12-06T15:10:13.662-05:00 level=INFO msg="events: SQLite poller started" interval=1s
+time=2026-12-06T15:10:13.662-05:00 level=INFO msg="consensus: SQLite event polling started"
+time=2026-12-06T15:10:13.662-05:00 level=INFO msg="consensus: opencode shim enabled"
+time=2026-12-06T15:10:13.662-05:00 level=INFO msg="consensus: H3 shim enabled"
+time=2026-12-06T15:10:13.662-05:00 level=INFO msg="consensus: starting" addr=127.0.0.1:18462 backend=sqlite
+time=2026-12-06T15:10:13.662-05:00 level=INFO msg="api: starting" addr=127.0.0.1:18462
+time=2026-12-06T15:10:14.568-05:00 level=INFO msg="harness: found active session" session_id=6ecfe279-145c-4a1e-ac8a-1817800a2b43
+time=2026-12-06T15:10:14.568-05:00 level=INFO msg="planning: starting interactive session" session_id=6ecfe279-145c-4a1e-ac8a-1817800a2b43 max_turns=10 timeout=3m0s
+time=2026-12-06T15:10:14.571-05:00 level=INFO msg="llm: calling provider" url=http://127.0.0.1:42543/v1/chat/completions model=z-ai/glm-5.3-flashx messages=3
+time=2026-12-06T15:10:21.003-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=6432 prompt_tokens=1558 completion_tokens=1053 cached_tokens=0 reasoning_promoted=false
+time=2026-12-06T15:10:21.004-05:00 level=INFO msg="planning: tool call requested" turn=1 tools=1
+time=2026-12-06T15:10:21.005-05:00 level=INFO msg="planning: tool requests handed off" session_id=6ecfe279-145c-4a1e-ac8a-1817800a2b43 turn=1 iteration=2 planning_max_turns=10 tools=1
+time=2026-12-06T15:10:21.051-05:00 level=INFO msg="tool_executor: tools complete, session queued for continuation turn" session_id=6ecfe279-145c-4a1e-ac8a-1817800a2b43
+time=2026-12-06T15:10:21.051-05:00 level=INFO msg="harness: found active session" session_id=6ecfe279-145c-4a1e-ac8a-1817800a2b43
+time=2026-12-06T15:10:21.051-05:00 level=INFO msg="planning: starting interactive session" session_id=6ecfe279-145c-4a1e-ac8a-1817800a2b43 max_turns=10 timeout=3m0s
+time=2026-12-06T15:10:21.052-05:00 level=INFO msg="llm: calling provider" url=http://127.0.0.1:42543/v1/chat/completions model=z-ai/glm-5.3-flashx messages=5
+time=2026-12-06T15:10:29.249-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=8196 prompt_tokens=1664 completion_tokens=1199 cached_tokens=0 reasoning_promoted=false
+time=2026-12-06T15:10:29.250-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T15:10:31.654-05:00 level=INFO msg="compression: processing batch" count=1
+time=2026-12-06T15:10:31.654-05:00 level=INFO msg="compression: processing event" queue_id=1 event_id=2 tier=1
+time=2026-12-06T15:10:34.904-05:00 level=INFO msg="compression: validation result" event_id=2 cosine_score=0.9937189360045019 threshold=0.85 tier=abstract
+time=2026-12-06T15:10:34.906-05:00 level=INFO msg="compression: accepted" event_id=2 queue_id=1 tier=abstract
+time=2026-12-06T15:10:35.785-05:00 level=INFO msg="harness: claim reaper stopped"
+time=2026-12-06T15:10:35.785-05:00 level=INFO msg="harness: heartbeat loop stopped"
+time=2026-12-06T15:10:35.785-05:00 level=INFO msg="compression: worker stopped via context"
+time=2026-12-06T15:10:35.785-05:00 level=INFO msg="api: shutting down"
+time=2026-12-06T15:10:35.785-05:00 level=INFO msg="tool_executor: context cancelled"
+time=2026-12-06T15:10:35.785-05:00 level=INFO msg="webhook: routing loop stopped"
+time=2026-12-06T15:10:35.785-05:00 level=INFO msg="consensus: shutting down"
+time=2026-12-06T15:10:35.785-05:00 level=INFO msg="tool_executor: stopping, draining in-flight..."
+time=2026-12-06T15:10:35.786-05:00 level=INFO msg="tool_executor: stopped" processed=1
