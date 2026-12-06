@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # soak-s9.sh — S9 soak runner for Consensus (SCN-CONSENSUS-012).
 #
-# Boots a throwaway server (fresh SQLite DB, spare port, real provider), runs the
-# row's GATE ARM (scripts/e2e/harness-scenarios.sh --scenarios s4_conversation_loop
-# on the same port), then drives SOAK_SESSIONS concurrent sessions for
-# SOAK_SECONDS and grades the row's own PASS conditions:
+# Boots ONE long-lived server (fresh SQLite DB, spare port, real provider),
+# runs the row's GATE ARM (scripts/e2e/harness-scenarios.sh --scenarios
+# s4_conversation_loop) against THAT live serve in ATTACH mode, then drives
+# SOAK_SESSIONS concurrent sessions on it for SOAK_SECONDS and grades the
+# row's own PASS conditions:
 #
 #   - every session's final status is `idle`/`completed`, or a terminal `failed`
 #     that carries a recorded reason — never `tool_exec`, never `paused`;
@@ -21,12 +22,16 @@
 #   HARNESS_PROVIDER_KEY / HARNESS_PROVIDER_BASE_URL / HARNESS_MODEL
 #                  forwarded to the server exactly as harness-scenarios.sh does;
 #                  falls back to DEEPSEEK_API_KEY from ~/.hermes/.env
-#   SOAK_KEEP=1    keep the throwaway state dir after the run
+#   SOAK_KEEP=1    keep the state dir (incl. the full serve.log) after the run
 #
-# The gate arm is run by the harness itself, which boots ITS OWN throwaway server
-# on $PORT (that is the harness contract — the "same serve" of the row is the
-# same entrypoint/port/DB shape, not the same process); the soak then boots the
-# long-lived serve on $PORT. This interpretation is recorded in summary.txt.
+# SCN-CONSENSUS-012 "same serve": there is exactly ONE server process for the
+# whole window. The long-lived serve on $PORT boots FIRST; the gate arm then
+# runs through harness-scenarios.sh in ATTACH mode (HARNESS_ATTACH_BASE/KEY/
+# DB), driving that same process and database — the harness builds nothing
+# and boots nothing of its own — and the soak sessions run on it afterwards.
+# Both the gate arm and every soak session therefore live inside the single
+# serve.log window, so the 'claim bail' / 'database is locked' grep counts
+# cover the gate arm too. Recorded in summary.txt as the same-serve witness.
 
 set -u
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
@@ -63,39 +68,14 @@ if ! ( cd "$ROOT" && CGO_ENABLED=0 go build -o "$BIN" ./cmd/consensus ); then
   exit 1
 fi
 
-# ---------- provider key + gate arm ----------
+# ---------- provider key ----------
 DK=${HARNESS_PROVIDER_KEY:-}
 if [ -z "$DK" ]; then
   DK=$(grep -m1 -oP '^DEEPSEEK_API_KEY=\K.*' "$HOME/.hermes/.env" 2>/dev/null)
 fi
 [ -n "$DK" ] || { log "FAIL: no provider key (HARNESS_PROVIDER_KEY or DEEPSEEK_API_KEY)"; exit 1; }
 
-GATE_LOG="$EVIDENCE/gate-arm.log"
-log "gate arm: harness-scenarios.sh --scenarios s4_conversation_loop on port $PORT"
-( cd "$ROOT" && env PORT="$PORT" CONSENSUS_E2E_AUTO_APPROVE=1 \
-  HARNESS_PROVIDER_KEY="$DK" ${HARNESS_PROVIDER_BASE_URL:+HARNESS_PROVIDER_BASE_URL="$HARNESS_PROVIDER_BASE_URL"} \
-  ${HARNESS_MODEL:+HARNESS_MODEL="$HARNESS_MODEL"} \
-  bash scripts/e2e/harness-scenarios.sh --scenarios s4_conversation_loop --auto-approve ) \
-  >"$GATE_LOG" 2>&1
-GATE_RC=$?
-GATE_LINE=$(grep -m1 -E '"scenario":"s4(_conversation_loop)?"' "$GATE_LOG" || true)
-log "gate arm rc=$GATE_RC line=${GATE_LINE:-<none>}"
-if [ "$GATE_RC" -ne 0 ] || [ -z "$GATE_LINE" ]; then
-  {
-    printf 'S9 SOAK — GATE ARM FAILED\n'
-    printf 'gate_rc=%s\ngate_line=%s\n' "$GATE_RC" "${GATE_LINE:-<none>}"
-    printf 'gate_log=%s\n' "$GATE_LOG"
-  } >"$EVIDENCE/summary.txt"
-  log "FAIL: gate arm did not pass with a scenario line"
-  exit 1
-fi
-if printf '%s' "$GATE_LINE" | grep -q '"status":"fail"'; then
-  printf 'S9 SOAK — GATE ARM GRADED FAIL\ngate_line=%s\n' "$GATE_LINE" >"$EVIDENCE/summary.txt"
-  log "FAIL: gate arm scenario line is fail"
-  exit 1
-fi
-
-# ---------- boot the soak serve ----------
+# ---------- boot the long-lived serve FIRST (SCN-CONSENSUS-012 same serve) ----------
 if [ -n "${HARNESS_PROVIDER_BASE_URL:-}" ]; then export CONSENSUS_LLM_BASE_URL="$HARNESS_PROVIDER_BASE_URL"; fi
 if [ -n "${HARNESS_MODEL:-${CONSENSUS_MODEL:-}}" ]; then export CONSENSUS_LLM_MODEL="${HARNESS_MODEL:-$CONSENSUS_MODEL}"; fi
 unset OPENROUTER_API_KEY
@@ -119,6 +99,34 @@ log "soak server up on :$PORT (pid $SRV_PID)"
 # unattended approval path: seed the registry BEFORE any session exists (SCN-024)
 if ! sqlite3 "$DB" "UPDATE tools_registry SET requires_approval = 0 WHERE enabled = 1;" 2>/dev/null; then
   log "note: auto-approve seed skipped (no tools_registry rows yet); server may seed at boot"
+fi
+
+# ---------- gate arm on the SAME serve (harness-scenarios.sh ATTACH mode) ----------
+GATE_LOG="$EVIDENCE/gate-arm.log"
+log "gate arm: harness-scenarios.sh --scenarios s4_conversation_loop attached to http://127.0.0.1:$PORT"
+( cd "$ROOT" && env \
+  HARNESS_ATTACH_BASE="http://127.0.0.1:$PORT" HARNESS_ATTACH_KEY="$API" HARNESS_ATTACH_DB="$DB" \
+  CONSENSUS_E2E_AUTO_APPROVE=1 HARNESS_PROVIDER_KEY="$DK" \
+  ${HARNESS_PROVIDER_BASE_URL:+HARNESS_PROVIDER_BASE_URL="$HARNESS_PROVIDER_BASE_URL"} \
+  ${HARNESS_MODEL:+HARNESS_MODEL="$HARNESS_MODEL"} \
+  bash scripts/e2e/harness-scenarios.sh --scenarios s4_conversation_loop --auto-approve ) \
+  >"$GATE_LOG" 2>&1
+GATE_RC=$?
+GATE_LINE=$(grep -m1 -E '"scenario":"s4(_conversation_loop)?"' "$GATE_LOG" || true)
+log "gate arm rc=$GATE_RC line=${GATE_LINE:-<none>}"
+if [ "$GATE_RC" -ne 0 ] || [ -z "$GATE_LINE" ]; then
+  {
+    printf 'S9 SOAK — GATE ARM FAILED\n'
+    printf 'gate_rc=%s\ngate_line=%s\n' "$GATE_RC" "${GATE_LINE:-<none>}"
+    printf 'gate_log=%s\n' "$GATE_LOG"
+  } >"$EVIDENCE/summary.txt"
+  log "FAIL: gate arm did not pass with a scenario line"
+  exit 1
+fi
+if printf '%s' "$GATE_LINE" | grep -q '"status":"fail"'; then
+  printf 'S9 SOAK — GATE ARM GRADED FAIL\ngate_line=%s\n' "$GATE_LINE" >"$EVIDENCE/summary.txt"
+  log "FAIL: gate arm scenario line is fail"
+  exit 1
 fi
 
 status_of() { sqlite3 "$DB" "SELECT status FROM sessions WHERE id='$1';" 2>/dev/null; }
@@ -205,7 +213,8 @@ SQLITE_BUSY=$(grep -c 'database is locked' "$LOG" 2>/dev/null || true); SQLITE_B
   printf 'window_start=%s\nwindow_end=%s\nsoak_seconds=%s\nsessions=%s\nport=%s\n' \
     "$WINDOW_START" "$WINDOW_END" "$SOAK_SECONDS" "$SOAK_SESSIONS" "$PORT"
   printf 'gate_arm_rc=%s\ngate_arm_line=%s\n' "$GATE_RC" "$GATE_LINE"
-  printf 'gate_arm_note=harness-scenarios.sh boots its own throwaway serve on the same port by contract; the soak serve then owns :%s for the window\n' "$PORT"
+  printf 'same_serve_witness=ONE live server process pid=%s on port %s against db=%s; the gate arm (s4_conversation_loop) and all %s soak sessions ran on this same server process and database (harness ATTACH mode, no second serve booted); the gate arm ran inside this same serve.log window, so claim_bail_count and database_locked_count cover the gate arm as well as the soak sessions\n' \
+    "$SRV_PID" "$PORT" "$DB" "$SOAK_SESSIONS"
   printf 'claim_bail_count=%s\ndatabase_locked_count=%s\n' "$CLAIM_BAIL" "$SQLITE_BUSY"
   printf 'sessions_final=\n'
   for f in "${FINAL[@]}"; do printf '  %s\n' "$f"; done

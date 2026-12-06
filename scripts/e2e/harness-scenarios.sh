@@ -25,6 +25,17 @@
 #         CONSENSUS_E2E_AUTO_APPROVE=1 (same as --auto-approve), PORT (default
 #         18460). When the fallback file is used, DEEPSEEK_API_KEY supplies the
 #         provider key.
+#         HARNESS_ATTACH_BASE + HARNESS_ATTACH_KEY + HARNESS_ATTACH_DB (all
+#         three, or none) — ATTACH mode: drive a CALLER-OWNED live server
+#         instead of building/booting one. Every request goes to
+#         HARNESS_ATTACH_BASE with HARNESS_ATTACH_KEY as the bearer, session
+#         state is read/written in the SQLite DB at HARNESS_ATTACH_DB, no
+#         binary is built, and no server is ever started or killed (SRV_PID
+#         stays empty; the caller owns the process). ws_dir() resolves session
+#         workspaces under the INHERITED TMPDIR, which must be the attached
+#         server's tmpdir for the file-existence proofs to see its writes.
+#         Scenarios that kill/restart the shared server (s8, s9) refuse to run
+#         in ATTACH mode.
 #         CONSENSUS_E2E_LEG_TIMEOUT — per-leg wait budget in seconds (SCN-
 #         CONSENSUS-025), default 180; tunes the s1–s5 per-leg waits without
 #         editing the script. s8 keeps its own longer recovery budget.
@@ -68,6 +79,24 @@ fi
 
 log()  { printf '%s\n' "$*" >&2; }
 emit() { printf '{"scenario":"%s","status":"%s","detail":%s}\n' "$1" "$2" "$(jq -Rn --arg d "$3" '$d')"; }
+
+# ---------- ATTACH mode (SCN-CONSENSUS-012 "same serve") ----------
+# All three HARNESS_ATTACH_* vars set -> attach to a caller-owned live server
+# instead of building and booting one. Any subset of the three is a bad
+# invocation (a silent partial attach would grade a different DB than the one
+# the requests hit). With none of them set, everything below behaves exactly
+# as it did before ATTACH mode existed.
+ATTACH=0
+ATTACH_BASE="${HARNESS_ATTACH_BASE:-}"
+ATTACH_KEY="${HARNESS_ATTACH_KEY:-}"
+ATTACH_DB="${HARNESS_ATTACH_DB:-}"
+if [ -n "$ATTACH_BASE" ] || [ -n "$ATTACH_KEY" ] || [ -n "$ATTACH_DB" ]; then
+  if [ -z "$ATTACH_BASE" ] || [ -z "$ATTACH_KEY" ] || [ -z "$ATTACH_DB" ]; then
+    log "error: ATTACH mode needs ALL of HARNESS_ATTACH_BASE, HARNESS_ATTACH_KEY, HARNESS_ATTACH_DB"
+    exit 2
+  fi
+  ATTACH=1
+fi
 
 # ---------- scenario registry + selector (validated before anything boots) ----------
 ALL="s1_write_file s2_read_file s3_bash s4_conversation_loop s5_containment s6_approve_resume s8_restart_durability s9_compaction s10_mcp_tool_call s13_concurrent_sessions s15_task_completion"
@@ -125,9 +154,19 @@ if [ "$DRY_RUN" -eq 1 ]; then
   exit 0
 fi
 
-STATE=$(mktemp -d "${TMPDIR:-/tmp}/consensus-scn.XXXXXX") || exit 1
-export TMPDIR="$STATE/tmp"; mkdir -p "$TMPDIR"
-LOG="$STATE/serve.log"
+if [ "$ATTACH" -eq 1 ]; then
+  # Caller owns the server AND its tmpdir: the attached server writes session
+  # workspaces under ITS TMPDIR (inherited here), so ws_dir() must keep
+  # resolving against it — re-pointing TMPDIR at a fresh harness state dir
+  # would leave every file-existence proof looking at an empty directory.
+  TMPDIR="${TMPDIR:-/tmp}"
+  STATE=$(mktemp -d "$TMPDIR/consensus-scn-attach.XXXXXX") || exit 1
+  LOG="$STATE/attach.log" # scratch for the runner; no server writes to it
+else
+  STATE=$(mktemp -d "${TMPDIR:-/tmp}/consensus-scn.XXXXXX") || exit 1
+  export TMPDIR="$STATE/tmp"; mkdir -p "$TMPDIR"
+  LOG="$STATE/serve.log"
+fi
 SRV_PID=""
 S9_STUB_PID=""
 RESULTS=()
@@ -143,13 +182,27 @@ cleanup() {
 trap cleanup EXIT
 
 # ---------- build ----------
-BIN="$STATE/consensus"
-if ! ( cd "$ROOT" && CGO_ENABLED=0 go build -o "$BIN" ./cmd/consensus ); then
-  emit build fail "go build failed"
-  exit 1
+BIN=""
+if [ "$ATTACH" -eq 0 ]; then
+  BIN="$STATE/consensus"
+  if ! ( cd "$ROOT" && CGO_ENABLED=0 go build -o "$BIN" ./cmd/consensus ); then
+    emit build fail "go build failed"
+    exit 1
+  fi
 fi
 
-# ---------- boot ----------
+# ---------- boot (or attach to a caller-owned serve) ----------
+if [ "$ATTACH" -eq 1 ]; then
+  # The caller's server is already live: adopt its base URL, bearer key and
+  # SQLite DB for every request and every sqlite3 proof below. No binary is
+  # built, no process is started, SRV_PID stays empty and cleanup never kills
+  # anything the caller owns.
+  DK="$ATTACH_KEY"
+  API="$ATTACH_KEY"
+  DB="$ATTACH_DB"
+  BASE="$ATTACH_BASE"
+  log "attach mode: caller-owned serve at $BASE (db=$DB)"
+else
 DK=${HARNESS_PROVIDER_KEY:-}
 if [ -z "$DK" ]; then
   DK=$(grep -m1 -oP '^DEEPSEEK_API_KEY=\K.*' "$HOME/.hermes/.env" 2>/dev/null)
@@ -178,6 +231,8 @@ done
 log "server up on :$PORT (pid $SRV_PID)"
 
 DB="$STATE/db.sqlite"
+BASE="http://127.0.0.1:$PORT"
+fi
 H="Authorization: Bearer $API"
 
 # ---------- unattended approval path (SCN-CONSENSUS-024) ----------
@@ -196,12 +251,12 @@ fi
 
 # ---------- helpers ----------
 new_session() { # $1=goal -> echoes session id
-  curl -s -X POST "http://127.0.0.1:$PORT/api/v1/sessions" -H "$H" \
+  curl -s -X POST "$BASE/api/v1/sessions" -H "$H" \
     -H 'Content-Type: application/json' -d "$(jq -cn --arg g "$1" '{agent_name:"scenario",goal:$g}')" \
     | jq -r '.id // empty'
 }
 say() { # $1=sid $2=content
-  curl -s -X POST "http://127.0.0.1:$PORT/api/v1/sessions/$1/message" -H "$H" \
+  curl -s -X POST "$BASE/api/v1/sessions/$1/message" -H "$H" \
     -H 'Content-Type: application/json' \
     -d "$(jq -cn --arg c "$2" '{content:$c,type:"user_instruction"}')" >/dev/null
 }
@@ -440,14 +495,14 @@ s6_approve_resume() {
 
   # Leg 2: a pending approvals row must exist for the session, targeting write.
   local appr pending aid
-  appr=$(curl -s "http://127.0.0.1:$PORT/api/v1/sessions/$sid/approvals" -H "$H")
+  appr=$(curl -s "${BASE}/api/v1/sessions/$sid/approvals" -H "$H")
   pending=$(printf '%s' "$appr" | jq '[.[] | select(.status == "pending" and .target_tool == "write")] | length' 2>/dev/null)
   [ "${pending:-0}" -ge 1 ] || { emit s6_approve_resume fail "no pending approval row for write, sid=$sid: $appr"; return 1; }
   aid=$(printf '%s' "$appr" | jq -r '[.[] | select(.status == "pending" and .target_tool == "write")][0].id')
 
   # Leg 3: the human decision — POST the review with the admin bootstrap key.
   local reviewed
-  reviewed=$(curl -s -X POST "http://127.0.0.1:$PORT/api/v1/approvals/$aid/review" -H "$H" \
+  reviewed=$(curl -s -X POST "${BASE}/api/v1/approvals/$aid/review" -H "$H" \
     -H 'Content-Type: application/json' -d '{"decision":"approved"}')
   [ "$(printf '%s' "$reviewed" | jq -r '.status // empty')" = "approved" ] \
     || { emit s6_approve_resume fail "review POST did not approve $aid: $reviewed"; return 1; }
@@ -499,6 +554,12 @@ s8_restart_durability() {
   # restarted server logs no key: the runner keeps using the key captured on
   # the first boot (same DB, same key).
   local sc="s8_restart_durability"
+  # ATTACH mode: the caller owns the server; killing and restarting it here
+  # would take down the live serve the whole window is graded on.
+  if [ "$ATTACH" -eq 1 ]; then
+    emit "$sc" fail "ATTACH mode: s8 kills+restarts the shared server and cannot run against a caller-owned serve"
+    return 1
+  fi
   local marker="SCN-S8-RESTART-OK"
   local sid; sid=$(new_session "Restart durability check") || { emit "$sc" fail "no session"; return 1; }
   say "$sid" "Use your bash tool to run: sleep 10 && echo -n $marker > s8.txt (then report DONE)."
@@ -588,11 +649,11 @@ s10_mcp_tool_call() {
 #!/usr/bin/env bash
 set -eu
 cd "\$(dirname "\$0")"
-curl -fsS -D s10-headers -o s10-init-response -H 'Content-Type: application/json' --data-binary @s10-init.json http://127.0.0.1:$PORT/mcp
+curl -fsS -D s10-headers -o s10-init-response -H 'Content-Type: application/json' --data-binary @s10-init.json ${BASE}/mcp
 jq -e '.result and (.error | not)' s10-init-response >/dev/null
 mcp_session=\$(awk 'BEGIN {IGNORECASE=1} tolower(\$1)=="mcp-session-id:" {gsub("\\r", "", \$2); print \$2}' s10-headers)
 [ -n "\$mcp_session" ]
-curl -fsS -H 'Content-Type: application/json' -H "Mcp-Session-Id: \$mcp_session" --data-binary @s10-call.json http://127.0.0.1:$PORT/mcp | jq -er '.result.content[0].text | fromjson | .goal'
+curl -fsS -H 'Content-Type: application/json' -H "Mcp-Session-Id: \$mcp_session" --data-binary @s10-call.json ${BASE}/mcp | jq -er '.result.content[0].text | fromjson | .goal'
 EOF
   say "$sid" "Use your bash tool to run bash s10-mcp.sh in your workspace. This calls the MCP get_session_status tool; report its output."
   st=""; count=0
@@ -833,7 +894,7 @@ YAML
   # the prompt constraints layer and stored per session — it never pauses or
   # fails the session), and THAT is the row's claim: the session crosses the
   # budget and still reaches a healthy terminal state.
-  sid=$(curl -s -X POST "http://127.0.0.1:$PORT/api/v1/sessions" -H "$H" \
+  sid=$(curl -s -X POST "${BASE}/api/v1/sessions" -H "$H" \
     -H 'Content-Type: application/json' \
     -d '{"agent_name":"scenario","goal":"Compaction budget check","context_budget":64}' \
     | jq -r '.id // empty')
@@ -909,6 +970,13 @@ YAML
 
 s9_compaction() {
   # S9 compaction live: survive context budget (SCN-CONSENSUS-006).
+  #
+  # ATTACH mode: the caller owns the server; s9 reboots it behind an
+  # embeddings stub and must not do that to a caller-owned serve.
+  if [ "${ATTACH:-0}" -eq 1 ]; then
+    emit s9_compaction fail "ATTACH mode: s9 reboots the shared server behind an embeddings stub and cannot run against a caller-owned serve"
+    return 1
+  fi
   #
   # What is proven live:
   #   1. A session created with a deliberately small context_budget (64
