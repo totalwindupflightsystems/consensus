@@ -1,0 +1,23 @@
+server up on :18462 (pid 4151334)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s9_compaction
+s9: embeddings stub up on :53445 (chat proxied live to https://api.commandcode.ai/provider/v1)
+s9: server rebooted behind the stub; compression worker enabled
+{"scenario":"s9_compaction","status":"fail","detail":"paused: no pending approval row — consecutive-error circuit breaker (or other non-approval pause), sid=b6d30cb0-5a13-47d5-b376-8ad755fa2451; no error text recorded (no audit_logs.error_message, no is_error=1 tool_results)"}
+s9: shared server restored on the original provider (pid 4153166)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions (not selected)
+--- s15_task_completion (not selected)
+=== summary ===
+s9_compaction=FAIL
+scenarios run: 1
+failures: 1
+state kept: /mnt/ssd/tmp/consensus-scn.dKsg6l
+EXIT=1
