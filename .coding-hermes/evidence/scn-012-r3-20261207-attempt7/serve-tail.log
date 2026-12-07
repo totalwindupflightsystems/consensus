@@ -1,0 +1,400 @@
+time=2026-12-06T22:06:51.189-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:06:51.491-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:06:51.491-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=3852 prompt_tokens=11285 completion_tokens=281 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:06:51.491-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:06:51.495-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:06:51.495-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:06:51.495-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:06:51.497-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:06:53.792-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:06:53.792-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2603 prompt_tokens=8700 completion_tokens=208 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:06:53.792-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:06:53.797-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:06:53.797-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:06:53.797-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:06:53.800-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:06:55.031-05:00 level=WARN msg="llm: LAST-RESORT promotion of reasoning_content to primary output (content was empty)" model=z-ai/glm-5.3-flashx reasoning_len=66140 tool_calls=0
+time=2026-12-06T22:06:55.031-05:00 level=ERROR msg="planning: LLM call failed" turn=1 error="llm: promoted reasoning_content (last-resort) parse AgentOutput JSON: invalid character 'L' looking for beginning of value\nRaw content: Let me carefully analyze this situation.\n\nThe current user turn contains only a JSON blob in my format. It claims:\n1. The prior user turn genuinely began with 'Reply with exactly: ack[126]'\n2. My reply to it (the one that delivered ack[126]) actually discharged an older ack[125] debt instead, leaving ack[126] unanswered\n3. Therefore ack[126] debt is outstanding\n4. It delivers ack[126] as payload text\n\nLet me check my own transcript carefully:\n\nTurn H42 (roughly): \"Reply with exactly: ack[125]\" \xe2..."
+time=2026-12-06T22:06:55.031-05:00 level=ERROR msg="planning: LLM error" session_id=a1ad02ff-ecf3-4055-9625-24746f0e00f5 error="llm: promoted reasoning_content (last-resort) parse AgentOutput JSON: invalid character 'L' looking for beginning of value\nRaw content: Let me carefully analyze this situation.\n\nThe current user turn contains only a JSON blob in my format. It claims:\n1. The prior user turn genuinely began with 'Reply with exactly: ack[126]'\n2. My reply to it (the one that delivered ack[126]) actually discharged an older ack[125] debt instead, leaving ack[126] unanswered\n3. Therefore ack[126] debt is outstanding\n4. It delivers ack[126] as payload text\n\nLet me check my own transcript carefully:\n\nTurn H42 (roughly): \"Reply with exactly: ack[125]\" \xe2..."
+time=2026-12-06T22:06:55.032-05:00 level=WARN msg="planning: provider-shape AgentOutput parse failure — not counted toward the consecutive-error breaker" session_id=a1ad02ff-ecf3-4055-9625-24746f0e00f5 error="llm: promoted reasoning_content (last-resort) parse AgentOutput JSON: invalid character 'L' looking for beginning of value\nRaw content: Let me carefully analyze this situation.\n\nThe current user turn contains only a JSON blob in my format. It claims:\n1. The prior user turn genuinely began with 'Reply with exactly: ack[126]'\n2. My reply to it (the one that delivered ack[126]) actually discharged an older ack[125] debt instead, leaving ack[126] unanswered\n3. Therefore ack[126] debt is outstanding\n4. It delivers ack[126] as payload text\n\nLet me check my own transcript carefully:\n\nTurn H42 (roughly): \"Reply with exactly: ack[125]\" \xe2..."
+time=2026-12-06T22:06:55.229-05:00 level=INFO msg="harness: found active session" session_id=a1ad02ff-ecf3-4055-9625-24746f0e00f5
+time=2026-12-06T22:06:55.229-05:00 level=INFO msg="planning: starting interactive session" session_id=a1ad02ff-ecf3-4055-9625-24746f0e00f5 max_turns=10 timeout=3m0s
+time=2026-12-06T22:06:55.233-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:06:56.730-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:06:56.730-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2930 prompt_tokens=8700 completion_tokens=148 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:06:56.730-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:06:56.734-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:06:56.734-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:06:56.734-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:06:56.737-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:06:57.386-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:06:57.386-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=5889 prompt_tokens=11210 completion_tokens=153 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:06:57.386-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:06:57.391-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:06:57.391-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:06:57.391-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:06:57.393-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:00.369-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:00.369-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2975 prompt_tokens=11135 completion_tokens=159 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:00.369-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:00.373-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:00.373-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:00.373-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:00.375-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:02.562-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:02.562-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2187 prompt_tokens=11060 completion_tokens=153 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:02.562-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:02.566-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:02.566-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:02.566-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:02.569-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:02.694-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=518
+time=2026-12-06T22:07:02.694-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=5957 prompt_tokens=8590 completion_tokens=643 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:02.694-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:02.699-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:02.699-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:02.699-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:02.701-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:04.735-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:04.735-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2165 prompt_tokens=10985 completion_tokens=133 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:04.735-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:04.739-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:04.739-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:04.739-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:04.741-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:06.433-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=460
+time=2026-12-06T22:07:06.433-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=3732 prompt_tokens=8594 completion_tokens=352 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:06.433-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:06.434-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=2837
+time=2026-12-06T22:07:06.434-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=18806 prompt_tokens=28513 completion_tokens=2998 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:06.434-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:06.439-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=d6a68f22-c0a3-4ec3-af16-d9da6e4efbe3
+time=2026-12-06T22:07:06.439-05:00 level=INFO msg="harness: found active session" session_id=d6a68f22-c0a3-4ec3-af16-d9da6e4efbe3
+time=2026-12-06T22:07:06.439-05:00 level=INFO msg="planning: starting interactive session" session_id=d6a68f22-c0a3-4ec3-af16-d9da6e4efbe3 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:06.442-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:06.447-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:06.447-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:06.447-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:06.450-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:06.828-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=2346
+time=2026-12-06T22:07:06.828-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=11595 prompt_tokens=17875 completion_tokens=1804 cached_tokens=17856 reasoning_promoted=false
+time=2026-12-06T22:07:06.828-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:06.832-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=a1ad02ff-ecf3-4055-9625-24746f0e00f5
+time=2026-12-06T22:07:06.832-05:00 level=INFO msg="harness: found active session" session_id=a1ad02ff-ecf3-4055-9625-24746f0e00f5
+time=2026-12-06T22:07:06.832-05:00 level=INFO msg="planning: starting interactive session" session_id=a1ad02ff-ecf3-4055-9625-24746f0e00f5 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:06.834-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:08.146-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:08.146-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=3405 prompt_tokens=10910 completion_tokens=180 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:08.146-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:08.150-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:08.150-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:08.150-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:08.151-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:10.893-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:10.893-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=4443 prompt_tokens=8585 completion_tokens=228 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:10.893-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:10.896-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:10.896-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:10.896-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:10.898-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:12.966-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:12.966-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=4814 prompt_tokens=10835 completion_tokens=142 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:12.966-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:12.970-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:12.970-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:12.971-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:12.972-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:15.389-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:15.389-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2417 prompt_tokens=10760 completion_tokens=153 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:15.389-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:15.393-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:15.393-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:15.393-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:15.394-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:16.453-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:16.453-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=5555 prompt_tokens=8585 completion_tokens=408 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:16.453-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:16.457-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:16.458-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:16.458-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:16.459-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:18.754-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:18.754-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=3359 prompt_tokens=10685 completion_tokens=151 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:18.754-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:18.757-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:18.757-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:18.757-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:18.759-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:19.635-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=2623
+time=2026-12-06T22:07:19.635-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=48217 prompt_tokens=21211 completion_tokens=8172 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:19.635-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:19.639-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=3920da4c-7d55-4422-8d34-bcd55950e989
+time=2026-12-06T22:07:19.639-05:00 level=INFO msg="harness: found active session" session_id=3920da4c-7d55-4422-8d34-bcd55950e989
+time=2026-12-06T22:07:19.639-05:00 level=INFO msg="planning: starting interactive session" session_id=3920da4c-7d55-4422-8d34-bcd55950e989 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:19.641-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:19.975-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:19.975-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=3515 prompt_tokens=8585 completion_tokens=153 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:19.975-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:19.979-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:19.979-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:19.979-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:19.980-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:21.481-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:21.481-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2721 prompt_tokens=10610 completion_tokens=173 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:21.481-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:21.484-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:21.484-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:21.484-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:21.486-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:23.108-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:23.108-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=3128 prompt_tokens=8585 completion_tokens=202 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:23.108-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:23.112-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:23.112-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:23.112-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:23.115-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:23.868-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:23.868-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2381 prompt_tokens=10535 completion_tokens=153 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:23.868-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:23.872-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:23.872-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:23.872-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:23.874-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:25.056-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=2961
+time=2026-12-06T22:07:25.056-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=18614 prompt_tokens=28484 completion_tokens=1843 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:25.056-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:25.060-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=d6a68f22-c0a3-4ec3-af16-d9da6e4efbe3
+time=2026-12-06T22:07:25.060-05:00 level=INFO msg="harness: found active session" session_id=d6a68f22-c0a3-4ec3-af16-d9da6e4efbe3
+time=2026-12-06T22:07:25.060-05:00 level=INFO msg="planning: starting interactive session" session_id=d6a68f22-c0a3-4ec3-af16-d9da6e4efbe3 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:25.063-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:26.059-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:26.059-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2184 prompt_tokens=10460 completion_tokens=102 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:26.059-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:26.063-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:26.063-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:26.063-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:26.066-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:26.209-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:26.210-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=3094 prompt_tokens=8585 completion_tokens=145 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:26.210-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:26.213-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:26.213-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:26.213-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:26.215-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:29.193-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:29.193-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=3127 prompt_tokens=10385 completion_tokens=153 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:29.193-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:29.197-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:29.197-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:29.197-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:29.200-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:30.808-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:30.808-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=4593 prompt_tokens=8585 completion_tokens=344 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:30.808-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:30.813-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:30.813-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:30.813-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:30.815-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:31.454-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:31.454-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2254 prompt_tokens=10310 completion_tokens=152 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:31.454-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:31.458-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:31.458-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:31.458-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:31.460-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:33.203-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=2607
+time=2026-12-06T22:07:33.203-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=13562 prompt_tokens=21291 completion_tokens=2130 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:33.203-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:33.207-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=3920da4c-7d55-4422-8d34-bcd55950e989
+time=2026-12-06T22:07:33.207-05:00 level=INFO msg="harness: found active session" session_id=3920da4c-7d55-4422-8d34-bcd55950e989
+time=2026-12-06T22:07:33.207-05:00 level=INFO msg="planning: starting interactive session" session_id=3920da4c-7d55-4422-8d34-bcd55950e989 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:33.212-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:33.226-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:33.226-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2410 prompt_tokens=8585 completion_tokens=152 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:33.226-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:33.231-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:33.231-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:33.231-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:33.235-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:33.701-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:33.701-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2240 prompt_tokens=10235 completion_tokens=153 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:33.701-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:33.704-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:33.704-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:33.704-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:33.706-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:36.098-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:36.098-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2863 prompt_tokens=8585 completion_tokens=226 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:36.098-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:36.101-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:36.101-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:36.101-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:36.103-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:36.466-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:36.466-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2760 prompt_tokens=10160 completion_tokens=179 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:36.466-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:36.470-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:36.470-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:36.470-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:36.471-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:38.594-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:38.594-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2490 prompt_tokens=8585 completion_tokens=168 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:38.594-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:38.598-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:38.598-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:38.598-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:38.600-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:39.281-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:39.281-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2809 prompt_tokens=10085 completion_tokens=131 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:39.281-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:39.286-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:39.286-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:39.286-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:39.287-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:41.130-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:41.130-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=1842 prompt_tokens=10010 completion_tokens=132 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:41.130-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:41.133-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:41.133-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:41.133-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:41.135-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:41.746-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:41.746-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=3145 prompt_tokens=8585 completion_tokens=224 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:41.746-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:41.750-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:41.750-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:41.750-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:41.753-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:42.974-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:42.974-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=1838 prompt_tokens=9935 completion_tokens=102 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:42.974-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:42.978-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:42.978-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:42.978-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:42.979-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:44.021-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:44.021-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2268 prompt_tokens=8585 completion_tokens=189 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:44.021-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:44.025-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:44.025-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:44.025-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:44.028-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:45.554-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:45.554-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2575 prompt_tokens=9860 completion_tokens=172 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:45.554-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:45.558-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:45.559-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:45.559-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:45.561-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:45.987-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:45.987-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=1959 prompt_tokens=8585 completion_tokens=118 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:45.987-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:45.990-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:45.990-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:45.990-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:45.992-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:47.696-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:47.696-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2134 prompt_tokens=9785 completion_tokens=153 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:47.696-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:47.699-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:47.699-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:47.699-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:47.701-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:48.633-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:48.633-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2641 prompt_tokens=8585 completion_tokens=151 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:48.633-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:48.636-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:48.636-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:48.636-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:48.638-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:49.860-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:49.860-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2159 prompt_tokens=9710 completion_tokens=153 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:49.860-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:49.864-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:49.864-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:49.864-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:49.866-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:51.125-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:51.125-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2487 prompt_tokens=8585 completion_tokens=171 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:51.125-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:51.129-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:51.129-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:51.129-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:51.131-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:52.110-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:52.110-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2244 prompt_tokens=9635 completion_tokens=153 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:52.110-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:52.114-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:52.114-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:52.114-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:52.115-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:53.524-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:53.524-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2393 prompt_tokens=8585 completion_tokens=153 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:53.525-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:53.528-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:53.528-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:53.528-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:53.530-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:54.865-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:54.865-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2749 prompt_tokens=9560 completion_tokens=148 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:54.865-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:54.868-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:54.868-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:54.868-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:54.871-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:55.654-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:55.654-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2123 prompt_tokens=8585 completion_tokens=197 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:55.654-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:55.657-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:55.657-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:55.657-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:55.659-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:56.748-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:56.748-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=1877 prompt_tokens=9485 completion_tokens=153 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:56.748-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:56.752-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:56.752-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:56.752-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:56.754-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:57.576-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:07:57.576-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=1916 prompt_tokens=8585 completion_tokens=160 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:57.576-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:57.580-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:57.580-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:07:57.580-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:57.582-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:07:58.733-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:07:58.733-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=1979 prompt_tokens=9410 completion_tokens=156 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:07:58.733-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:07:58.737-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:58.737-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:07:58.737-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:07:58.739-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:08:00.567-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:08:00.567-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=1827 prompt_tokens=9335 completion_tokens=153 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:08:00.567-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:08:00.571-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:08:00.571-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:08:00.571-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:08:00.573-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:08:01.368-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:08:01.368-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=3785 prompt_tokens=8585 completion_tokens=263 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:08:01.368-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:08:01.372-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:08:01.372-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:08:01.372-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:08:01.374-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:08:02.778-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=409
+time=2026-12-06T22:08:02.778-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2204 prompt_tokens=9260 completion_tokens=145 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:08:02.778-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:08:02.781-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:08:02.781-05:00 level=INFO msg="harness: found active session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805
+time=2026-12-06T22:08:02.781-05:00 level=INFO msg="planning: starting interactive session" session_id=51aa1180-9aa5-4a0f-90b8-af0ebe7d2805 max_turns=10 timeout=3m0s
+time=2026-12-06T22:08:02.783-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
+time=2026-12-06T22:08:03.682-05:00 level=WARN msg="llm: provider replied in prose, not AgentOutput JSON — promoting content to message_to_user (one call, one reply)" model=z-ai/glm-5.3-flashx content_len=484
+time=2026-12-06T22:08:03.682-05:00 level=INFO msg="llm: response received" model=z-ai/glm-5.3-flashx elapsed_ms=2307 prompt_tokens=8585 completion_tokens=209 cached_tokens=1408 reasoning_promoted=false
+time=2026-12-06T22:08:03.682-05:00 level=INFO msg="planning: responding to user" turn=1
+time=2026-12-06T22:08:03.686-05:00 level=INFO msg="harness: message arrived while the turn was in flight — session requeued for a follow-up turn" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:08:03.686-05:00 level=INFO msg="harness: found active session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6
+time=2026-12-06T22:08:03.686-05:00 level=INFO msg="planning: starting interactive session" session_id=46b251e8-a0fc-40ec-b9c7-a0d48ee5c9e6 max_turns=10 timeout=3m0s
+time=2026-12-06T22:08:03.687-05:00 level=INFO msg="llm: calling provider" url=https://api.commandcode.ai/provider/v1/chat/completions model=z-ai/glm-5.3-flashx messages=62
