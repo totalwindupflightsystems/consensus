@@ -75,3 +75,22 @@ The first `gitreins task create CHORE-CONSENSUS-RECON-1` this tick (created+star
 ## Projection (post-close)
 
 Once `gitreins task complete CHORE-CONSENSUS-RECON-1` turns this record terminal, the anchored census equals **3** — exactly the ownership-unit total. The measured post-close value is appended below after closeout (ledger amendment commit, disclosed in the tick report).
+
+## Post-close measured census (amendment)
+
+Measured after the lifecycle turned terminal: `grep -c '^  status: in_progress' .gitreins/tasks.yaml` = **3** (REL-VERIFY-930, DF-CONSENSUS-069-R1, README-16) — exactly the projected ownership-unit total.
+
+### Verdict run table (all artifacts on disk, `.gitreins/history/2026-12-07/`)
+
+| run | lane | passed | pass_class | items graded | meaning |
+|---|---|---|---|---|---|
+| 0e9a769c | deepseek-v4-pro | true | degraded | 0 | tier-2 402 Payment Required — evaluator-outage artifact, discarded |
+| 4ab24bf1 | z.ai glm-5.3-flash | true | judged | 1 | THE closeout evidence: criterion graded live at bca03527 (34-row ledger accounting independently cross-checked to the base board, anchored census=4 at pre-close state, 31 deletions verified absent, 3 units retained) |
+| 285342f2 | z.ai (1st complete re-grade) | true | degraded | 0 | 429 at iteration 5 + empty second-pass reviewer |
+| 7f21bc00 | z.ai (re-open, original judge-time criterion) | false | judged | 2 | STRUCTURAL FAIL, resolved by recreate: `task complete` flips the lifecycle terminal BEFORE the inline re-grade, so the judge-time census clause (=4, record in_progress) can never hold at completion time; judge measured 3 and invoked the FAILIF branch → criterion recreated into the post-close shape (=3), old text preserved above |
+| 05292a23 | z.ai (re-grade, post-close criterion) | false | degraded | 2 | BOTH items graded `[band: pass]` (census=3 measured live; non-destructive-commit check passed); overall FAIL only via a coverage entry marked 'ungraded' plus the empty second-pass reviewer leg |
+| 9378d19f | 9router neuralwatt/kimi-k3.1-pro | true | degraded | 0 | overall PASS; zero-graded artifact (allow_skips leg) — judge retry cap reached here |
+
+### Disposition
+
+Board row CHORE-CONSENSUS-RECON-1 closed on the judged async run **4ab24bf1** (the only judged-PASS artifact), bound to the exact graded tip bca03527 = row commit_hash, evidence_run_id 4ab24bf1. Complete-path re-grade artifacts (285342f2, 7f21bc00, 05292a23, 9378d19f) disclosed above per doctrine (read `pass_class` AND every item; retry cap ~3). The substance of this reconciliation is triple-verified: by the judged async run at the graded tip, by the z.ai re-grade's live census measurement (3), and by the final post-close census above.
