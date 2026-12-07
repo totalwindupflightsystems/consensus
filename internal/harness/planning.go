@@ -204,9 +204,13 @@ func (h *Harness) RunInteractivePlanning(ctx context.Context, sessionID string, 
 	// "no such table: sessions".
 	// The WHERE status='thinking' clause prevents duplicate goroutines
 	// from processing the same session on concurrent heartbeat ticks.
-	if err := h.db.Exec(ctx,
-		`UPDATE sessions SET status = 'planning', heartbeat_at = CURRENT_TIMESTAMP WHERE id = $1 AND status = 'thinking'`,
-		sessionID); err != nil {
+	// INT-CI-017 residual (S9 soak attempt6): the bare UPDATE was the one
+	// planning-loop write with no busy retry — under write contention every
+	// hit logged "planning: atomic claim failed ... database is locked"
+	// before requeueing. A busy claim changed nothing (the exec never
+	// applied), so re-running the same guarded UPDATE is safe; the
+	// post-claim SELECT below still arbitrates lost races.
+	if err := h.claimSessionWithRetry(ctx, sessionID); err != nil {
 		slog.Error("planning: atomic claim failed", "session_id", sessionID, "error", err)
 		return nil, fmt.Errorf("planning: claim session: %w", err)
 	}
@@ -1050,8 +1054,24 @@ func (h *Harness) buildPlanningMessages(ic *IterationContext, buffer *StagingBuf
 const (
 	// sqliteBusyMaxRetries / sqliteBusyBackoffBase bound the shared
 	// retry-with-backoff seam for the planning loop's contended SQLite
-	// writes (user-message consumption, INT-CI-017 respond persist).
-	sqliteBusyMaxRetries  = 3
+	// writes (atomic claim, user-message consumption, INT-CI-017 respond
+	// persist).
+	//
+	// Each retry attempt's statement waits out the FULL busy_timeout (5s)
+	// before failing with SQLITE_BUSY, so the seam's contention protection
+	// is roughly (sqliteBusyMaxRetries+1) × busy_timeout. The S9 soak
+	// attempt6 (5 sessions, 3600s) showed waiter starvation windows of
+	// 15-25s: SQLite's busy queue gives a waiter no FIFO guarantee, and
+	// with five sessions continuously churning requeue→claim→respond
+	// writes a BEGIN that loses each grant can starve through several
+	// full busy_timeout budgets. The previous budget (3 retries ≈ 20s of
+	// protection) was exhausted twice, surfacing
+	// "respond: persist assistant message: planning: begin tx: ... database
+	// is locked (5)" and hard-failing sessions 1+3. 6 retries ≈ 35s of
+	// protection covers the observed windows with headroom while staying
+	// bounded well under the 180s planning-run timeout. This is production
+	// write-path retry budget, NOT a busy_timeout change.
+	sqliteBusyMaxRetries  = 6
 	sqliteBusyBackoffBase = 10 * time.Millisecond
 )
 
@@ -1065,6 +1085,41 @@ type sqliteCodeError interface {
 func isSQLiteBusyError(err error) bool {
 	var codeErr sqliteCodeError
 	return errors.As(err, &codeErr) && codeErr.Code()&0xff == 5
+}
+
+// claimSessionWithRetry is the atomic claim's bounded busy-retry seam
+// (INT-CI-017 residual): the claim runs as a pool write before the planning
+// transaction exists, so planningTx-based recovery cannot cover it. The
+// guarded UPDATE is re-run up to sqliteBusyMaxRetries times on busy-class
+// errors (SQLITE_BUSY / SQLITE_BUSY_SNAPSHOT); a busy attempt never applied,
+// so each retry is a clean re-attempt and the requeue/lost-race semantics
+// are unchanged. Non-busy errors and budget exhaustion return the last
+// error to the caller, which logs "planning: atomic claim failed" and
+// requeues as before.
+func (h *Harness) claimSessionWithRetry(ctx context.Context, sessionID string) error {
+	for attempt := 0; ; attempt++ {
+		err := h.db.Exec(ctx,
+			`UPDATE sessions SET status = 'planning', heartbeat_at = CURRENT_TIMESTAMP WHERE id = $1 AND status = 'thinking'`,
+			sessionID)
+		if err == nil {
+			return nil
+		}
+		if !isSQLiteBusyError(err) || attempt >= sqliteBusyMaxRetries {
+			return err
+		}
+		delay := sqliteBusyBackoffBase << attempt
+		slog.Debug("planning: retrying atomic claim after sqlite busy",
+			"session_id", sessionID, "attempt", attempt+1, "backoff", delay, "error", err)
+		timer := time.NewTimer(delay)
+		select {
+		case <-ctx.Done():
+			if !timer.Stop() {
+				<-timer.C
+			}
+			return ctx.Err()
+		case <-timer.C:
+		}
+	}
 }
 
 // markUserMessagesReadWithRetry is defense in depth for the write-intent
