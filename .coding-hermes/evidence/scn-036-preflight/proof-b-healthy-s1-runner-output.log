@@ -1,0 +1,24 @@
+# proof-b-healthy-s1 (fixed runner, HEAD 726987f6)
+# command: HARNESS_PROVIDER_KEY=stub-key-not-real HARNESS_PROVIDER_BASE_URL=http://127.0.0.1:46771/v1 HARNESS_MODEL=stub-model timeout 300 bash scripts/e2e/harness-scenarios.sh --scenarios s1 --auto-approve
+
+PROVIDER-HEALTH: OK status=200 body="{\"id\": \"chatcmpl-provider-health-stub\", \"object\": \"chat.completion\", \"model\": \"stub-model\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 1, \"completion_tokens\": 1, \"total_tokens\": 2}}" base_url=http://127.0.0.1:46771/v1 model=stub-model
+server up on :18460 (pid 1715092)
+auto-approve: seeded requires_approval=0 for every enabled registry tool
+--- s1_write_file
+{"scenario":"s1","status":"pass","detail":"wrote /mnt/ssd/tmp/consensus-scn.IB3fD7/tmp/consensus-workspaces/61dc213c-e2e7-4960-8128-2879eb142792/scn1.txt"}
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s9_compaction (not selected)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions (not selected)
+--- s15_task_completion (not selected)
+=== summary ===
+s1_write_file=PASS
+scenarios run: 1
+failures: 0
+
+runner_exit_code=0

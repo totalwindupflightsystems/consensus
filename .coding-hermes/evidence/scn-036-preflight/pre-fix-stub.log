@@ -1,0 +1,4 @@
+provider-health stub mode=fail402 listening on 127.0.0.1:45659
+REQ method=POST path=/v1/chat/completions authorization=Bearer <redacted> model=deepseek-v4-flash
+REQ method=POST path=/v1/chat/completions authorization=Bearer <redacted> model=deepseek-v4-flash
+REQ method=POST path=/v1/chat/completions authorization=Bearer <redacted> model=deepseek-v4-flash

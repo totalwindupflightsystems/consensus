@@ -1,0 +1,4 @@
+provider-health stub mode=ok listening on 127.0.0.1:46771
+REQ method=POST path=/v1/chat/completions authorization=Bearer <redacted> model=stub-model
+REQ method=POST path=/v1/chat/completions authorization=Bearer <redacted> model=stub-model
+REQ method=POST path=/v1/chat/completions authorization=Bearer <redacted> model=stub-model
