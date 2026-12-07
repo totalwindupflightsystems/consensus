@@ -1480,3 +1480,5 @@
 {"id":1470,"timestamp":"2026-12-07T09:05:52","event_type":"task_completed","task_id":"INT-CI-017","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"6e440f63\"}","tick_number":null}
 {"id":1471,"timestamp":"2026-12-07T09:19:12","event_type":"task_created","task_id":"SCN-CONSENSUS-033","actor":"foreman","detail":"{\"id\":\"SCN-CONSENSUS-033\",\"status\":\"pending\"}","tick_number":null}
 {"id":1472,"timestamp":"2026-12-07T09:19:13","event_type":"task_created","task_id":"SCN-CONSENSUS-034","actor":"foreman","detail":"{\"id\":\"SCN-CONSENSUS-034\",\"status\":\"pending\"}","tick_number":null}
+{"id":1473,"timestamp":"2026-12-07T09:31:31","event_type":"task_updated","task_id":"SCN-CONSENSUS-033","actor":"foreman","detail":"{\"status\":\"in_progress\"}","tick_number":null}
+{"id":1474,"timestamp":"2026-12-07T09:31:32","event_type":"task_updated","task_id":"SCN-CONSENSUS-034","actor":"foreman","detail":"{\"status\":\"in_progress\"}","tick_number":null}
