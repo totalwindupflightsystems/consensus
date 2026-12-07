@@ -229,7 +229,8 @@ func TestPostgresMigration042_ActivePointersDefault(t *testing.T) {
 		t.Fatalf("AutoMigrate failed: %v", err)
 	}
 
-	const sess = "sess-scn-034-pg"
+	// A valid UUID literal: sessions.id is a UUID column on Postgres.
+	const sess = "0197cd11-33aa-7334-9eee-000000000339"
 	defer func() {
 		_ = database.Exec(ctx, `DELETE FROM iteration_commits WHERE session_id = $1`, sess)
 		_ = database.Exec(ctx, `DELETE FROM sessions WHERE id = $1`, sess)
@@ -237,13 +238,22 @@ func TestPostgresMigration042_ActivePointersDefault(t *testing.T) {
 	_ = database.Exec(ctx, `DELETE FROM iteration_commits WHERE session_id = $1`, sess)
 	_ = database.Exec(ctx, `DELETE FROM sessions WHERE id = $1`, sess)
 
+	// model_id must satisfy fk_sessions_model -> model_registry(model_id).
 	if err := database.Exec(ctx,
-		`INSERT INTO sessions (id, agent_name, model_id, status) VALUES ($1, 't', 'm', 'idle')`, sess); err != nil {
+		`INSERT INTO model_registry (model_id, tier, max_context, cost_per_m_in, cost_per_m_out, enabled)
+		 VALUES ('sess-scn-034-m', 1, 8192, 0.0, 0.0, true)
+		 ON CONFLICT (model_id) DO NOTHING`); err != nil {
+		t.Fatalf("seed model_registry: %v", err)
+	}
+	if err := database.Exec(ctx,
+		`INSERT INTO sessions (id, agent_name, model_id, status) VALUES ($1, 't', 'sess-scn-034-m', 'idle')`, sess); err != nil {
 		t.Fatalf("seed session: %v", err)
 	}
-	// On PG the explicit-id INSERT mirrors the failing shape verbatim.
+	// On PG the explicit-id INSERT mirrors the failing shape (column list
+	// omitting active_pointers); values are dialect-bound: text[] literal
+	// for sql_executed on Postgres (the JSON form is 22P02 there).
 	if err := database.Exec(ctx,
-		`INSERT INTO iteration_commits (iteration_id, session_id, llm_response, sql_executed, rows_affected) VALUES (339, $1, '{"thought":"ok"}', '["SELECT 1"]', 1)`, sess); err != nil {
+		`INSERT INTO iteration_commits (iteration_id, session_id, llm_response, sql_executed, rows_affected) VALUES (339, $1, '{"thought":"ok"}', '{"SELECT 1"}', 1)`, sess); err != nil {
 		t.Fatalf("failing-shape INSERT must succeed after migration 042: %v", err)
 	}
 	rows, err := database.Query(ctx,
@@ -254,7 +264,9 @@ func TestPostgresMigration042_ActivePointersDefault(t *testing.T) {
 	if len(rows) != 1 {
 		t.Fatalf("iteration_commits rows = %d, want exactly 1", len(rows))
 	}
-	if got := toString(rows[0]["ap"]); got != "[]" {
-		t.Errorf("active_pointers = %q, want [] (migration 042 SET DEFAULT)", got)
+	// On Postgres an empty bigint[] renders as '{}' in ::text (the JSON
+	// '[]' spelling is SQLite's); this leg only runs with pgURL set.
+	if got := toString(rows[0]["ap"]); got != "{}" {
+		t.Errorf("active_pointers = %q, want {} (migration 042 SET DEFAULT)", got)
 	}
 }
