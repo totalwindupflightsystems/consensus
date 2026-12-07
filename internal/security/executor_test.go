@@ -173,6 +173,8 @@ func TestExecuteTier2_ValidParameterized(t *testing.T) {
 		wantParams int
 	}{
 		{"INSERT with params", "INSERT INTO memory_events (type, content, session_id) VALUES ($1, $2, $3)", 3},
+		{"INSERT OR IGNORE with params", "INSERT OR IGNORE INTO memory_events (label) VALUES ($1)", 1},
+		{"INSERT OR REPLACE with params", "INSERT OR REPLACE INTO memory_events (type, content) VALUES ($1, $2)", 2},
 		{"SELECT with param", "SELECT * FROM memory_events WHERE session_id = $1", 1},
 		{"UPDATE with params", "UPDATE tasks SET status = $1 WHERE id = $2", 2},
 		{"DELETE with param", "DELETE FROM tasks WHERE id = $1", 1},
@@ -203,6 +205,7 @@ func TestExecuteTier2_Blocked(t *testing.T) {
 		{"no params in SELECT", "SELECT * FROM memory_events"},
 		{"dangerous statement", "TRUNCATE TABLE memory_events"},
 		{"unauthorized table", "INSERT INTO pg_class VALUES (1)"},
+		{"unauthorized table, conflict clause", "INSERT OR IGNORE INTO pg_class VALUES ($1)"},
 		{"DDL without params", "CREATE TABLE foo (id INT)"},
 		{"empty statement", ""},
 	}

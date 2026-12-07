@@ -396,6 +396,12 @@ func TestExtractTableName(t *testing.T) {
 		{"INSERT INTO memory_events (content) VALUES ('x')", "memory_events"},
 		{"insert into memory_events (content) values ('x')", "memory_events"},
 		{"INSERT INTO \"memory_events\" (content) VALUES ('x')", "memory_events"},
+		// SQLite conflict-clause forms (SCN-CONSENSUS-033): INSERT OR <conflict> INTO
+		{"INSERT OR IGNORE INTO marker_abc123 (label) VALUES ('ack-32')", "marker_abc123"},
+		{"INSERT OR REPLACE INTO memory_events (content) VALUES ('x')", "memory_events"},
+		{"insert or abort into tasks (title) values ('t')", "tasks"},
+		{"INSERT OR FAIL INTO tasks (title) VALUES ('t')", "tasks"},
+		{"INSERT OR ROLLBACK INTO tasks (title) VALUES ('t')", "tasks"},
 		{"UPDATE sessions SET status = 'idle' WHERE id = 's1'", "sessions"},
 		{"DELETE FROM tasks WHERE id = 't1'", "tasks"},
 		{"SELECT * FROM memory_events", ""}, // SELECT should return empty (not a write)
@@ -406,6 +412,51 @@ func TestExtractTableName(t *testing.T) {
 		if result != tt.tableName {
 			t.Errorf("for %q: expected table %q, got %q", tt.stmt, tt.tableName, result)
 		}
+	}
+}
+
+// TestEnforcePolicy_InsertConflictClause verifies the SCN-CONSENSUS-033
+// regression: SQLite conflict-clause INSERTs (INSERT OR IGNORE/REPLACE/... INTO)
+// must classify to their target table so they pass the same TIER_3 whitelist
+// gate as plain INSERTs, while fail-closed blocking is preserved for
+// non-whitelisted tables.
+func TestEnforcePolicy_InsertConflictClause(t *testing.T) {
+	stmt := "INSERT OR IGNORE INTO marker_abc123 (label) VALUES ('ack-32')"
+
+	class := ClassifyStatement(stmt)
+	if class != DMLWrite {
+		t.Fatalf("expected DMLWrite for %q, got %s", stmt, class)
+	}
+
+	// Same whitelist treatment as plain INSERT: marker_<sid> is a dynamically
+	// registered memory-state table.
+	whitelist := NewTableWhitelist()
+	whitelist.DynamicTables["marker_abc123"] = true
+
+	result := EnforceExecutionPolicy(class, stmt, whitelist)
+	if !result.Allowed {
+		t.Errorf("INSERT OR IGNORE INTO whitelisted table should be allowed, got: %s", result.Reason)
+	}
+
+	// FAIL-CLOSED: conflict-clause form into an unauthorized table stays blocked.
+	stmtUnauthorized := "INSERT OR IGNORE INTO unauthorized_table (label) VALUES ('x')"
+	resultUnauthorized := EnforceExecutionPolicy(ClassifyStatement(stmtUnauthorized), stmtUnauthorized, whitelist)
+	if resultUnauthorized.Allowed {
+		t.Errorf("INSERT OR IGNORE INTO unauthorized_table must stay blocked")
+	}
+
+	// FAIL-CLOSED: unresolvable/unclassifiable INSERT forms still cannot bypass.
+	stmtGarbled := "INSERT OOPS INTO marker_abc123 (label) VALUES ('ack-32')"
+	resultGarbled := EnforceExecutionPolicy(ClassifyStatement(stmtGarbled), stmtGarbled, whitelist)
+	if resultGarbled.Allowed {
+		t.Errorf("garbled INSERT form must not bypass the whitelist gate")
+	}
+
+	// Control: plain INSERT classification unchanged.
+	plain := "INSERT INTO marker_abc123 (label) VALUES ('ack-32')"
+	plainResult := EnforceExecutionPolicy(ClassifyStatement(plain), plain, whitelist)
+	if !plainResult.Allowed {
+		t.Errorf("plain INSERT INTO whitelisted table should remain allowed, got: %s", plainResult.Reason)
 	}
 }
 

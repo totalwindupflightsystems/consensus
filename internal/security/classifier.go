@@ -338,7 +338,12 @@ func EnforceExecutionPolicy(class StatementClass, stmt string, whitelist *TableW
 // ============================================================================
 
 var (
-	insertTableRe = regexp.MustCompile(`(?i)INSERT\s+INTO\s+["']?([a-z_][a-z0-9_]*)["']?`)
+	// insertTableRe recognizes plain INSERT INTO and the SQLite
+	// conflict-clause forms (INSERT OR IGNORE/REPLACE/ABORT/FAIL/ROLLBACK
+	// INTO) so conflict-clause inserts resolve to their target table and pass
+	// the same whitelist gate as plain inserts (SCN-CONSENSUS-033). Garbled
+	// forms still match nothing and fail closed.
+	insertTableRe = regexp.MustCompile(`(?i)INSERT(?:\s+OR\s+(?:IGNORE|REPLACE|ABORT|FAIL|ROLLBACK))?\s+INTO\s+["']?([a-z_][a-z0-9_]*)["']?`)
 	updateTableRe = regexp.MustCompile(`(?i)UPDATE\s+["']?([a-z_][a-z0-9_]*)["']?`)
 	deleteTableRe = regexp.MustCompile(`(?i)DELETE\s+FROM\s+["']?([a-z_][a-z0-9_]*)["']?`)
 )
