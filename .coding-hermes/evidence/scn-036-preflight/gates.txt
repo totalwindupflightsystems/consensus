@@ -1,0 +1,103 @@
+# Gates run in worktree /home/kara/worktrees/consensus-SCN-CONSENSUS-036 at 726987f6
+
+## bash -n scripts/e2e/harness-scenarios.sh
+rc=0
+
+## bash -n scripts/e2e/test-provider-preflight.sh
+rc=0
+
+## python3 -m py_compile scripts/e2e/provider_health_stub.py
+rc=0
+
+## scripts/battery/scenario_selector_selfproof.sh
+=== harness-scenarios.sh selector self-proof (SCN-CONSENSUS-023) ===
+runner: /home/kara/worktrees/consensus-SCN-CONSENSUS-036/scripts/e2e/harness-scenarios.sh
+
+PASS  unknown: s99 -> rc=2 'unknown scenario 's99''
+PASS  unknown: full-id typo -> rc=2 'unknown scenario 's4_conversation''
+PASS  unknown: mixed s1,s99 -> rc=2 'unknown scenario 's99''
+PASS  unknown: empty selector (',') -> rc=2 'names no scenario'
+PASS  full id accepted: s4_conversation_loop -> [s4_conversation_loop]
+PASS  bare prefix: s4 -> [s4_conversation_loop]
+PASS  bare prefix: s13 (S13 registered) -> [s13_concurrent_sessions]
+PASS  full id accepted: s13_concurrent_sessions -> [s13_concurrent_sessions]
+PASS  bare prefix: s9 (S9 registered) -> [s9_compaction]
+PASS  full id accepted: s9_compaction -> [s9_compaction]
+PASS  prefix isolation: s1 does not match s13 -> [s1_write_file]
+PASS  multi-selector: s1,s3 -> [s1_write_file s3_bash]
+PASS  no selector: every registered scenario -> [s10_mcp_tool_call s13_concurrent_sessions s15_task_completion s1_write_file s2_read_file s3_bash s4_conversation_loop s5_containment s6_approve_resume s8_restart_durability s9_compaction]
+PASS  whitespace + trailing comma: ' s1 , s5 ,' -> [s1_write_file s5_containment]
+PASS  order: unknown token rejected before the build (go never invoked)
+PASS  order: a known selector passes validation into the build (rc=1 at build, not 2)
+PASS  static: validation (line 165) precedes build (line 210); run_one uses scenario_selected
+
+self-proof: 17 passed, 0 failed
+rc=0
+
+## scripts/e2e/test-s9.sh
+proxy /v1 collapse: /v1/chat/completions -> /v1/chat/completions
+s9 selector contract checks passed
+rc=0
+
+## scripts/e2e/test-s15.sh
+s15 selector and acceptance checks passed
+rc=0
+
+## scripts/e2e/test-provider-preflight.sh
+=== provider-health preflight self-test (SCN-CONSENSUS-036) ===
+runner: /home/kara/worktrees/consensus-SCN-CONSENSUS-036/scripts/e2e/harness-scenarios.sh
+
+PASS  --help exits 0 and documents the provider-health exit code
+PASS  unknown arg still exits 2
+PASS  dead provider: rc=3, one FAIL line, no scenario started (PROVIDER-HEALTH: FAIL status=402 body="{\"error\": {\"message\": \"Insufficient Balance (request_id: scn-036-proof-stub)\", \"type\": \"insufficient_balance_error\", \"param\": null, \"code\": \"insufficient_balance_error\"}}" base_url=http://127.0.0.1:60575/v1 model=stub-model)
+PASS  bad HARNESS_PROVIDER_HEALTH_TIMEOUT -> provider-health FAIL, rc=3
+PASS  healthy provider: rc=0, one OK line BEFORE the scenario, s1 passes
+
+self-test: 5 passed, 0 failed
+rc=0
+
+## go build ./... && go vet ./...
+rc=0
+
+## go test ./... -count=1 -short -parallel 4
+?   	github.com/wojons/consensus	[no test files]
+?   	github.com/wojons/consensus/chronicle	[no test files]
+ok  	github.com/wojons/consensus/cmd/consensus	0.075s
+ok  	github.com/wojons/consensus/demo	11.102s
+ok  	github.com/wojons/consensus/internal/api	17.121s
+ok  	github.com/wojons/consensus/internal/billing	0.236s
+ok  	github.com/wojons/consensus/internal/bootstrap	1.024s
+ok  	github.com/wojons/consensus/internal/chronicle	1.259s
+ok  	github.com/wojons/consensus/internal/cli	0.589s
+ok  	github.com/wojons/consensus/internal/compression	0.225s
+ok  	github.com/wojons/consensus/internal/config	0.149s
+ok  	github.com/wojons/consensus/internal/crier	0.206s
+ok  	github.com/wojons/consensus/internal/db	0.015s
+ok  	github.com/wojons/consensus/internal/db/driver	0.101s
+ok  	github.com/wojons/consensus/internal/db/dynamic	0.056s
+ok  	github.com/wojons/consensus/internal/db/jsonschema	0.144s
+ok  	github.com/wojons/consensus/internal/db/postgres	0.020s
+ok  	github.com/wojons/consensus/internal/db/sqlite	0.973s
+ok  	github.com/wojons/consensus/internal/harness	54.937s
+ok  	github.com/wojons/consensus/internal/hitl	0.117s
+ok  	github.com/wojons/consensus/internal/llm	0.535s
+ok  	github.com/wojons/consensus/internal/llmcompat	0.058s
+ok  	github.com/wojons/consensus/internal/mcp	0.261s
+ok  	github.com/wojons/consensus/internal/memory	0.033s
+ok  	github.com/wojons/consensus/internal/migrate	2.001s
+ok  	github.com/wojons/consensus/internal/modelsync	0.138s
+ok  	github.com/wojons/consensus/internal/quarantine	0.112s
+ok  	github.com/wojons/consensus/internal/recoverydiag	0.067s
+ok  	github.com/wojons/consensus/internal/secrets	0.037s
+ok  	github.com/wojons/consensus/internal/security	0.034s
+ok  	github.com/wojons/consensus/internal/session	0.073s
+ok  	github.com/wojons/consensus/internal/shim/h3	0.013s
+ok  	github.com/wojons/consensus/internal/shim/opencode	17.390s
+ok  	github.com/wojons/consensus/internal/subagent	0.036s
+ok  	github.com/wojons/consensus/internal/tools	0.330s
+ok  	github.com/wojons/consensus/internal/web	0.045s
+ok  	github.com/wojons/consensus/internal/webhook	0.619s
+ok  	github.com/wojons/consensus/pkg/client	0.011s
+ok  	github.com/wojons/consensus/scripts/loadprobe	0.006s
+?   	github.com/wojons/consensus/specs	[no test files]
+rc=0

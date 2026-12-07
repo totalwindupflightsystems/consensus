@@ -1,0 +1,6 @@
+# proof-a-fixed-exit3 (fixed runner, HEAD 726987f6)
+# command: HARNESS_PROVIDER_KEY=stub-key-not-real HARNESS_PROVIDER_BASE_URL=http://127.0.0.1:40115/v1 HARNESS_MODEL=stub-model timeout 300 bash scripts/e2e/harness-scenarios.sh --scenarios s1
+
+PROVIDER-HEALTH: FAIL status=402 body="{\"error\": {\"message\": \"Insufficient Balance (request_id: scn-036-proof-stub)\", \"type\": \"insufficient_balance_error\", \"param\": null, \"code\": \"insufficient_balance_error\"}}" base_url=http://127.0.0.1:40115/v1 model=stub-model
+
+runner_exit_code=3

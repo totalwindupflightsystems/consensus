@@ -6,11 +6,29 @@
 # Unit tests prove internals; THIS proves the assembled system.
 #
 # Usage:  scripts/e2e/harness-scenarios.sh [--keep] [--scenarios s1,s3,s4]
-#         [--auto-approve]
+#         [--auto-approve] [--help]
 #         scripts/e2e/harness-scenarios.sh --scenarios s1 --dry-run
 # Exit:   0 = every selected scenario passed, 1 = at least one failed,
 #         2 = bad invocation (unknown arg, or a selector that names no known
-#             scenario — a selector must never match nothing silently).
+#             scenario — a selector must never match nothing silently),
+#         3 = provider-health preflight FAILED (no scenario was started).
+#
+# Provider-health preflight (SCN-CONSENSUS-036): before any scenario runs, the
+# runner makes ONE cheap direct chat-completions call to the configured
+# provider using the same HARNESS_PROVIDER_KEY / HARNESS_PROVIDER_BASE_URL /
+# HARNESS_MODEL (falling back to CONSENSUS_MODEL, then the shipped
+# deepseek-v4-flash default) inputs the scenarios themselves use. A non-2xx
+# answer (401/402/429/5xx) or a network failure prints ONE named
+# "PROVIDER-HEALTH: FAIL ..." line — status, body and the base_url/model — and
+# exits 3 WITHOUT booting the server or starting a scenario. A 2xx answer
+# prints "PROVIDER-HEALTH: OK ..." and the run proceeds exactly as before.
+# On 2026-12-07 a DeepSeek 402 (insufficient balance) failed all 11 scenarios
+# through the circuit breaker with no error text recorded; this probe makes
+# that class of outage attributable in one line instead of 11 product-looking
+# failures. Scenarios keep their own failure semantics; the preflight is
+# additive. HARNESS_PROVIDER_HEALTH_TIMEOUT (seconds, default 45) bounds the
+# probe. ATTACH mode skips the probe (PROVIDER-HEALTH: SKIP): the provider
+# belongs to the caller-owned server.
 #
 # --scenarios accepts a bare prefix (s1) or a full scenario id (s1_write_file),
 # comma-separated. An unknown token, or a selector that ends up executing zero
@@ -63,13 +81,17 @@ KEEP=0
 DRY_RUN=0
 ONLY=""
 AUTO_APPROVE=0
+usage() {
+  sed -n '2,55p' "$ROOT/scripts/e2e/harness-scenarios.sh" | sed 's/^# \{0,1\}//'
+}
 while [ $# -gt 0 ]; do
   case "$1" in
     --keep) KEEP=1 ;;
     --scenarios) shift; ONLY="${1:-}" ;;
     --dry-run) DRY_RUN=1 ;;
     --auto-approve) AUTO_APPROVE=1 ;;
-    *) echo "unknown arg: $1" >&2; exit 2 ;;
+    --help) usage; exit 0 ;;
+    *) echo "unknown arg: $1" >&2; usage >&2; exit 2 ;;
   esac
   shift
 done
@@ -191,6 +213,61 @@ if [ "$ATTACH" -eq 0 ]; then
   fi
 fi
 
+# ---------- provider-health preflight (SCN-CONSENSUS-036) ----------
+# Runs after the build and BEFORE the server boot / any scenario start. The
+# probe is the same provider path the scenarios will use: an OpenAI-compatible
+# POST /chat/completions with the resolved provider key. A dead provider fails
+# HERE with exit 3 instead of pausing every scenario on the circuit breaker.
+if [ "$ATTACH" -eq 1 ]; then
+  # The provider config belongs to the caller-owned server and is not
+  # visible to this process; probing a guessed endpoint could grade a
+  # provider the attached serve never talks to.
+  log "PROVIDER-HEALTH: SKIP mode=attach reason=provider-config-belongs-to-the-caller-owned-server"
+else
+  DK=${HARNESS_PROVIDER_KEY:-}
+  if [ -z "$DK" ]; then
+    DK=$(grep -m1 -oP '^DEEPSEEK_API_KEY=\K.*' "$HOME/.hermes/.env" 2>/dev/null)
+  fi
+  [ -n "$DK" ] || { emit boot fail "no provider key: set HARNESS_PROVIDER_KEY (or DEEPSEEK_API_KEY)"; exit 1; }
+  PH_BASE="${HARNESS_PROVIDER_BASE_URL:-https://api.deepseek.com/v1}"
+  PH_MODEL="${HARNESS_MODEL:-${CONSENSUS_MODEL:-deepseek-v4-flash}}"
+  PH_TIMEOUT="${HARNESS_PROVIDER_HEALTH_TIMEOUT:-45}"
+  case "$PH_TIMEOUT" in ''|*[!0-9]*)
+    log "PROVIDER-HEALTH: FAIL status=ignored body=\"bad HARNESS_PROVIDER_HEALTH_TIMEOUT '$PH_TIMEOUT' (integer seconds)\" base_url=$PH_BASE model=$PH_MODEL"
+    exit 3 ;;
+  esac
+  PH_URL="${PH_BASE%/}/chat/completions"
+  PH_BODY_FILE="$STATE/provider-health-body.txt"
+  PH_CURL_LOG="$STATE/provider-health-curl.log"
+  PH_STATUS=$(curl -sS --max-time "$PH_TIMEOUT" -o "$PH_BODY_FILE" -w '%{http_code}' \
+    -X POST "$PH_URL" \
+    -H 'Content-Type: application/json' \
+    -H "Authorization: Bearer $DK" \
+    -H 'HTTP-Referer: https://github.com/wojons/consensus' \
+    -H 'X-Title: Consensus' \
+    -d "$(jq -cn --arg m "$PH_MODEL" '{model:$m,messages:[{role:"user",content:"Health check: reply OK."}],max_tokens:1,stream:false}')" \
+    2>"$PH_CURL_LOG")
+  PH_CURL_RC=$?
+  PH_STATUS="${PH_STATUS:-000}"
+  PH_BODY=""
+  if [ -f "$PH_BODY_FILE" ]; then
+    PH_BODY=$(cat "$PH_BODY_FILE" 2>/dev/null | tr '\n\r\t' '   ' | cut -c1-1000)
+  fi
+  if [ "$PH_CURL_RC" -eq 0 ] && [ "$PH_STATUS" -ge 200 ] && [ "$PH_STATUS" -lt 300 ]; then
+    PH_BODY_JSON=$(jq -Rn --arg b "$PH_BODY" '$b')
+    log "PROVIDER-HEALTH: OK status=$PH_STATUS body=$PH_BODY_JSON base_url=$PH_BASE model=$PH_MODEL"
+  elif [ "$PH_CURL_RC" -ne 0 ]; then
+    PH_ERR=$(cat "$PH_CURL_LOG" 2>/dev/null | tr '\n\r\t' '   ' | cut -c1-500)
+    PH_BODY_JSON=$(jq -Rn --arg b "${PH_ERR:-no curl diagnostic captured}" '$b')
+    log "PROVIDER-HEALTH: FAIL status=$PH_STATUS curl_rc=$PH_CURL_RC body=$PH_BODY_JSON base_url=$PH_BASE model=$PH_MODEL"
+    exit 3
+  else
+    PH_BODY_JSON=$(jq -Rn --arg b "$PH_BODY" '$b')
+    log "PROVIDER-HEALTH: FAIL status=$PH_STATUS body=$PH_BODY_JSON base_url=$PH_BASE model=$PH_MODEL"
+    exit 3
+  fi
+fi
+
 # ---------- boot (or attach to a caller-owned serve) ----------
 if [ "$ATTACH" -eq 1 ]; then
   # The caller's server is already live: adopt its base URL, bearer key and
@@ -203,11 +280,8 @@ if [ "$ATTACH" -eq 1 ]; then
   BASE="$ATTACH_BASE"
   log "attach mode: caller-owned serve at $BASE (db=$DB)"
 else
-DK=${HARNESS_PROVIDER_KEY:-}
-if [ -z "$DK" ]; then
-  DK=$(grep -m1 -oP '^DEEPSEEK_API_KEY=\K.*' "$HOME/.hermes/.env" 2>/dev/null)
-fi
-[ -n "$DK" ] || { emit boot fail "no provider key: set HARNESS_PROVIDER_KEY (or DEEPSEEK_API_KEY)"; exit 1; }
+  # DK is resolved (and health-probed) by the preflight above; the boot below
+  # passes it to the server as both CONSENSUS_API_KEY and DEEPSEEK_API_KEY.
 if [ -n "${HARNESS_PROVIDER_BASE_URL:-}" ]; then
   export CONSENSUS_LLM_BASE_URL="$HARNESS_PROVIDER_BASE_URL"
 fi

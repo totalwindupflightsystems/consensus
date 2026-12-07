@@ -1,0 +1,22 @@
+# PRE-FIX baseline capture (HEAD 726987f60c99010054af97dfaf37bb81c9c98682)
+# command: HARNESS_PROVIDER_BASE_URL=http://127.0.0.1:45659/v1 bash scripts/e2e/.harness-scenarios.baseline-scn-036.sh --scenarios s1
+
+server up on :18460 (pid 1618330)
+--- s1_write_file
+{"scenario":"s1","status":"fail","detail":"paused: no pending approval row — consecutive-error circuit breaker (or other non-approval pause), sid=98432809-52e7-4841-a758-5595452abc08; no error text recorded (no audit_logs.error_message, no is_error=1 tool_results)"}
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s9_compaction (not selected)
+--- s10_mcp_tool_call (not selected)
+--- s13_concurrent_sessions (not selected)
+--- s15_task_completion (not selected)
+=== summary ===
+s1_write_file=FAIL
+scenarios run: 1
+failures: 1
+
+baseline_exit_code=1
