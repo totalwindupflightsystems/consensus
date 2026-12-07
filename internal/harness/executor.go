@@ -265,6 +265,16 @@ func (h *Harness) prepareStatementForExecution(stmt string, sessionID string, tr
 	// it's invalid SQL. Replace with the bare expression.
 	stmt = fixLLMSQLDefaults(stmt)
 
+	// SCN-CONSENSUS-035: map agent-authored audit_logs.result literals into
+	// the schema's committed/rolled_back domain BEFORE execution (see
+	// scn035_audit_result_domain.go for the mapping policy and semantics
+	// note). Applied here so the commit and staged paths can never drift.
+	if mapped, changed := mapAuditLogResultDomain(stmt); changed {
+		slog.Info("harness: mapped audit_logs.result into schema domain",
+			"session_id", sessionID)
+		stmt = mapped
+	}
+
 	if stmt == "" {
 		return "", security.TrustUnspecified, nil
 	}
