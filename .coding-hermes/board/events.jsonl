@@ -1487,3 +1487,4 @@
 {"id":1477,"timestamp":"2026-12-07T10:27:47","event_type":"task_completed","task_id":"SCN-CONSENSUS-034","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"e7afc02c\"}","tick_number":null}
 {"id":1478,"timestamp":"2026-12-07T10:46:59","event_type":"task_updated","task_id":"SCN-CONSENSUS-035","actor":"foreman","detail":"{\"status\":\"in_progress\"}","tick_number":null}
 {"id":1479,"timestamp":"2026-12-07T10:50:10","event_type":"task_created","task_id":"CHORE-CONSENSUS-RECON-1","actor":"foreman","detail":"{\"id\":\"CHORE-CONSENSUS-RECON-1\",\"status\":\"pending\"}","tick_number":null}
+{"id":1480,"timestamp":"2026-12-07T14:20:33","event_type":"task_created","task_id":"SCN-CONSENSUS-036","actor":"foreman","detail":"{\"id\":\"SCN-CONSENSUS-036\",\"status\":\"pending\"}","tick_number":null}
