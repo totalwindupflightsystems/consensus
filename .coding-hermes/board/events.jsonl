@@ -1498,3 +1498,4 @@
 {"id":1488,"timestamp":"2026-12-07T18:27:29","event_type":"task_created","task_id":"RELEASE-CONSENSUS-012","actor":"foreman","detail":"{\"id\":\"RELEASE-CONSENSUS-012\",\"status\":\"pending\"}","tick_number":null}
 {"id":1489,"timestamp":"2026-12-07T20:59:46","event_type":"task_completed","task_id":"RELEASE-CONSENSUS-011","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"1fc36f5b\"}","tick_number":null}
 {"id":1490,"timestamp":"2026-12-07T20:59:56","event_type":"task_created","task_id":"CHORE-RELEASE-011-TEST","actor":"foreman","detail":"{\"id\":\"CHORE-RELEASE-011-TEST\",\"status\":\"pending\"}","tick_number":null}
+{"id":1491,"timestamp":"2026-12-07T21:49:48","event_type":"task_completed","task_id":"CHORE-RELEASE-011-TEST","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"0ddf47c5\"}","tick_number":null}
