@@ -23,6 +23,11 @@
 #                  and sessions grade idle rather than mid-turn
 #                  (default 60; workload pacing only — window length and
 #                  grading are unchanged)
+#   CONSENSUS_E2E_SETTLE_SECONDS  post-window grace: after the full driven
+#                  window, wait up to this many seconds for in-flight turns
+#                  to settle idle/terminal BEFORE grading (default 120;
+#                  extends the run after the window, never shortens it;
+#                  grading still covers the whole window)
 #   SOAK_EVIDENCE  evidence dir (default .coding-hermes/evidence/scn-012)
 #   HARNESS_PROVIDER_KEY / HARNESS_PROVIDER_BASE_URL / HARNESS_MODEL
 #                  forwarded to the server exactly as harness-scenarios.sh does;
@@ -200,6 +205,34 @@ done
 for p in "${LOOP_PIDS[@]}"; do wait "$p" 2>/dev/null || true; done
 WINDOW_END=$(date -u +%FT%TZ)
 
+# ---------- settle grace (INT-CI-017) ----------
+# The driven window is over; in-flight turns (and a draining follow-up
+# requeue) may still be settling. Grading covers the WHOLE 3600s window
+# unchanged — this grace only waits AFTER it, up to SETTLE_SECONDS, for
+# sessions to reach idle/terminal so a healthy session is not graded
+# mid-turn. Sessions still busy after the grace keep their honest grade.
+SETTLE_SECONDS=${CONSENSUS_E2E_SETTLE_SECONDS:-120}
+case "$SETTLE_SECONDS" in ''|*[!0-9]*) SETTLE_SECONDS=120 ;; esac
+SETTLE_START=$(date +%s)
+SETTLE_TRIMMED=""
+while [ "$(( $(date +%s) - SETTLE_START ))" -lt "$SETTLE_SECONDS" ]; do
+  PENDING=0
+  for sid in "${SIDS[@]}"; do
+    case "$(status_of "$sid")" in
+      idle|completed|failed) : ;;
+      *) PENDING=$((PENDING + 1)) ;;
+    esac
+  done
+  [ "$PENDING" -eq 0 ] && break
+  sleep 2
+done
+SETTLE_ELAPSED=$(( $(date +%s) - SETTLE_START ))
+SETTLE_END=$(date -u +%FT%TZ)
+if [ "$SETTLE_ELAPSED" -ge "$SETTLE_SECONDS" ]; then
+  SETTLE_TRIMMED=" (grace budget exhausted; graded as-found)"
+fi
+log "settle grace: ${SETTLE_ELAPSED}s${SETTLE_TRIMMED}"
+
 # ---------- grade ----------
 sleep 2
 declare -a FINAL=()
@@ -230,6 +263,8 @@ SQLITE_BUSY=$(grep -c 'database is locked' "$LOG" 2>/dev/null || true); SQLITE_B
   printf 'S9 SOAK — SCN-CONSENSUS-012\n'
   printf 'window_start=%s\nwindow_end=%s\nsoak_seconds=%s\nsessions=%s\nport=%s\n' \
     "$WINDOW_START" "$WINDOW_END" "$SOAK_SECONDS" "$SOAK_SESSIONS" "$PORT"
+  printf 'settle_grace_seconds=%s\nsettle_end=%s%s\n' \
+    "$SETTLE_ELAPSED" "$SETTLE_END" "$SETTLE_TRIMMED"
   printf 'gate_arm_rc=%s\ngate_arm_line=%s\n' "$GATE_RC" "$GATE_LINE"
   printf 'same_serve_witness=ONE live server process pid=%s on port %s against db=%s; the gate arm (s4_conversation_loop) and all %s soak sessions ran on this same server process and database (harness ATTACH mode, no second serve booted); the gate arm ran inside this same serve.log window, so claim_bail_count and database_locked_count cover the gate arm as well as the soak sessions\n' \
     "$SRV_PID" "$PORT" "$DB" "$SOAK_SESSIONS"

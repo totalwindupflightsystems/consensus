@@ -420,12 +420,20 @@ func (s *Server) handleSessionMessage(w http.ResponseWriter, r *http.Request, id
 		})
 		return
 	}
-	err = s.db.Exec(ctx,
-		`INSERT INTO memory_events (type, content, session_id, iteration_created, created_at)
-		 VALUES ('user_message', $1, $2, $3, $4)`,
-		req.Content, id, currentIteration+1, now)
-	if err != nil {
-		slog.Error("api: failed to insert memory event", "error", err)
+	// INT-CI-017 residual (attempt7): under writer bursts this INSERT was the
+	// top API-layer busy source (7 of 8 soak busy errors, e.g.
+	// "api: failed to insert memory event ... database is locked (5)"). A
+	// busy INSERT never applied, so the bounded busy-retry seam re-runs it
+	// cleanly; a non-busy failure or exhausted budget keeps the original
+	// 500 ("failed to store message") semantics.
+	insertErr := retryOnSQLiteBusy(ctx, id, "insert memory event", func() error {
+		return s.db.Exec(ctx,
+			`INSERT INTO memory_events (type, content, session_id, iteration_created, created_at)
+			 VALUES ('user_message', $1, $2, $3, $4)`,
+			req.Content, id, currentIteration+1, now)
+	})
+	if insertErr != nil {
+		slog.Error("api: failed to insert memory event", "error", insertErr)
 		writeError(w, r, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to store message")
 		return
 	}
@@ -448,7 +456,13 @@ func (s *Server) handleSessionMessage(w http.ResponseWriter, r *http.Request, id
 		// 'thinking' (the shim waiter then starves on the already-present
 		// answer). A missed CAS means the session has an owner: the row
 		// queues behind it (same as the busy-status arms below).
-		transitioned, casErr := transitionToThinkingIfUnchanged(ctx, s.db, id, currentStatus, currentIteration, now)
+		// INT-CI-017 residual (attempt7): the wake CAS was the second
+		// API-layer busy site ("api: failed to wake session for message ...
+		// sqlite: query: database is locked (5)"). A busy CAS attempt never
+		// applied (the UPDATE...RETURNING returned no rows because the
+		// statement itself failed), so re-running it is a clean re-attempt;
+		// the CAS semantics (transitioned=false → queued) are unchanged.
+		transitioned, casErr := transitionToThinkingWithBusyRetry(ctx, s.db, id, currentStatus, currentIteration, now)
 		if casErr != nil {
 			slog.Error("api: failed to wake session for message", "session_id", id, "error", casErr)
 			writeError(w, r, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to resume session")

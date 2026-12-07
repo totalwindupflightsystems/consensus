@@ -539,6 +539,21 @@ func (h *Harness) readSessionTx(ctx context.Context, tx db.Tx, sessionID string)
 // Used by the SQLite backend where the enhanced VIEW is not available.
 // User turns hidden by the current iteration remain visible until that
 // iteration rolls over; all other hidden events stay excluded.
+//
+// INT-CI-017 (S9 soak attempt7): the bare `ORDER BY me.iteration_created,
+// me.id LIMIT 100` keeps the OLDEST 100 events. A session that crossed 100
+// ledger rows (about turn 50: each turn writes one user_message + one
+// text_block) starved every NEW user message out of the window — the
+// planning run never saw it, markUserMessagesRead never stamped it, and
+// requeueArrivedUserMessages found it unconsumed after EVERY settle: an
+// infinite respond→requeue→respond loop with zero new posts (attempt7:
+// 2908 requeues vs 688 user_message inserts; 200 rows permanently
+// unconsumed; sessions churning requeue cycles up to shutdown, graded
+// non-terminal 'planning'). The window ordering now pins UNREAD user
+// messages (no display_modes row) ahead of the LIMIT cut, so a pending
+// question is always delivered; the oldest context rows are what the
+// budget drops instead. Consumed user messages and non-user events keep
+// the original ordering among themselves.
 func (h *Harness) readMemoryEventsTx(ctx context.Context, tx db.Tx, sessionID string, iteration int64) ([]MemoryEventInfo, error) {
 	rows, err := tx.Query(ctx, `
 		SELECT me.id, me.type,
@@ -553,7 +568,10 @@ func (h *Harness) readMemoryEventsTx(ctx context.Context, tx db.Tx, sessionID st
 		      COALESCE(dm.mode, 'full') != 'hidden'
 		      OR (me.type = 'user_message' AND dm.set_by_iteration = $2)
 		  )
-		ORDER BY me.iteration_created, me.id
+		ORDER BY CASE
+			WHEN me.type = 'user_message' AND dm.memory_id IS NULL THEN 0
+			ELSE 1
+		END, me.iteration_created, me.id
 		LIMIT 100
 	`, sessionID, iteration)
 	if err != nil {
