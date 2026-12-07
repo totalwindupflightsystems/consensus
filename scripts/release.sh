@@ -10,6 +10,10 @@
 #      CHANGELOG heading           — the cut tag must match the promoted section
 #   4. CI green on HEAD            — a real successful GitHub Actions run for the
 #                                    exact HEAD SHA (branch labels are not trusted)
+#   5. tag collision               — refs/tags/${VERSION} must not already exist
+#                                    locally or on origin (a stale VERSION must
+#                                    never score a green preflight for a tag
+#                                    that already shipped)
 #
 # `--dry-run` (the default for verification) stops after the checks and prints
 # the exact annotated-tag command; it never creates tags or pushes. Run without
@@ -66,7 +70,7 @@ cd "$REPO_ROOT"
 
 # --- Preflight 1: clean tree --------------------------------------------------
 if ! git status --porcelain --untracked-files=normal | grep -q .; then
-  echo "OK  [1/4] clean tree"
+  echo "OK  [1/5] clean tree"
 else
   echo "REFUSED: check 'clean tree' failed — working tree has uncommitted changes:" >&2
   git status --porcelain --untracked-files=normal | sed 's/^/    /' >&2
@@ -82,7 +86,7 @@ git fetch origin main >/dev/null 2>&1 || {
 HEAD_SHA="$(git rev-parse HEAD)"
 MAIN_SHA="$(git rev-parse origin/main 2>/dev/null || echo 'unresolvable')"
 if [ "$HEAD_SHA" = "$MAIN_SHA" ]; then
-  echo "OK  [2/4] remote parity 0/0 (HEAD == origin/main at ${HEAD_SHA:0:12})"
+  echo "OK  [2/5] remote parity 0/0 (HEAD == origin/main at ${HEAD_SHA:0:12})"
 else
   AHEAD="$(git rev-list --count "origin/main..HEAD" 2>/dev/null || echo '?')"
   BEHIND="$(git rev-list --count "HEAD..origin/main" 2>/dev/null || echo '?')"
@@ -104,7 +108,7 @@ NEWEST_HEADING="$(awk '/^## \[/ { if ($2 != "[Unreleased]") { print $2; exit } }
 NEWEST_VERSION="${NEWEST_HEADING#[}"   # strip leading  [
 NEWEST_VERSION="${NEWEST_VERSION%]}"   # strip trailing ]
 if [ "$VERSION" = "$NEWEST_VERSION" ]; then
-  echo "OK  [3/4] VERSION (${VERSION}) matches newest CHANGELOG heading (${NEWEST_HEADING})"
+  echo "OK  [3/5] VERSION (${VERSION}) matches newest CHANGELOG heading (${NEWEST_HEADING})"
 else
   echo "REFUSED: check 'version consistency' failed — VERSION is ${VERSION} but the newest numeric CHANGELOG heading is ${NEWEST_HEADING}" >&2
   echo "    Promote [Unreleased] into a [${VERSION}] section (or bump VERSION), commit, and re-run. See docs/release.md." >&2
@@ -119,12 +123,35 @@ TAG="v${VERSION}"
 if CI_RUN_ID="$(gh run list --repo "$REPO_SLUG" --commit "$HEAD_SHA" \
       --workflow ci.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId' 2>/dev/null)" \
    && [ -n "$CI_RUN_ID" ] && [ "$CI_RUN_ID" != "null" ]; then
-  echo "OK  [4/4] CI green on HEAD (run $CI_RUN_ID succeeded for ${HEAD_SHA:0:12})"
+  echo "OK  [4/5] CI green on HEAD (run $CI_RUN_ID succeeded for ${HEAD_SHA:0:12})"
 else
   echo "REFUSED: check 'CI green on HEAD' failed — no successful ci.yml run found for commit ${HEAD_SHA:0:12} on ${REPO_SLUG}" >&2
   echo "    Wait for CI to finish on this exact SHA (push it first if needed), then re-run." >&2
   exit 1
 fi
+
+# --- Preflight 5: tag collision — the cut tag must not already exist ----------
+# The cut command `git tag -a "${TAG}" && git push origin "${TAG}"` can only
+# succeed when refs/tags/${TAG} exists on NEITHER surface. Validate BOTH —
+# local refs AND origin — in BOTH --dry-run and non-dry-run mode, and refuse
+# before the result banner: a stale VERSION must never score a green preflight
+# for a tag that already shipped.
+if git show-ref --verify --quiet "refs/tags/${TAG}"; then
+  echo "REFUSED: check 'tag collision' failed — tag ${TAG} already exists locally." >&2
+  echo "    Re-cutting an existing tag would move a release cut that already shipped. Bump VERSION, promote the CHANGELOG heading, commit, and re-run. See docs/release.md." >&2
+  exit 1
+fi
+TAG_RC=0
+git ls-remote --tags --exit-code origin "refs/tags/${TAG}" >/dev/null 2>&1 || TAG_RC=$?
+if [ "$TAG_RC" = "0" ]; then
+  echo "REFUSED: check 'tag collision' failed — tag ${TAG} already exists on origin." >&2
+  echo "    Re-cutting an existing tag would move a release cut that already shipped. Bump VERSION, promote the CHANGELOG heading, commit, and re-run. See docs/release.md." >&2
+  exit 1
+elif [ "$TAG_RC" != "2" ]; then
+  echo "REFUSED: check 'tag collision' failed — 'git ls-remote --tags --exit-code origin refs/tags/${TAG}' exited ${TAG_RC} (network or auth error?)" >&2
+  exit 1
+fi
+echo "OK  [5/5] tag ${TAG} is free (no local or origin tag)"
 
 # --- Result -------------------------------------------------------------------
 echo ""
@@ -139,10 +166,6 @@ if [ "${DRY_RUN:-0}" = "1" ]; then
   exit 0
 fi
 
-if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
-  echo "REFUSED: check 'tag collision' failed — tag ${TAG} already exists locally." >&2
-  exit 1
-fi
 git tag -a "$TAG" -m "Release ${TAG}"
 echo "Created annotated tag ${TAG}. Now push it to trigger the release workflow:"
 echo "    git push origin ${TAG}"
