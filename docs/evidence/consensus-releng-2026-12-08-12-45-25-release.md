@@ -47,6 +47,10 @@ Immediate predecessor (10-27-43-pass1) recorded open gates owner-cut-authorizati
 
 While pushing this artifact's carrier, origin/main advanced 414f413a → 327bc9c13fa6b2058706b6aa55dfa277fb0b49a8 (sibling commit "ops: record consensus sidecar deployment drift", .coding-hermes/board/tasks.jsonl one-line edit, zero product paths — bookkeeping-only). Classification per shipped paths: census and gate arms carry verbatim; the binding tip of record for the cut contract becomes 327bc9c1, product-identical to both 70150d95 and 414f413a. The evidence carrier was rebased onto 327bc9c1; RELEASE-CONSENSUS-014 was re-read from the UPDATED board tree before its note/blocked_reason write in the same carrier sequence. Carrier CI on 327bc9c1 is queried separately from the product receipts above.
 
+## Incident disclosure (2026-12-08T12:57Z) — sibling-row absorption and repair
+
+The mid-pass advance interacted badly with this pass's carrier rebuild: the sibling ops tick consensus-ops-2026-12-08-12-48-17 appended its re-measurement to OPS-CONSENSUS-2 and pushed 327bc9c1 at 12:52:58Z, between this lane's fetch and its first carrier push. This pass's carriers (0fde0ec2 evidence, adc112bc board) were rebuilt after a git reset --soft to the new tip, which moved HEAD but left the worktree and index carrying the pre-327bc9c1 board file — so both carriers landed with the sibling's note append and its updated_at bump silently reverted. Detection: canonical-JSON comparison of every row across carriers found exactly one unintended delta (the OPS-CONSENSUS-2 line). Repair: board repair carrier 9161f304 restores the sibling's line byte-for-byte from 327bc9c1 while keeping the 014 refresh; post-repair delta vs 327bc9c1 is exactly the two intended paths; all 602 rows parse as JSON. Remote readback (origin/main at 9161f304) confirms both the restored sibling row (updated_at 2026-12-08T12:52:35Z, 12:48Z note present, status pending) and the refreshed 014 row.
+
 ## Mutations in order (this pass)
 
 1. Evidence artifact carrier: this file committed in docs/evidence/ at detached worktree, rebased onto tip 327bc9c1 after the mid-pass advance, and pushed.
