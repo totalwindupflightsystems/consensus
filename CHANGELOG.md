@@ -4,6 +4,86 @@ All notable changes to this project are documented here.
 
 ---
 
+## [Unreleased]
+
+## [0.2.0] — 2026-12-08
+
+First minor cut after v0.1.0. The range `v0.1.0..HEAD` carried 159 non-merge
+commits at census time (2 feat, 33 fix, 0 breaking), and since the shipped tag
+the product tree has moved 113 paths — dominated by write-contention hardening
+on the SQLite planning path, harness-scenario reliability fixes
+(SCN-CONSENSUS-030..036), and release-tooling hardening. No breaking marker
+appears in any subject or footer, so this is a minor bump. Known open findings
+are enumerated in `docs/release/v0.2.0-notes.md`.
+
+### Added
+
+- **Operator-visible legacy checksum normalization (DF-CONSENSUS-082)** —
+  migration checksum drift is no longer silently reconciled: legacy checksums
+  are normalized through a SHA-256 path with legacy-format normalization and
+  `migrate status` reports the classification, so recorded-but-different
+  content (the BUG-010/012/017 class) is detectable instead of invisible.
+- **s10 MCP tool-call scenario (SCN-CONSENSUS-005)** — the harness scenario
+  registry gains an end-to-end MCP tool-call scenario, closing the spot where
+  the MCP surface's tool path shipped without a harness-driven scenario in
+  v0.1.0.
+
+### Changed
+
+- **README toolchain and install honesty (README-14, README-15, README-6-R2)** —
+  the toolchain story, install instructions, and demo banner were rewritten to
+  match what actually ships; the npm/brew install path is explicitly marked NOT
+  IMPLEMENTED (DOC-23).
+- **API reference extended (DOC-30)** — docs/API.md documents the registry POST
+  endpoints `/api/v1/projects`, `/api/v1/routing-rules`, and
+  `/api/v1/memory-pages` that previously existed only in code.
+- **opencode shim route surface widened (ROUTE-ADD-038, ROUTE-ADD-078..082)** —
+  `POST /api/session` and the `/experimental/workspace` route siblings are now
+  served by the shim instead of 404ing.
+- **Release driver hardening** — `scripts/release.sh` now refuses to re-cut an
+  existing tag in dry-run preflight (validated against both local refs and
+  origin), and the tag-collision gate is pinned by test (CHORE-RELEASE-011-TEST).
+
+### Fixed
+
+- **SQLite write-contention storm on the planning path (INT-CI-017 ×5)** — the
+  S9 soak run (5 concurrent sessions) reproduced wholesale `SQLITE_BUSY` lock
+  deaths; fixes landed as
+  busy-retry with budgets on the respond path, claim path, and the api-layer
+  seam, the planning write lock is released before LLM calls, the
+  persist-begin-tx retry budget was deepened, `store` stopped self-contending
+  on the planning path, and a 3600s soak verified the claim-path and persistence
+  arms green with zero `database_locked` events.
+- **store self-contention removed on the planning path (DF-CONSENSUS-074)** —
+  the store no longer holds a write lock that contends with its own planning
+  reads, removing a second SQLITE_BUSY source on the same live path.
+- **Provider-shape LLM response resiliency (SCN-CONSENSUS-030, SCN-CONSENSUS-032)** —
+  provider-shape parse failures no longer trip the consecutive-error breaker,
+  and AgentOutput parse retries are bounded so planning escalates to terminal
+  `failed` instead of looping.
+- **Harness scenario correctness (SCN-CONSENSUS-031, -034, -035, -036, SCN-CONSENSUS-006)** —
+  compaction no longer stores a degenerate no-content fallback as
+  `summary_text`; the compaction scenario (s9) is implemented and its embed
+  proxy sends an explicit User-Agent (Cloudflare banned Python-urllib) and no
+  longer doubles `/v1` on the forward path; `INSERT OR IGNORE` conflict-clause
+  inserts classify to their target table; `iteration_commits.active_pointers`
+  gains an explicit default/nullable policy (migration 041) with Postgres
+  default-literal and test-dialect fixes; agent-authored `audit_logs.result`
+  maps into the schema domain; and the scenario driver gained a provider-health
+  preflight with a distinct exit code.
+- **Postgres dialect carve-outs (INT-CI-018)** — migration 038's SQLite-only
+  syntax is guarded for the Postgres dialect, with the `memory_events` primary
+  key protected in the carve-out; Postgres integration is green on main again.
+- **Verification-path parity (REVIEW-CONSENSUS-20261205-01)** — the staged-SQL
+  path now enforces tier policy, closing a bypass relative to the commit path.
+- **Smaller real-use fixes** — the README demo harness was repaired and its
+  proof block re-captured from a passing run (README-16's harness arm); the
+  documented `.env` no longer traps the LLM key (DF-CONSENSUS-086); the tool
+  workspace root degrades to a per-uid fallback (QA-CONSENSUS-051); a stale
+  thinking update can no longer overwrite a completed idle state
+  (INT-CI-CONSENSUS-005); `migrate run` honors `--db-url` in direct mode
+  (DOC-34).
+
 ## [0.1.0] — 2026-10-27
 
 First public release. Consensus is a database-native cognitive architecture for
