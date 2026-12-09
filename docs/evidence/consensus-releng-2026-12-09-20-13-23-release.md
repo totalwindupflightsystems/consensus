@@ -196,3 +196,42 @@ the divergence.
   store that holds it (disk; the history ref is absent) and labelled BOUND-VIA-ANCESTOR, never
   exact-candidate.
 - No tag created or moved, no empty carrier, no worker, no re-dispatch, no board re-stamp.
+
+## Lineage correction (dated 2026-12-09T20:35Z, same tick, follow-up carrier)
+
+The "Previous fire" line above names `consensus-releng-2026-12-09-18-04-50`. Enumerating the decision-key
+family **after** publishing this artifact (`/releases/consensus/consensus-releng-*-pass1` over the namespace's
+month partitions) shows one **intervening carrier-less fire**: tick
+`consensus-releng-2026-12-09-19-52-23`, key
+`/releases/consensus/consensus-releng-2026-12-09-19-52-23-pass1`, id
+`d3cb0d2f-51d5-45b7-9d1c-2f47c5706990`, author `foreman-status@duckbrain.local`, minted
+`2026-12-09T20:01:51Z`, with **no carrier commit** on `origin/main` (the tip was still `b49d3c8b` when this
+pass fetched). It is the immediate predecessor; `18-04-50` is the predecessor **carrier** fire. Order of
+operations was wrong in this pass: the family is enumerated *before* the artifact is drafted, not after.
+
+That sibling is **corroboration, not duplication**: it measured the same tip `b49d3c8b`, the same digest
+(24 pending / 2 blocked / `README-16` in progress / newest `defer_review_by` 2026-12-21), the same CI run
+`48371903399` (11 success / 2 skipped), and the same 5/5 no-tag preflight. It additionally took a fresh
+census at that tip: **222** non-merge over `v0.1.0..b49d3c8b`.
+
+This pass re-derived that census independently rather than quoting it — skill helper
+`conventional-commit-census.py` at `b49d3c8b`:
+
+```
+range=v0.1.0..b49d3c8b56675149c44876089dc425fd38564283
+non_merge_total=222
+  chore=41  docs=29  feat=3  fix=33  non_conventional=1  other_conventional=107  style=1  test=7
+  recognized_conventional=114
+  sum_check=222 (must equal 222)
+  unrecognized_types: board=89, evidence=8, ops=7, wip=1, shim=1, audit=1
+breaking_subjects=0  breaking_footers=0
+bump_rule=minor
+```
+
+The carried 220 is the census at the **certified candidate** `f4eeb511`; the range end at today's tip measures
+**222**. The +2 is exactly the two bookkeeping commits that separate them (`bf895fcb` evidence, `b49d3c8b`
+board) — no shipped behaviour entered the range, so the proposed bump stays minor → v0.2.0 and remains a
+mechanical proposal, not a decision. Both numbers are stated here so neither can be quoted out of context.
+
+The correction changes no gate and no decision: NO CUT stands on the same four gates.
+
