@@ -26,8 +26,22 @@ compose Postgres first, rebuild at current main for BOTH compose projects,
 record the deployment, then run the deployed-artifact gate. This probe does not
 redeploy or authorize recovery.
 
-Scheduling handoff: Bane owns fleet configuration, including enabling or
-adjusting job `91fcc040cd3d` (reported disabled); a worker must not enable it.
-Proposed cadence is every 5 minutes, invoking from this repository:
-`bash scripts/check-sidecar-liveness.sh`. Route both DOWN (1) and UNKNOWN (2)
-to operator attention; scheduling is not installed by this change.
+Scheduling handoff: no scheduled producer invokes this probe today, and job
+`91fcc040cd3d` is not a vehicle for it. Measured 2026-12-09T14:48Z:
+
+- A scan of all 260 jobs in `~/.hermes/cron/jobs.json` found zero references to
+  `check-sidecar-liveness` or `sidecar-liveness`.
+- Job `91fcc040cd3d` is `enabled=false`, `state=paused`, with
+  `paused_reason` "Superseded by scheduler-managed project roles (2026-07
+  scheduler migration); disabled since 2026-07-09" and `last_run_at`
+  2026-07-09T10:17:49-05:00. Its prompt runs `go build ./...`,
+  `go test -short`, `gitreins guard`, a migration count and `gh run list`; it
+  never invokes this script, so reviving it would not schedule the detector.
+
+Scheduling the probe is new fleet configuration: Bane owns it and a worker must
+not enable or create it. Proposed cadence is every 5 minutes, invoking from this
+repository `bash scripts/check-sidecar-liveness.sh`, routing both DOWN (1) and
+UNKNOWN (2) to operator attention. Until such a producer exists the probe runs
+only by hand and by an ops tick's own measurement, which is not a 5-minute
+detector.
+
