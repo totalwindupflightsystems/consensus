@@ -209,3 +209,43 @@ belongs to the foreman lane. Dispatched model would have been `gpt-6.1-terra` / 
   BOUND-VIA-ANCESTOR with its 3-path product delta, never as exact-candidate evidence.
 - Notes staleness carried as input for its own row (audit event 1514); no duplicate row, no criterion relaxed.
 - No tag created or moved, no empty carrier, no re-dispatch, no worker.
+
+## Dated correction — mid-pass tip advance (measured interval `1163a8a3..28a4ac8a`)
+
+Between this pass's evidence collection and its carrier push, `origin/main` advanced three commits from
+`1163a8a3ded37f658af6da000c0c180285e9b84a` to `28a4ac8ae448ad4398a333f0c2820db8fa741165`:
+
+| commit | subject | paths |
+|---|---|---|
+| `c72674d5` | `docs(ops): correct sidecar-liveness scheduling handoff — 91fcc040cd3d is not the detector` | `docs/runbooks/sidecar-liveness.md`, board/evidence |
+| `e342bcba` | `board(ops): annotate OPS-CONSENSUS-3 — scheduling handoff corrected, provenance gate intact` | board only |
+| `28a4ac8a` | `board(ops): audit event 1515 for OPS-CONSENSUS-3 handoff correction` | board only |
+
+Classification: **shipped-product delta 0**. The only non-board, non-evidence path in the pair is the runbook
+Markdown; `grep -rn 'go:embed' cmd/ internal/` shows the binary embeds only `internal/migrate/migrations/*`
+(and cites an embedded-migrations note in prose), so no docs file can reach the shipped artifact. This is a
+docs-class correction to a runbook, not product movement, and the cut decision does not change.
+
+Per-SHA CI receipts for every tip this fire's window passed through:
+
+| tip | Actions run | check-run census |
+|---|---|---|
+| `1163a8a3ded37f658af6da000c0c180285e9b84a` | `48323577591` — `CI`, push, `success` | 13 total, 11 success, 2 skipped, 0 failed |
+| `28a4ac8ae448ad4398a333f0c2820db8fa741165` | `48327252108` — `CI`, push, `success` | 13 total, 11 success, 2 skipped (`E2E (Real LLM)`, `GitReins Evaluator (Tier 2)`), 0 failed |
+
+The repository preflight was re-run read-only in a detached worktree re-anchored at the FINAL tip
+(`/home/kara/.hermes/cache/scratch/consensus-releng-20261209-1438`, HEAD `28a4ac8a`, clean):
+`OK [1/5] clean tree`, `OK [2/5] remote parity 0/0 (HEAD == origin/main at 28a4ac8ae448)`,
+`OK [3/5] VERSION (0.2.0) matches newest CHANGELOG heading ([0.2.0])`,
+`OK [4/5] CI green on HEAD (run 48327252108 succeeded for 28a4ac8ae448)`,
+`OK [5/5] tag v0.2.0 is free (no local or origin tag)`, exit **0**, no tag created, nothing pushed.
+
+Fresh census at the final tip (`v0.1.0..28a4ac8a`): **205 non-merge** (feat=3, fix=33, docs=23, board=81,
+evidence=8, ops=5, others 4, non_conventional=1; `sum_check=205`), 0 breaking subjects/footers,
+`bump_rule=minor` → **v0.2.0 unchanged**. The +3 vs the 202 measured at `1163a8a3` is the docs correction plus
+the two ops board commits. `RELEASE-CONSENSUS-015`'s input identity still holds: the advance touches none of
+`.github/workflows/release.yml`, `.goreleaser.yaml`, `scripts/release.sh`, `docs/release.md`,
+`docs/release/`, and the notes draft is still stale at 159 non-merge / feat=2.
+
+Binding for the board row and this pass's record: candidate/tip = `28a4ac8ae448ad4398a333f0c2820db8fa741165`.
+No tag, no Release object, no build, no notes edit, no worker.
