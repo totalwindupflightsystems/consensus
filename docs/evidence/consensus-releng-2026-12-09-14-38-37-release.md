@@ -249,3 +249,11 @@ the two ops board commits. `RELEASE-CONSENSUS-015`'s input identity still holds:
 
 Binding for the board row and this pass's record: candidate/tip = `28a4ac8ae448ad4398a333f0c2820db8fa741165`.
 No tag, no Release object, no build, no notes edit, no worker.
+
+## Evidence and execution correction
+
+The earlier BOUND-VIA-ANCESTOR label is incorrect: run `3232417f` graded the version-preparation task `RELEASE-CONSENSUS-013` at `8ef869c1`, not the whole release candidate. The three non-bookkeeping paths changed since that judgment prevent treating it as a candidate-wide verdict. Likewise, the 7/11 battery at `b47b7d71` is historical negative evidence; its changed paths prevent calling it candidate-equivalent without further proof. Exact-candidate GitReins and a passing candidate-bound battery remain unverified.
+
+The abbreviated 205-commit census above omitted categories: the actual helper output is feat 3, fix 33, chore 40, docs 23, test 7, style 1, other-conventional 97 and non-conventional 1, totaling 205. The 97 includes board 81, evidence 8, ops 5, wip 1, shim 1 and audit 1.
+
+The mutation-order paragraph above was a plan, not a receipt: at the time of this correction, the evidence carrier had been pushed, but the proposed board refresh and ledger write had not been verified as completed. The board row still had the earlier `b84ea8cf` binding; a subsequent verified update or explicit incomplete report is required. CI for evidence carrier `64c2a19a7071fdaf6fb38f76a83044dc8c8d8f19` was in progress when checked; the green run for `28a4ac8a` does not certify that carrier.
