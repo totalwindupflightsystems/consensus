@@ -1,0 +1,11 @@
+# Consensus release readiness — 2026-12-09-08-06-15
+
+Decision: NO CUT. Measured candidate origin/main 566081e57c765c69f9baa621279b022288a9d3c6; previous tag v0.1.0 peels to 01487c2448ec778d6f7e5832beccf9f2fbb0f341. No owner authorization for v0.2.0 was established on the existing blocked cut contract RELEASE-CONSENSUS-014. Its required passing candidate-bound battery remains unverified, and SCN-CONSENSUS-037 through 040 remain pending. RELEASE-CONSENSUS-015 tracks the curated notes publication gap; RELEASE-CONSENSUS-012 tracks tier-2 coverage.
+
+Census, non-merge commits in tag..candidate: 191 total; feat 3, fix 33, chore 39, docs 19, test 7, style 1, other conventional 88, non-conventional 1. Zero breaking subjects and footers detected; marker scan is not proof of compatibility. Proposed version v0.2.0. One new feat is an ops liveness script, not necessarily a product binary feature.
+
+Repository scripts/release.sh --dry-run at the candidate exited 0, five of five preflight checks; no tag was created. Hosted CI run 48255325825 at exact candidate completed success: 11 jobs success, 2 skipped (real-LLM E2E and GitReins Tier 2). Success annotations sampled include Node 20 deprecation and GoReleaser version warnings. Hosted job success does not certify skipped gates.
+
+Dogfood: previous scenario battery recorded at b47b7d71 had 7 passes and 4 failures, including workspace escape; s2, s9 and s15 were provider-route confounded. Current candidate differs from that battery tree in docs/runbooks/README.md, docs/runbooks/sidecar-liveness.md and scripts/check-sidecar-liveness.sh, excluding .coding-hermes, .gitreins and docs/evidence. Thus exact candidate coverage and whole-tree equivalence are unverified; prior failures remain historical evidence, not a candidate pass. No battery rerun this pass.
+
+GitReins: refs/gitreins/history unavailable locally; exact-candidate verdict unverified. Previous release prep PASS run 3232417f at 8ef869c1ceb20447299411f9cba4760d75ecdec5 is carried only as task-specific historical evidence, not a candidate verdict. No release artifact built, no worker dispatched and no release published. Remote tip was rechecked at measurement; carrier and post-push CI are separate from candidate evidence.
