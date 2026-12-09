@@ -1511,3 +1511,4 @@
 {"id":1501,"timestamp":"2026-12-08T14:34:01","event_type":"task_created","task_id":"SCN-CONSENSUS-038","actor":"foreman","detail":"{\"id\":\"SCN-CONSENSUS-038\",\"status\":\"pending\"}","tick_number":null}
 {"id":1502,"timestamp":"2026-12-08T14:34:01","event_type":"task_created","task_id":"SCN-CONSENSUS-039","actor":"foreman","detail":"{\"id\":\"SCN-CONSENSUS-039\",\"status\":\"pending\"}","tick_number":null}
 {"id":1503,"timestamp":"2026-12-08T14:34:01","event_type":"task_created","task_id":"SCN-CONSENSUS-040","actor":"foreman","detail":"{\"id\":\"SCN-CONSENSUS-040\",\"status\":\"pending\"}","tick_number":null}
+{"id":1504,"timestamp":"2026-12-09T05:55:44","event_type":"task_updated","task_id":"RELEASE-CONSENSUS-014","actor":"foreman","detail":"{\"status\":\"blocked\"}","tick_number":null}
