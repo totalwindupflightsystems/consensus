@@ -1,0 +1,15 @@
+Tick consensus-readme-2026-12-10-04-09-45
+cwd: /home/kara/.hermes/stand-in/readme/consensus/wt-tip-20261210
+$ git rev-parse HEAD
+3f01a281f23bf73954f7636aa20fe9b6b9f1c5f8
+$ grep -n "This README describes" README.md
+158:**Version:** This README describes `0.1.0`, as recorded in `VERSION`.
+$ cat VERSION
+0.2.0
+$ ./bin/consensus --version
+consensus version 0.2.0
+$ git tag --sort=-creatordate
+v0.1.0
+$ git ls-remote --tags origin
+9541a9ff11c71f9bf24a10b314fb4ded43e1e8ac	refs/tags/v0.1.0
+01487c2448ec778d6f7e5832beccf9f2fbb0f341	refs/tags/v0.1.0^{}
