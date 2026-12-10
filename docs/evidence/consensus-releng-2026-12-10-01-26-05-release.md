@@ -69,7 +69,7 @@ this is the first fire of this tick, not a re-fire.
 | proposed bump if authorized | minor → `v0.2.0` (mechanical `bump_rule` only, not a decision) | 3 feat, 33 fix, 0 breaking |
 | `VERSION` / newest CHANGELOG heading | `0.2.0` / `[0.2.0]` | driver gate 3 |
 | prior live battery | `b47b7d71` (2026-12-08), 7 pass / 4 fail, 3-path product delta (`docs/runbooks/README.md`, `docs/runbooks/sidecar-liveness.md`, `scripts/check-sidecar-liveness.sh`) | candidate-adjacent negative evidence, not a passing gate |
-| tier-2 verdict | `.gitreins/history/2026-12-08/3232417f/verdict.json`: `passed=true`, `pass_class=judged`, `tier2_skipped=false`, graded commit `8ef869c1ceb20447299411f9cba4760d75ecdec5` | ancestor with the same 3-path product delta → BOUND-VIA-ANCESTOR |
+| tier-2 verdict | `.gitreins/history/2026-12-08/3232417f/verdict.json`: `passed=true`, `pass_class=judged`, `tier2_skipped=false`, graded commit `8ef869c1ceb20447299411f9cba4760d75ecdec5` | historical ancestor with a 3-path product delta; not candidate-bound |
 | curated notes draft | `docs/release/v0.2.0-notes.md`, 6490 bytes, present at the tip | `git cat-file -s` on the measured tree |
 | forge releases / tags | exactly one Release (`v0.1.0`, published 2026-12-01T20:10:52Z, non-draft, non-prerelease); remote tags `v0.1.0` → `9541a9ff` (annotated, peels `01487c24`) | `gh release list`, `git ls-remote --tags` |
 
@@ -123,8 +123,8 @@ Negative candidate-adjacent evidence, not a passing candidate-bound gate.
 
 **(c) Tier-2 coverage ruling — owner-gated, blocked.** Verdict `3232417f` (`passed=true`,
 `pass_class=judged`, `tier2_skipped=false`) was graded at `8ef869c1`; the product-path delta
-`8ef869c1..1f5752e1` is unchanged at those 3 paths, so the PASS is **BOUND-VIA-ANCESTOR**, not
-exact-candidate. The coverage debt is owned by blocked `RELEASE-CONSENSUS-012`; this pass does not transfer
+`8ef869c1..1f5752e1` is unchanged at those 3 paths, so the PASS is historical task-specific evidence, not
+candidate-bound. The coverage debt is owned by blocked `RELEASE-CONSENSUS-012`; this pass does not transfer
 the ancestor verdict.
 
 **(d) Notes-consumption wiring — UNMET.** `docs/release/v0.2.0-notes.md` (6490 bytes) exists at the tip, but
@@ -171,7 +171,6 @@ the curated-notes Known-issues material is unchanged (newest entries remain `QA-
 and `QA-CONSENSUS-27-R2` collection escalation).
 
 Lane cadence context (owner-configured surface, not filed as worker work): `git log origin/main
---since=24.hours` carries **40 releng-subject carrier commits** in the window, and this is at least the
-twentieth distinct `consensus-releng` tick id to publish carriers, against a previously reported 86400s
-cooldown. This measures carrier-producing commits, not all fires; gate stability for every one was not
+--since=24.hours` carried **40 releng-subject commits** in the window against a configured 86400s
+cooldown. This measures commit subjects, not distinct fires or all carriers; gate stability across them was not
 checked.
