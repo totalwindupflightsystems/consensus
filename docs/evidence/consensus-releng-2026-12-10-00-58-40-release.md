@@ -44,15 +44,15 @@ The helper classified the pair **CARRIER-ONLY** and explicitly left the exit to 
 definition. The trigger keys the digest on the `origin/main` SHA, which moved, so this pass ran the bounded
 carry sweep rather than a first-turn exit.
 
-Movement `a7267ebb..fe1c098b` (1 commit, the predecessor's own board carrier; its evidence commit
-`f84a6169` is the parent):
+Movement `a7267ebb..fe1c098b` (2 commits: the predecessor's evidence commit `f84a6169` and its board carrier `fe1c098b`):
 
 | commit | subject | paths | class |
 |---|---|---|---|
+| `f84a6169` | predecessor readiness evidence | `docs/evidence/consensus-releng-2026-12-10-00-39-56-release.md` | evidence |
 | `fe1c098b` | `board(releng): refresh RELEASE-CONSENSUS-014 — consensus-releng-2026-12-10-00-39-56 NO CUT carry` | `.coding-hermes/board/{tasks,events}.jsonl` | board |
 
-Product-path delta over that commit (excluding `.coding-hermes`, `.gitreins`, `releng`, `reports`,
-`docs/evidence`): **0 paths**. `git diff --name-only` names only the two board files.
+Product-path delta over those commits (excluding `.coding-hermes`, `.gitreins`, `releng`, `reports`,
+`docs/evidence`): **0 paths**. The full diff names the evidence file and two board files.
 
 This tick id appears in no ref (`git log --all --format='%h %s%n%b' | grep -c 2026-12-10-00-58-40` → 0), so
 this is the first fire of this tick, not a re-fire.
@@ -115,8 +115,7 @@ authorizes a cut and this tick carries no owner word.
 
 **(b) Candidate-bound passing live battery — UNMET.** `SCN-CONSENSUS-037..040` all remain `pending` with
 `updated_at` untouched since the 2026-12-09T03:43Z harvest, and all four resolution worktrees
-(`consensus-SCN-CONSENSUS-037..040`) still stand at base `1fede6b0`, clean, 0 commits ahead — no
-resolution work is in flight. The newest candidate-adjacent live battery remains the 2026-12-08 `b47b7d71`
+(`consensus-SCN-CONSENSUS-037..040`) still stand at base `1fede6b0`, clean, 0 commits ahead. This does not prove whether a worker is active. The newest candidate-adjacent live battery remains the 2026-12-08 `b47b7d71`
 run at 7 pass / 4 fail, whose product-path delta to this tip is the same 3 paths. Negative
 candidate-adjacent evidence, not a passing candidate-bound gate.
 
@@ -143,9 +142,11 @@ Version prep `RELEASE-CONSENSUS-013` remains `complete`; the cut contract `RELEA
 | `v0.2.0` | absent locally and on origin (driver gate 5) |
 | tag moves this pass | none |
 
-## Writes this pass
+## Write plan at drafting time
 
-1. **This evidence artifact** — `docs/evidence/consensus-releng-2026-12-10-00-58-40-release.md`, committed
+Evidence was initially committed as `2b52d809`; this revision corrects the commit-range description and avoids inferring worker activity from clean worktrees. Board refresh, audit event, ledger write and delivery were planned, not yet verified at drafting time.
+
+1. **Evidence artifact** — `docs/evidence/consensus-releng-2026-12-10-00-58-40-release.md`, committed
    from the isolated worktree by explicit path and pushed before the board write.
 2. **Board row `RELEASE-CONSENSUS-014`** — appended note (status stays `blocked`); the note carries the
    digest, the carried candidate binding `f4eeb511` at tip `fe1c098b`, the 5/5 preflight, run `48442926926`,
@@ -170,5 +171,4 @@ and `QA-CONSENSUS-27-R2` collection escalation).
 
 Lane cadence context (owner-configured surface, not filed as worker work): `git log origin/main
 --since=24.hours` shows **19 distinct consensus-releng tick ids** that published carriers in the window
-(38 releng carrier commits) against a configured 86400s cooldown — this fire is the twentieth. Twenty
-carrier-only passes in 24 hours produced no change in any of the four gates.
+(38 releng carrier commits) against a previously reported 86400s cooldown. This measures carrier-producing tick IDs, not all fires; gate stability for all 19 was not checked.
