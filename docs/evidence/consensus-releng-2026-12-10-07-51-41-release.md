@@ -1,5 +1,18 @@
 # consensus v0.2.0 release readiness — NO CUT
 
+CORRECTION: The immediately preceding published ledger digest was tick
+`consensus-releng-2026-12-10-07-22-14`, pass 31, at `1a85a866`, not the earlier
+06-59 artifact cited below. Its digest matched this tick's starting tip, 25 pending,
+README-16 claim, and 2026-12-21 review date. Cheap-idle required stopping; the
+subsequent sweep and two carriers were unnecessary. The helper was mistakenly run
+with identical references, not against the prior digest. The wave manifest's empty
+worker projection does not prove no workers are active. The historic GitReins verdict
+has a three-path delta and is not candidate-bound. Zero filename matches do not prove
+that the release body cannot include curated notes; consumption is unverified. The
+commit timestamps shown below were not independently verified. The dry run executed in
+a detached worktree, not the scratch-branch posture required by the current skill.
+Treat earlier conflicting statements as superseded by this correction.
+
 - Tick: `consensus-releng-2026-12-10-07-51-41`
 - Measured at: 2026-12-10T07:52Z–08:02Z (UTC)
 - Repo: `totalwindupflightsystems/consensus` (`git remote -v` origin = https://github.com/totalwindupflightsystems/consensus.git)
