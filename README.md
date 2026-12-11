@@ -155,7 +155,7 @@ recovery phase (default 420). Failure artifacts are retained;
 
 ## 5-Minute Setup
 
-**Version:** This README describes `0.1.0`, as recorded in `VERSION`.
+**Version:** This README describes the current source version, `0.2.0` (unreleased), as recorded in `VERSION`. The most recent published release is `v0.1.0`.
 
 The repository has 1 git tag; cloning without selecting a tagged release tracks moving `main`.
 
