@@ -1038,16 +1038,15 @@ func (h *Harness) buildPlanningMessages(ic *IterationContext, buffer *StagingBuf
 	// question, so a follow-up turn reads as a transcript of the conversation
 	// instead of a fresh question with no history.
 	messages = append(messages, history...)
-	// The pending turns are the question for this iteration, not one-shot
-	// delivery metadata. Include them on every LLM call until iteration rollover.
+	// Tool replay contains results from the whole session, including prior
+	// instructions. Put it before any new pending instruction so an old result
+	// cannot appear to answer the latest request. On a tool continuation the
+	// consumed instruction is already in history, so the result follows it.
+	messages = append(messages, toolExchanges...)
+	// Pending turns remain present on every call in this planning run.
 	for _, pending := range ic.PendingUserMessages {
 		messages = append(messages, Message{Role: "user", Content: pending.Content})
 	}
-	// SCN-CONSENSUS-010: replay the tool exchange (assistant tool call, then
-	// the tool's result) AFTER the user turn that asked for it, so a
-	// continuation turn reads as a transcript of what already happened
-	// instead of a fresh question plus a detached results blob.
-	messages = append(messages, toolExchanges...)
 	return messages
 }
 
