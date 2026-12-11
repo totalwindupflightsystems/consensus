@@ -252,3 +252,71 @@ monitoring lane): `/dev/nvme0n1p2 1.8T 1.6T 163G 91% /` — 114M is not worth a 
 3. consensus-opsprobe retirement: UNMET. The missing artifact is named and the listener snapshot was empty, but the cron search returned a port match and absence of all consumers is not proven. Retirement is proposed, not confirmed.
 4. Doctrine section quoting the violation from tick `consensus-ops-2026-12-10-10-37-47` — MET (§4).
 5. No volume deleted; sizes and retention recorded — MET (§5).
+
+## 6. Addendum — port-8090 consumer attribution (ops fire consensus-ops-2026-12-11-03-06-36)
+
+Measured 2026-12-11T03:11:47Z at tip `4b1b148e4ed53a72974c82c80d8a639896f20b23`, host
+`karaHermes-mde-7840hs`. Purpose: resolve the §3 cron pass's single `:8090` match, the only reason
+arm 3 was graded UNMET.
+
+```
+$ ss -ltn 'sport = :8090'
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+(header only, no listener)
+rc=0
+
+$ docker ps -a --filter name=cons075probe --filter name=consensus-opsprobe --format '{{.Names}}\t{{.Status}}'
+(no rows)
+rc=0
+
+$ docker volume ls --format '{{.Name}}' | grep -E 'cons075probe|consensus-opsprobe'
+cons075probe_pgdata
+consensus-opsprobe-data
+consensus-opsprobe-pgdata
+grep rc=0
+```
+
+Cron passes, scoped per pattern instead of one union grep:
+
+```
+$ jq -r '"jobs_total=\(.jobs|length)"' ~/.hermes/cron/jobs.json
+jobs_total=262
+
+$ jq -r '[paths(scalars) as $p | select((getpath($p)|type)=="string") | select(getpath($p)|test("cons075probe|consensus-opsprobe|sidecar-liveness"))]|length'
+0
+
+$ jq -r '[paths(scalars) as $p | select((getpath($p)|type)=="string") | select(getpath($p)|test(":8090"))]|length'
+1
+```
+
+The single `:8090` hit is `jobs.261.prompt`, and that job is not a consumer on this host:
+
+```
+$ jq -r '.jobs[261] | "name=\(.name)\nenabled=\(.enabled)\nhost=\(.host // .target // .hostname // "none")"' ~/.hermes/cron/jobs.json
+name=Complete Qwen4 Heretic Blackwell deployment
+enabled=false
+host=none
+```
+
+Its schedule is an elapsed one-shot (`{"kind":"once","run_at":"2026-12-10T16:53:26.550911-05:00"}`) and
+the matched sentence is an authorization about a different machine: "on master001
+(100.99.183.108) ... GPU 1 runs production Strata Qwen3.8 :8090: do not stop or alter." A second path
+matched the bare digits without a colon, `jobs.73.created_at`, a timestamp field rather than a command.
+
+Host scripts (bounded grep of `~/.hermes/scripts`, six files matched `8090|consensus-opsprobe`),
+attributed:
+
+- `monitor-cloudflared.py` (live) — line 39 is a known-ports table row
+  `8090: {"name": "qBittorrent", "risk": "HIGH", ...}`: the port's other documented meaning on this
+  host, not a consensus consumer.
+- `monitor-cloudflared.py.bak-pre-metrics-20260924`, `monitor-cloudflared.py.bak-pre-publicliveness-20261022`,
+  `monitor-cloudflared.py.bak-pre-retire-20260923` — retired backups of that same table, not executed.
+- `bunker-qa.sh.bak-qa-gitreins-2` — test-fixture prose about the app's own `8090` default; a `.bak` file.
+- `state/usage-history.jsonl` — historical metric rows.
+
+Bounded scope disclosure: this census covers the two acceptance-named methods (listener snapshot,
+cron job file) plus the host scripts directory. It does not sweep arbitrary filesystem paths for the
+string and proves nothing about other hosts.
+
+Correction to this addendum: the checks do not prove absence of all consumers, and the literal cron criterion remains unmet because the `:8090` search found one match. The match concerns master001; the snapshot showed no local listener or matching probe containers. Retirement remains proposed, not confirmed; all volumes were retained. The script listing was truncated to ten results and the individual backup and history contents were not independently verified, so the list and classifications above must not be treated as a complete or verified census. The jq pattern commands above omit the input filename; the actual commands included `/home/kara/.hermes/cron/jobs.json`.
+
