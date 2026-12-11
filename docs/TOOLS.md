@@ -42,6 +42,14 @@ Override policy (intentional, by design):
   `tools_registry` — including operator-registered tools and the shell
   aliases seeded by migration 035 — keeps whatever an operator set.
 
+The native `bash`, `shell`, and `exec` handlers require Linux bubblewrap
+(`bwrap` on the server's PATH) and working unprivileged namespaces. Commands
+run with the host filesystem mounted read-only and the session workspace
+writable; the network namespace is isolated. If bubblewrap is unavailable or
+cannot start, the tool fails closed instead of running an unrestricted shell.
+This does not protect host file contents from being read and does not apply to
+other handler types. Do not treat it as a complete hostile-code sandbox.
+
 This is enforced by `TestReservedBuiltinsAreProductOwned` (SQLite) and
 `TestPostgresMigration034BuiltinRepair` (Postgres, runs in the CI
 `Postgres Integration` job). If you need a filesystem tool permanently
