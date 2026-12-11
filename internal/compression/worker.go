@@ -483,8 +483,8 @@ func (w *Worker) processOne(ctx context.Context, item *QueueItem) error {
 	// reply must NEVER be stored as summary_text: retry once, then fail the
 	// queue item loudly (pollAndProcess marks it failed) so the compressed
 	// record cannot ship with a useless summary.
-	if IsDegenerateSummary(summary) {
-		slog.Warn("compression: degenerate summarizer reply, retrying once",
+	if strings.TrimSpace(summary) == "" || IsDegenerateSummary(summary) {
+		slog.Warn("compression: empty or degenerate summarizer reply, retrying once",
 			"event_id", item.EventID,
 			"model", summaryModel,
 			"reply_len", len(summary),
@@ -493,8 +493,8 @@ func (w *Worker) processOne(ctx context.Context, item *QueueItem) error {
 		if err != nil {
 			return fmt.Errorf("summarize (retry after degenerate reply): %w", err)
 		}
-		if IsDegenerateSummary(summary) {
-			return fmt.Errorf("summarizer replied with the degenerate no-content fallback for non-empty event %d (model %s); refusing to store it as summary_text",
+		if strings.TrimSpace(summary) == "" || IsDegenerateSummary(summary) {
+			return fmt.Errorf("summarizer replied with an empty or degenerate no-content fallback for non-empty event %d (model %s); refusing to store it as summary_text",
 				item.EventID, summaryModel)
 		}
 	}
@@ -534,6 +534,9 @@ func (w *Worker) processOne(ctx context.Context, item *QueueItem) error {
 
 // acceptSummary writes the accepted summary to memory_events and display_modes.
 func (w *Worker) acceptSummary(ctx context.Context, item *QueueItem, sessionID, summary string, tier DisplayTier) error {
+	if strings.TrimSpace(summary) == "" {
+		return fmt.Errorf("refusing to accept empty summary for event %d", item.EventID)
+	}
 	// Update memory_events.summary_text
 	// This requires the compression_worker role (GRANT UPDATE summary_text ON memory_events TO compression_worker)
 	err := w.db.Exec(ctx,
@@ -542,6 +545,13 @@ func (w *Worker) acceptSummary(ctx context.Context, item *QueueItem, sessionID, 
 	)
 	if err != nil {
 		return fmt.Errorf("update summary_text: %w", err)
+	}
+	row, err := w.db.QueryRow(ctx, `SELECT summary_text FROM memory_events WHERE id = $1`, item.EventID)
+	if err != nil {
+		return fmt.Errorf("verify summary_text: %w", err)
+	}
+	if toString(row["summary_text"]) != summary {
+		return fmt.Errorf("summary_text was not persisted for event %d", item.EventID)
 	}
 
 	// Update display_modes to compressed
