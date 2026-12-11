@@ -22,6 +22,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"sort"
@@ -298,11 +300,61 @@ func ResolveWorkspacePath(workspace, relative string) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("workspace %q: %w", workspace, err)
 	}
-	full := filepath.Join(root, cleaned)
-	if full != root && !strings.HasPrefix(full, root+string(filepath.Separator)) {
-		return "", fmt.Errorf("path %q escapes the session workspace", relative)
+	root, err = filepath.EvalSymlinks(root)
+	if err != nil {
+		return "", fmt.Errorf("workspace %q: %w", workspace, err)
 	}
-	return full, nil
+	current := root
+	parts := strings.Split(cleaned, string(filepath.Separator))
+	for i, part := range parts {
+		candidate := filepath.Join(current, part)
+		resolved, resolveErr := filepath.EvalSymlinks(candidate)
+		if resolveErr != nil {
+			if !errors.Is(resolveErr, os.ErrNotExist) {
+				return "", fmt.Errorf("path %q: %w", relative, resolveErr)
+			}
+			// A dangling symlink is not a missing file: never create through it.
+			if _, statErr := os.Lstat(candidate); statErr == nil || !errors.Is(statErr, os.ErrNotExist) {
+				return "", fmt.Errorf("path %q: cannot resolve symlink or path: %w", relative, resolveErr)
+			}
+			return filepath.Join(append([]string{current}, parts[i:]...)...), nil
+		}
+		rel, relErr := filepath.Rel(root, resolved)
+		if relErr != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+			return "", fmt.Errorf("path %q escapes the session workspace", relative)
+		}
+		current = resolved
+	}
+	return current, nil
+}
+
+// openWorkspacePath binds the actual operation to a directory handle. Resolving
+// a path alone is not a security boundary: a concurrent symlink swap must still
+// be checked by os.Root at the time of every file and directory operation.
+func openWorkspacePath(params map[string]any, workspace, handler string) (*os.Root, string, string, error) {
+	rootPath, err := filepath.Abs(workspace)
+	if err != nil {
+		return nil, "", "", fmt.Errorf("%s: workspace: %w", handler, err)
+	}
+	rootPath, err = filepath.EvalSymlinks(rootPath)
+	if err != nil {
+		return nil, "", "", fmt.Errorf("%s: workspace: %w", handler, err)
+	}
+	root, err := os.OpenRoot(rootPath)
+	if err != nil {
+		return nil, "", "", fmt.Errorf("%s: workspace: %w", handler, err)
+	}
+	full, err := requiredPathParam(params, rootPath, handler)
+	if err != nil {
+		_ = root.Close()
+		return nil, "", "", err
+	}
+	rel, err := filepath.Rel(rootPath, full)
+	if err != nil {
+		_ = root.Close()
+		return nil, "", "", err
+	}
+	return root, rel, full, nil
 }
 
 // ============================================================================
@@ -348,10 +400,11 @@ func requiredPathParam(params map[string]any, workspace, handler string) (string
 // workspace, creating parent directories. This is the tool the measured repro
 // could not get to happen at all.
 func nativeWriteFile(_ context.Context, params map[string]any, workspace string) (string, error) {
-	full, err := requiredPathParam(params, workspace, "write_file")
+	root, name, full, err := openWorkspacePath(params, workspace, "write_file")
 	if err != nil {
 		return "", err
 	}
+	defer func() { _ = root.Close() }()
 
 	content, present, err := nativeTextParam(params, "content", "contents", "text", "data")
 	if err != nil {
@@ -361,12 +414,12 @@ func nativeWriteFile(_ context.Context, params map[string]any, workspace string)
 		return "", fmt.Errorf("write_file: parameter %q is required", "content")
 	}
 
-	if dir := filepath.Dir(full); dir != "" {
-		if err := os.MkdirAll(dir, 0o755); err != nil {
+	if dir := filepath.Dir(name); dir != "." {
+		if err := root.MkdirAll(dir, 0o755); err != nil {
 			return "", fmt.Errorf("write_file: create %q: %w", dir, err)
 		}
 	}
-	if err := os.WriteFile(full, []byte(content), 0o644); err != nil {
+	if err := root.WriteFile(name, []byte(content), 0o644); err != nil {
 		return "", fmt.Errorf("write_file: write %q: %w", full, err)
 	}
 
@@ -381,11 +434,12 @@ func nativeWriteFile(_ context.Context, params map[string]any, workspace string)
 // write/verify loop a model needs to satisfy "the file exists with this
 // content" without shelling out.
 func nativeReadFile(_ context.Context, params map[string]any, workspace string) (string, error) {
-	full, err := requiredPathParam(params, workspace, "read_file")
+	root, name, _, err := openWorkspacePath(params, workspace, "read_file")
 	if err != nil {
 		return "", err
 	}
-	content, err := os.ReadFile(full)
+	defer func() { _ = root.Close() }()
+	content, err := root.ReadFile(name)
 	if err != nil {
 		return "", fmt.Errorf("read_file: %w", err)
 	}
@@ -396,10 +450,11 @@ func nativeReadFile(_ context.Context, params map[string]any, workspace string) 
 // default the fragment must be unique; callers that intentionally replace all
 // occurrences can pass replace_all=true.
 func nativeEditFile(_ context.Context, params map[string]any, workspace string) (string, error) {
-	full, err := requiredPathParam(params, workspace, "edit_file")
+	root, name, full, err := openWorkspacePath(params, workspace, "edit_file")
 	if err != nil {
 		return "", err
 	}
+	defer func() { _ = root.Close() }()
 	old, present, err := nativeTextParam(params, "old_string", "old", "find")
 	if err != nil {
 		return "", fmt.Errorf("edit_file: %w", err)
@@ -415,7 +470,12 @@ func nativeEditFile(_ context.Context, params map[string]any, workspace string) 
 		return "", fmt.Errorf("edit_file: parameter %q is required", "new_string")
 	}
 
-	content, err := os.ReadFile(full)
+	file, err := root.OpenFile(name, os.O_RDWR, 0)
+	if err != nil {
+		return "", fmt.Errorf("edit_file: open %q: %w", full, err)
+	}
+	defer func() { _ = file.Close() }()
+	content, err := io.ReadAll(file)
 	if err != nil {
 		return "", fmt.Errorf("edit_file: read %q: %w", full, err)
 	}
@@ -431,7 +491,13 @@ func nativeEditFile(_ context.Context, params map[string]any, workspace string) 
 	if !replaceAll {
 		updated = strings.Replace(string(content), old, newText, 1)
 	}
-	if err := os.WriteFile(full, []byte(updated), 0o644); err != nil {
+	if _, err := file.Seek(0, io.SeekStart); err != nil {
+		return "", fmt.Errorf("edit_file: seek %q: %w", full, err)
+	}
+	if err := file.Truncate(0); err != nil {
+		return "", fmt.Errorf("edit_file: truncate %q: %w", full, err)
+	}
+	if _, err := io.WriteString(file, updated); err != nil {
 		return "", fmt.Errorf("edit_file: write %q: %w", full, err)
 	}
 	return fmt.Sprintf("edited %d occurrence(s) in %s", matches, filepath.ToSlash(filepath.Base(full))), nil
@@ -480,18 +546,30 @@ func nativeGlob(_ context.Context, params map[string]any, workspace string) (str
 	if err != nil {
 		return "", err
 	}
-	matches, err := filepath.Glob(fullPattern)
+	rootPath, err := filepath.Abs(workspace)
+	if err != nil {
+		return "", fmt.Errorf("glob: workspace: %w", err)
+	}
+	root, err := os.OpenRoot(rootPath)
+	if err != nil {
+		return "", fmt.Errorf("glob: workspace: %w", err)
+	}
+	defer func() { _ = root.Close() }()
+	name, err := filepath.Rel(rootPath, fullPattern)
+	if err != nil {
+		return "", fmt.Errorf("glob: resolve pattern: %w", err)
+	}
+	matches, err := fs.Glob(root.FS(), filepath.ToSlash(name))
 	if err != nil {
 		return "", fmt.Errorf("glob: invalid pattern: %w", err)
 	}
-	root, _ := filepath.Abs(workspace)
 	relative := make([]string, 0, len(matches))
 	for _, match := range matches {
-		rel, relErr := filepath.Rel(root, match)
-		if relErr != nil {
-			return "", fmt.Errorf("glob: resolve result %q: %w", match, relErr)
+		// Glob includes final symlink names without following them. Filter out
+		// targets the rooted filesystem cannot safely resolve, including dangling links.
+		if _, err := root.Stat(match); err == nil {
+			relative = append(relative, filepath.ToSlash(match))
 		}
-		relative = append(relative, filepath.ToSlash(rel))
 	}
 	encoded, err := json.Marshal(relative)
 	if err != nil {
