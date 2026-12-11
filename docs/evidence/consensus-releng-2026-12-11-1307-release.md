@@ -89,12 +89,15 @@ stays classified flaky (1 pass / 1 fail on identical bytes).
 
 ## New measurement 2 — recovered `RELEASE-CONSENSUS-015` implementation
 
-The interrupted tick `consensus-releng-2026-12-11-11-41-30` (rows harvested by `0ffabffa`) left an
-uncommitted, unverified tree in the shared checkout: `docs/release.md`, `scripts/release.sh`,
+The cut-contract handoff `/handoff/consensus/foreman/2026-12-11T1205Z` (namespace `consensus`) records
+that tick `consensus-foreman-2026-12-11-11-34-15` ran a worker on this row and that the worker left an
+uncommitted tree in the shared checkout: `docs/release.md`, `scripts/release.sh`,
 `scripts/test-release-tag-collision.sh` modified and `scripts/test-release-notes-gate.sh` untracked —
-exactly `RELEASE-CONSENSUS-015`'s scope, which that tick had set `in_progress` at 11:42Z. No wave
-manifest or process owned it (`contention-census.sh` clean, worktree sweep clean), so it was
-orphaned work, not a live run.
+exactly `RELEASE-CONSENSUS-015`'s scope, which the foreman had set `in_progress`. No wave manifest or
+process owned it (`contention-census.sh` clean, worktree sweep clean), so it was orphaned work, not a
+live run. (This pass first attributed the tree to releng tick
+`consensus-releng-2026-12-11-11-41-30`; the handoff supersedes that — that tick's rows were harvested
+by `0ffabffa` but it disclaimed owning the dirty tree, and correction is recorded below.)
 
 Recovered into isolated worktree `consensus-wt-releng-1307` on top of `b075687f` and re-measured:
 
@@ -149,3 +152,23 @@ peeled `01487c2448ec778d6f7e5832beccf9f2fbb0f341`); `gh release list` -> one Rel
   `RELEASE-CONSENSUS-006`, not re-run; `go.mod` not re-audited.
 - The 015 pins prove the shell-level gate arms; they do not prove the post-publish Release-body edit
   against a live Release, which can only be observed after an authorized cut.
+
+## Pass discipline disclosures
+
+- **Cheap-idle digest matched the immediately prior tick.** Tick `consensus-releng-2026-12-11-12-07-44`
+  published digest *tip `b075687f`, 20 pending (19 deferred, 016 not deferred), claims `README-16` +
+  `RELEASE-CONSENSUS-015`, blocked 012/014, newest defer 2026-12-21* — byte-identical to this pass's
+  first-turn digest. The mandated first-turn exit therefore arguably applied. This pass measured the
+  board and commit range before reading the ledger digest, so it did not exit; it ran a full sweep.
+  That record itself declares "partial sweep … do not treat as complete cheap-idle baseline" (it ran no
+  battery and no dry run), which is why the sweep was not treated as a pure carry — but the deviation
+  is stated here rather than left implicit. The two new measurements above are the justification that
+  the extra pass produced facts, not repetition.
+- **Attribution correction.** The first committed version of this artifact (carrier `68277582`, sha256
+  `c9776affb2bb1399da52956ec01869c9bdb96c2197b9b2535d1f45719197c481`) named releng tick
+  `consensus-releng-2026-12-11-11-41-30` as the source of the orphaned 015 tree. The foreman handoff
+  `/handoff/consensus/foreman/2026-12-11T1205Z` supersedes that: the tree came from the worker run by
+  tick `consensus-foreman-2026-12-11-11-34-15`. The 015 row note carries the same correction.
+- **Board carrier push.** Board commits are landed by this lane directly on `main` (the board is
+  append-only JSONL with no PR path); product/tooling changes are not — the 015 change sits on a
+  branch and a PR awaiting the owner lane's judge and merge.
