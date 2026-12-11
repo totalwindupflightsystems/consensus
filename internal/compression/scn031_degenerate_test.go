@@ -176,6 +176,9 @@ func TestWorkerProcessOne_DegenerateReplyRetriesOnceAndStoresGenuineSummary(t *t
 			return nil, nil
 		},
 		queryRowFn: func(ctx context.Context, query string, args ...any) (db.Row, error) {
+			if strings.Contains(query, "SELECT summary_text") {
+				return db.Row{"summary_text": genuine}, nil
+			}
 			return db.Row{
 				"id":         int64(100),
 				"content":    stagedPayload,

@@ -214,6 +214,9 @@ func TestWorkerProcessOne_Accept(t *testing.T) {
 			return nil, nil
 		},
 		queryRowFn: func(ctx context.Context, query string, args ...any) (db.Row, error) {
+			if strings.Contains(query, "SELECT summary_text") {
+				return db.Row{"summary_text": "Summary of: Test content that will be compressed."}, nil
+			}
 			return db.Row{
 				"id":         int64(100),
 				"content":    "Test content that will be compressed.",
@@ -394,6 +397,9 @@ func TestWorkerProcessOneWithMockServer(t *testing.T) {
 			return nil, nil
 		},
 		queryRowFn: func(ctx context.Context, query string, args ...any) (db.Row, error) {
+			if strings.Contains(query, "SELECT summary_text") {
+				return db.Row{"summary_text": "This is a compressed summary of the original content."}, nil
+			}
 			return db.Row{
 				"id":         int64(100),
 				"content":    "Original test content that needs compression.",

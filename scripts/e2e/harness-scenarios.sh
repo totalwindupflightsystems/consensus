@@ -282,12 +282,9 @@ if [ "$ATTACH" -eq 1 ]; then
 else
   # DK is resolved (and health-probed) by the preflight above; the boot below
   # passes it to the server as both CONSENSUS_API_KEY and DEEPSEEK_API_KEY.
-if [ -n "${HARNESS_PROVIDER_BASE_URL:-}" ]; then
-  export CONSENSUS_LLM_BASE_URL="$HARNESS_PROVIDER_BASE_URL"
-fi
-if [ -n "${HARNESS_MODEL:-${CONSENSUS_MODEL:-}}" ]; then
-  export CONSENSUS_LLM_MODEL="${HARNESS_MODEL:-$CONSENSUS_MODEL}"
-fi
+# Run against the same provider and model that passed preflight, including defaults.
+export CONSENSUS_LLM_BASE_URL="$PH_BASE"
+export CONSENSUS_LLM_MODEL="$PH_MODEL"
 # CONSENSUS_API_KEY outranks inherited provider-specific keys in config resolution.
 unset OPENROUTER_API_KEY
 CONSENSUS_API_KEY="$DK" DEEPSEEK_API_KEY="$DK" \
@@ -1017,7 +1014,9 @@ YAML
   # otherwise win on the `ORDER BY cost_per_m_out ASC` tiebreak (unspecified
   # order at equal cost), sending the summarizer at an unrouteable embedding
   # model — so the scenario model is seeded at cost -1.0 to win deterministically.
-  sqlite3 "$DB" "INSERT OR IGNORE INTO model_registry (model_id, tier, max_context, cost_per_m_in, cost_per_m_out, enabled) VALUES ('$smodel', 1, 200000, -1.0000, -1.0000, 1);" \
+  # The model may already exist at another tier; update the scratch registry
+  # as well as inserting missing models so the worker selects this chat model.
+  sqlite3 "$DB" "INSERT INTO model_registry (model_id, tier, max_context, cost_per_m_in, cost_per_m_out, enabled) VALUES ('$smodel', 1, 200000, -1.0000, -1.0000, 1) ON CONFLICT(model_id) DO UPDATE SET tier=1, cost_per_m_out=-1.0000, enabled=1;" \
     || { emit "$sc" fail "could not seed model_registry for summarizer model $smodel"; return 1; }
 
   ev_id=$(sqlite3 "$DB" "SELECT id FROM memory_events WHERE session_id='$sid' AND content != '' ORDER BY id DESC LIMIT 1;")
