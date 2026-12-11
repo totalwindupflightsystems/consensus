@@ -1,0 +1,19 @@
+PROVIDER-HEALTH: OK status=200 body="{\"id\":\"9efedb26-769b-4a24-9d3a-19d691625645\",\"object\":\"chat.completion\",\"created\":1796994690,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"The\"},\"logprobs\":null,\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":36,\"completion_tokens\":1,\"total_tokens\":37,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":1},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":36},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}" base_url=https://api.deepseek.com/v1 model=deepseek-v4-flash
+server up on :18460 (pid 1926409)
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s9_compaction (not selected)
+--- s10_mcp_tool_call
+{"scenario":"s10_mcp_tool_call","status":"fail","detail":"MCP result/idle not observed: token=SCN-S10-MCP-ECHO status=idle matching_results=0 sid=a81a95a1-4a84-4e02-b315-5dd757a19a7d; last_tool_error=bash: go_native \"bash\": shell: exit code 7: curl: (7) Failed to connect to 127.0.0.1 port 18460 after 0 ms: Could not connect to server; no audit_logs.error_message"}
+--- s13_concurrent_sessions (not selected)
+--- s15_task_completion (not selected)
+=== summary ===
+s10_mcp_tool_call=FAIL
+scenarios run: 1
+failures: 1
+S10_RC=1
