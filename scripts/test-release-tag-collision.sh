@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 #
 # scripts/test-release-tag-collision.sh — automated pin for the release.sh
-# preflight [5/5] tag-collision gate (board row CHORE-RELEASE-011-TEST).
+# preflight [6/6] tag-collision gate (board row CHORE-RELEASE-011-TEST).
 #
-# Why: Release.sh check [5/5] validates that the cut tag exists on NEITHER
+# Why: Release.sh check [6/6] validates that the cut tag exists on NEITHER
 # the local refs NOR origin before any release (judge run 1fc36f5b for
 # RELEASE-CONSENSUS-011 named this as its one uncovered failure path — no
 # test exercised scripts/release.sh, so a refactor could silently drop the
@@ -17,7 +17,7 @@
 #
 #   1. local-collision   — refs/tags/v0.1.0 exists locally  → REFUSED, rc != 0
 #   2. origin-collision  — tag exists on origin             → REFUSED, rc != 0
-#   3. free              — tag absent on both surfaces      → rc 0, OK [5/5],
+#   3. free              — tag absent on both surfaces      → rc 0, OK [6/6],
 #                           dry-run creates no tag (no false refusal)
 #   4. network-fail      — ls-remote errors (rc 128)        → fail closed rc != 0
 #
@@ -111,7 +111,7 @@ chmod +x "${STUBBIN}/git"
 cat > "${STUBBIN}/gh" <<'STUB'
 #!/usr/bin/env bash
 # gh stub: only release.sh's `run list` query is needed; always answer with a
-# successful run id so the harness isolates the [5/5] gate.
+# successful run id so the harness isolates the [6/6] gate.
 if [ "$1" = "run" ] && [ "$2" = "list" ]; then
   if [ "${STUB_GH_RC:-0}" -ne 0 ]; then exit "${STUB_GH_RC}"; fi
   printf '9999999999\n'
@@ -132,8 +132,10 @@ setup_repo() { # setup_repo <dir> — throwaway repo with a promotable VERSION
   printf '%s\n\n%s\n' \
     '## [Unreleased]' \
     '## [0.1.0] — 2026-01-01' > "$dir/CHANGELOG.md"
+  mkdir -p "$dir/docs/release"
+  printf '# consensus v%s\n' "$VERSION_UNDER_TEST" > "$dir/docs/release/v${VERSION_UNDER_TEST}-notes.md"
   printf '# throwaway repo\n' > "$dir/README.md"
-  git -C "$dir" add VERSION CHANGELOG.md README.md
+  git -C "$dir" add VERSION CHANGELOG.md README.md docs/release
   git -C "$dir" commit -q -m "test: seed release preflight fixture"
 }
 
@@ -200,12 +202,12 @@ assert_free() {
     return
   fi
   local ok=1
-  grep -q 'OK  \[5/5\]' "${TMPROOT}/out-${label}.txt" || ok=0
+  grep -q 'OK  \[6/6\]' "${TMPROOT}/out-${label}.txt" || ok=0
   grep -q 'Preflight passed' "${TMPROOT}/out-${label}.txt" || ok=0
   grep -q 'Dry run: no tag was created' "${TMPROOT}/out-${label}.txt" || ok=0
   if [ "$ok" -eq 1 ] \
      && ! $REAL_GIT -C "$repo" show-ref --verify --quiet "refs/tags/v${VERSION_UNDER_TEST}"; then
-    record pass "$label" "exit 0; OK [5/5]; dry-run created no tag"
+    record pass "$label" "exit 0; OK [6/6]; dry-run created no tag"
   else
     record fail "$label" "expected dry-run pass with no tag: out=[${out:0:200}]"
   fi
@@ -240,5 +242,5 @@ if [ "$FAILURES" -gt 0 ]; then
   echo "tag-collision gate pin FAILED ($FAILURES failure(s))" >&2
   exit 1
 fi
-echo "tag-collision gate [5/5] pinned: refusals and no-false-refuse verified"
+echo "tag-collision gate [6/6] pinned: refusals and no-false-refuse verified"
 exit 0

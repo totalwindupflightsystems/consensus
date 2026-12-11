@@ -8,9 +8,10 @@
 #   2. remote parity 0/0           — HEAD == origin/main (no unpushed/unpulled work)
 #   3. VERSION == newest numeric
 #      CHANGELOG heading           — the cut tag must match the promoted section
-#   4. CI green on HEAD            — a real successful GitHub Actions run for the
+#   4. release notes               — versioned draft exists and names this release
+#   5. CI green on HEAD            — a real successful GitHub Actions run for the
 #                                    exact HEAD SHA (branch labels are not trusted)
-#   5. tag collision               — refs/tags/${VERSION} must not already exist
+#   6. tag collision               — refs/tags/${VERSION} must not already exist
 #                                    locally or on origin (a stale VERSION must
 #                                    never score a green preflight for a tag
 #                                    that already shipped)
@@ -70,7 +71,7 @@ cd "$REPO_ROOT"
 
 # --- Preflight 1: clean tree --------------------------------------------------
 if ! git status --porcelain --untracked-files=normal | grep -q .; then
-  echo "OK  [1/5] clean tree"
+  echo "OK  [1/6] clean tree"
 else
   echo "REFUSED: check 'clean tree' failed — working tree has uncommitted changes:" >&2
   git status --porcelain --untracked-files=normal | sed 's/^/    /' >&2
@@ -86,7 +87,7 @@ git fetch origin main >/dev/null 2>&1 || {
 HEAD_SHA="$(git rev-parse HEAD)"
 MAIN_SHA="$(git rev-parse origin/main 2>/dev/null || echo 'unresolvable')"
 if [ "$HEAD_SHA" = "$MAIN_SHA" ]; then
-  echo "OK  [2/5] remote parity 0/0 (HEAD == origin/main at ${HEAD_SHA:0:12})"
+  echo "OK  [2/6] remote parity 0/0 (HEAD == origin/main at ${HEAD_SHA:0:12})"
 else
   AHEAD="$(git rev-list --count "origin/main..HEAD" 2>/dev/null || echo '?')"
   BEHIND="$(git rev-list --count "HEAD..origin/main" 2>/dev/null || echo '?')"
@@ -108,7 +109,7 @@ NEWEST_HEADING="$(awk '/^## \[/ { if ($2 != "[Unreleased]") { print $2; exit } }
 NEWEST_VERSION="${NEWEST_HEADING#[}"   # strip leading  [
 NEWEST_VERSION="${NEWEST_VERSION%]}"   # strip trailing ]
 if [ "$VERSION" = "$NEWEST_VERSION" ]; then
-  echo "OK  [3/5] VERSION (${VERSION}) matches newest CHANGELOG heading (${NEWEST_HEADING})"
+  echo "OK  [3/6] VERSION (${VERSION}) matches newest CHANGELOG heading (${NEWEST_HEADING})"
 else
   echo "REFUSED: check 'version consistency' failed — VERSION is ${VERSION} but the newest numeric CHANGELOG heading is ${NEWEST_HEADING}" >&2
   echo "    Promote [Unreleased] into a [${VERSION}] section (or bump VERSION), commit, and re-run. See docs/release.md." >&2
@@ -117,20 +118,35 @@ fi
 
 TAG="v${VERSION}"
 
-# --- Preflight 4: a successful CI run exists for the exact HEAD SHA -----------
+# --- Preflight 4: release notes match this version ----------------------------
+NOTES_FILE="docs/release/${TAG}-notes.md"
+if [ ! -f "$NOTES_FILE" ] || [ ! -r "$NOTES_FILE" ]; then
+  echo "REFUSED: check 'release notes' failed — missing or unreadable ${NOTES_FILE}" >&2
+  exit 1
+fi
+# Compare the highest numeric version, not the last mention: notes may also
+# describe older releases later in the document.
+if ! NEWEST_NOTES_VERSION="$(grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' "$NOTES_FILE" | sort -V | tail -n 1)" \
+   || [ "$NEWEST_NOTES_VERSION" != "$TAG" ]; then
+  echo "REFUSED: check 'release notes' failed — ${NOTES_FILE} must name ${TAG} as its newest version" >&2
+  exit 1
+fi
+echo "OK  [4/6] release notes ${NOTES_FILE} match ${TAG}"
+
+# --- Preflight 5: a successful CI run exists for the exact HEAD SHA -----------
 # Trust the commit SHA, never a local branch label: ask GitHub for runs whose
 # head_sha equals HEAD and require at least one successful CI run.
 if CI_RUN_ID="$(gh run list --repo "$REPO_SLUG" --commit "$HEAD_SHA" \
       --workflow ci.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId' 2>/dev/null)" \
    && [ -n "$CI_RUN_ID" ] && [ "$CI_RUN_ID" != "null" ]; then
-  echo "OK  [4/5] CI green on HEAD (run $CI_RUN_ID succeeded for ${HEAD_SHA:0:12})"
+  echo "OK  [5/6] CI green on HEAD (run $CI_RUN_ID succeeded for ${HEAD_SHA:0:12})"
 else
   echo "REFUSED: check 'CI green on HEAD' failed — no successful ci.yml run found for commit ${HEAD_SHA:0:12} on ${REPO_SLUG}" >&2
   echo "    Wait for CI to finish on this exact SHA (push it first if needed), then re-run." >&2
   exit 1
 fi
 
-# --- Preflight 5: tag collision — the cut tag must not already exist ----------
+# --- Preflight 6: tag collision — the cut tag must not already exist ----------
 # The cut command `git tag -a "${TAG}" && git push origin "${TAG}"` can only
 # succeed when refs/tags/${TAG} exists on NEITHER surface. Validate BOTH —
 # local refs AND origin — in BOTH --dry-run and non-dry-run mode, and refuse
@@ -151,7 +167,7 @@ elif [ "$TAG_RC" != "2" ]; then
   echo "REFUSED: check 'tag collision' failed — 'git ls-remote --tags --exit-code origin refs/tags/${TAG}' exited ${TAG_RC} (network or auth error?)" >&2
   exit 1
 fi
-echo "OK  [5/5] tag ${TAG} is free (no local or origin tag)"
+echo "OK  [6/6] tag ${TAG} is free (no local or origin tag)"
 
 # --- Result -------------------------------------------------------------------
 echo ""

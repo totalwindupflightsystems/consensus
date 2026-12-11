@@ -59,8 +59,11 @@ The script fails closed, naming the failing check, if any of these is untrue:
    unpushed, nothing unpulled);
 3. **version consistency** — `VERSION` equals the newest numeric CHANGELOG
    heading, i.e. the prep commit from step 1 landed;
-4. **CI green on HEAD** — a successful `ci.yml` GitHub Actions run exists for
-   the exact HEAD SHA (queried by SHA, never by branch label).
+4. **release notes** — `docs/release/v${VERSION}-notes.md` exists, names the
+   target version, and has no newer numeric version mention;
+5. **CI green on HEAD** — a successful `ci.yml` GitHub Actions run exists for
+   the exact HEAD SHA (queried by SHA, never by branch label);
+6. **tag collision** — the tag is absent locally and on origin.
 
 On success it prints the exact tag command. Run it without `--dry-run` (or run
 the printed command by hand) to create the local annotated tag.
@@ -83,6 +86,21 @@ gh run list --repo totalwindupflightsystems/consensus --workflow release.yml
 A green `Release / GoReleaser Release` run on the tagged SHA is the expected
 outcome (the tag-validation step refuses any `GITHUB_REF_NAME` that does not
 start with `v[0-9]`).
+
+### 6. Apply the curated Release body after publication
+
+After the tag-triggered workflow has completed successfully and the GitHub
+Release exists, replace its generated body with the versioned notes draft:
+
+```bash
+VERSION="$(tr -d '[:space:]' < VERSION)"
+TAG="v${VERSION}"
+gh release edit "${TAG}" --repo totalwindupflightsystems/consensus --notes-file "docs/release/v${VERSION}-notes.md"
+```
+
+`docs/release/v${VERSION}-notes.md` is the source of the Release body; this
+post-publish edit does not change the assets. The v0.1.0 Release body was
+applied out-of-band in this way.
 
 ## Pre-commit guard: install once per clone, never relative
 
