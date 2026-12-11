@@ -500,12 +500,9 @@ func nativeGlob(_ context.Context, params map[string]any, workspace string) (str
 	return string(encoded), nil
 }
 
-// nativeShell runs a shell command with the workspace as its working directory
-// and returns the combined stdout/stderr.
-//
-// The workspace is the cwd, NOT a jail: a command can still reach absolute paths
-// on the host. Callers that need containment run the tool as a subprocess tool
-// with its own sandbox, not as a go_native handler.
+// nativeShell runs a shell command with only its workspace writable. Bubblewrap
+// is required: if isolation is unavailable, the command fails closed. This is
+// filesystem write isolation, not a confidentiality boundary for host reads.
 func nativeShell(ctx context.Context, params map[string]any, workspace string) (string, error) {
 	command, present, err := nativeTextParam(params, "command", "cmd", "script")
 	if err != nil {
@@ -515,17 +512,35 @@ func nativeShell(ctx context.Context, params map[string]any, workspace string) (
 		return "", fmt.Errorf("shell: parameter %q is required", "command")
 	}
 
+	root, err := filepath.Abs(workspace)
+	if err != nil {
+		return "", fmt.Errorf("shell: resolve workspace: %w", err)
+	}
+	root, err = filepath.EvalSymlinks(root)
+	if err != nil {
+		return "", fmt.Errorf("shell: resolve workspace: %w", err)
+	}
 	cfg := DefaultExternalToolConfig()
-	cfg.WorkDir = workspace
+	cfg.WorkDir = root
 
-	result, err := ExecuteExternalTool(ctx, "sh", []string{"-c", command}, cfg)
+	// A read-only mount of the host plus a writable workspace bind confines
+	// shell expansions, child programs, and symlinks as well as redirections.
+	// Do not fall back to an unconfined shell if bubblewrap cannot run.
+	result, err := ExecuteExternalTool(ctx, "bwrap", []string{
+		"--die-with-parent", "--unshare-all", "--ro-bind", "/", "/",
+		"--dev", "/dev", "--proc", "/proc", "--bind", root, root,
+		"--chdir", root, "--", "sh", "-c", command,
+	}, cfg)
 	if err != nil {
 		return "", fmt.Errorf("shell: %w", err)
 	}
 	if result.ExitCode != 0 {
-		// The output is the only diagnostic the model gets, so it travels in the
-		// error the executor records.
-		return "", fmt.Errorf("shell: exit code %d: %s", result.ExitCode, strings.TrimSpace(result.Output))
+		// Include startup failures as well as diagnostics produced by the child.
+		detail := strings.TrimSpace(result.Output)
+		if detail == "" {
+			detail = result.Error
+		}
+		return "", fmt.Errorf("shell: exit code %d: %s", result.ExitCode, detail)
 	}
 	return result.Output, nil
 }
