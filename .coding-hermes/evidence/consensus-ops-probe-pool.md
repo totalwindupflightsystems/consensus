@@ -320,3 +320,156 @@ string and proves nothing about other hosts.
 
 Correction to this addendum: the checks do not prove absence of all consumers, and the literal cron criterion remains unmet because the `:8090` search found one match. The match concerns master001; the snapshot showed no local listener or matching probe containers. Retirement remains proposed, not confirmed; all volumes were retained. The script listing was truncated to ten results and the individual backup and history contents were not independently verified, so the list and classifications above must not be treated as a complete or verified census. The jq pattern commands above omit the input filename; the actual commands included `/home/kara/.hermes/cron/jobs.json`.
 
+
+## 7. Addendum — host-wide consumer census for port 8090 and the probe volumes
+
+Tick `consensus-ops-2026-12-11-03-29-34`. Measured 2026-12-11T03:40Z–03:47Z (UTC) at tip
+`9fe2d8ba4dfd09b01ffacc1fa18c63bb33ee8b26`, host `karaHermes-mde-7840hs` (tailnet 100.97.236.14).
+Purpose: §6 disclosed that it did not sweep arbitrary filesystem paths and proved nothing about
+other consumer classes. This section closes the consumer census for the host, class by class.
+Every command is re-runnable; the rc shown is the shell status of that command.
+
+### 7a. Census literals re-measured at this tip
+
+```
+$ docker ps -a --filter name=cons075probe --filter name=consensus-opsprobe
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+rc=0            # header only: no container of either probe project
+
+$ ss -ltn 'sport = :8090'
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+rc=0            # header only: nothing listening on 8090 on any address
+
+$ docker network ls --format '{{.Name}}' | grep -E 'cons075probe|consensus-opsprobe'
+(no output)
+grep rc=1       # both probe networks absent
+
+$ docker volume ls --format '{{.Name}}' | grep -E 'cons075probe|consensus-opsprobe'
+cons075probe_pgdata
+consensus-opsprobe-data
+consensus-opsprobe-pgdata
+grep rc=0       # the three named volumes survive
+
+$ date -u +'MEASURED_TS=%Y-%m-%dT%H:%M:%SZ'
+MEASURED_TS=2026-12-11T03:42:59Z
+
+$ sudo -n du -sh /var/lib/docker/volumes/cons075probe_pgdata/_data \
+                 /var/lib/docker/volumes/consensus-opsprobe-data/_data \
+                 /var/lib/docker/volumes/consensus-opsprobe-pgdata/_data
+46M     /var/lib/docker/volumes/cons075probe_pgdata/_data
+4.0K    /var/lib/docker/volumes/consensus-opsprobe-data/_data
+67M     /var/lib/docker/volumes/consensus-opsprobe-pgdata/_data
+rc=0
+```
+
+Trajectory, not a refuted receipt: `cons075probe_pgdata` read 47M at 2026-12-11T02:44Z (§1) and 46M at
+03:42:59Z. The §2 boot/teardown at 02:49Z–02:52Z wrote and removed a container against that volume;
+`du -sh` apparent size rounds, so 47M→46M is a rounding/size-at-read difference, not a reclaim. Total
+retained: ~113M. Nothing was deleted, moved or shrunk by this fire.
+
+### 7b. Volume attachment census — no container mounts any of the three
+
+```
+$ docker ps -a --format '{{.Names}} {{.Mounts}}' | grep -E 'cons075probe|consensus-opsprobe'
+(no output)
+grep rc=1       # no container, running or stopped, references a probe volume
+```
+
+### 7c. Cron census, by the schema the file actually has
+
+The file's top level is an OBJECT with `.jobs` (262 entries) and `.updated_at`. A bare `.[]` selector
+aborts (`jq: error ... Cannot index array with string "prompt"`) — an empty or erroring result from
+that guessed shape would read exactly like "no matches", so the census is keyed on `.jobs[]` and on
+three fields, not on `.prompt` alone.
+
+```
+$ jq -r '[.jobs[] | select(((.prompt//"")+(.script//"")+(.name//"")) | test("cons075probe|consensus-opsprobe|8090"))] | length' ~/.hermes/cron/jobs.json
+1
+rc=0
+
+$ jq -r '.jobs[] | select(((.prompt//"")+(.script//"")+(.name//"")) | test("cons075probe|consensus-opsprobe|8090")) | {id,name,enabled,state,schedule,schedule_display,last_run_at,last_status,workdir}' ~/.hermes/cron/jobs.json
+{
+  "id": "f1d72a75557a",
+  "name": "Complete Qwen4 Heretic Blackwell deployment",
+  "enabled": false,
+  "state": "completed",
+  "schedule": { "kind": "once", "run_at": "2026-12-10T16:53:26.550911-05:00", "display": "once in 30m" },
+  "schedule_display": "once in 30m",
+  "last_run_at": "2026-12-10T17:15:52.047140-05:00",
+  "last_status": "ok",
+  "workdir": null
+}
+rc=0
+```
+
+Its matching sentence, extracted from the job's own prompt:
+
+```
+$ jq -r '.jobs[] | select(.id=="f1d72a75557a") | .prompt' ~/.hermes/cron/jobs.json | grep -nE '8090|master001'
+1:... on master001 (100.99.183.108) ... GPU 1 runs production Strata Qwen3.8 :8090: do not stop or alter. ...
+rc=0
+```
+
+Attribution: the sole match is a completed, disabled one-shot whose text is an authorization about a
+DIFFERENT host (master001, 100.99.183.108). It is not a consumer of port 8090 on this host. No job
+references either probe project by name.
+
+### 7d. systemd census — permission gap measured, then closed with `sudo -n`
+
+```
+$ grep -rln '8090' /home/kara/.config/systemd/user
+(no output)
+rc=1            # no user unit references 8090
+
+$ grep -rln '8090' /etc/systemd/system
+grep: /etc/systemd/system/coding-hermes-scheduler.service: Permission denied
+grep: /etc/systemd/system/hermes-gateway.service.d/90-terminal-jail-hardening.conf: Permission denied
+grep: /etc/systemd/system/watchdog.timer: Permission denied
+grep: /etc/systemd/system/watchdog.service: Permission denied
+rc=0            # but the scan was INCOMPLETE: four unit files unreadable as this user
+
+$ sudo -n grep -rln '8090' /etc/systemd/system
+(no output)
+rc=1            # gap closed: no system unit references 8090
+```
+
+The unprivileged pass is recorded because a permission-denied grep is not a clean census; the
+privileged pass is what makes 7d measured rather than partial.
+
+### 7e. Compose census — every `:8090` hit is the PRODUCT's own port, not a probe consumer
+
+```
+$ find /home/kara -maxdepth 4 -name 'docker-compose*.y*ml' -print0 | xargs -0 grep -ln ':8090'
+(46 paths, rc=0)
+```
+
+All 46 are copies of this repository's `docker-compose.prod.yml` (the canonical checkout, 40+ project
+and releng worktrees, and one `dexdat/dexdat-core/consensus-dep` copy). That file publishes `8090:8090`
+for the consensus application itself — the deployment port `deploy/README.md` documents — and is not a
+consumer of the retired probe stack. No compose file on this host defines a `consensus-opsprobe`
+or `cons075probe` service.
+
+### 7f. Arm-3 regrade and the one clause that remains unsatisfiable here
+
+Arm 3 requires "either a recreate from a recipe committed into the repo ... or an explicit retirement
+decision that names the missing artifact with its ENOENT path and proves nothing on the host depends on
+its port 8090 (`ss -ltn`, and a jq pass over `~/.hermes/cron/jobs.json` finding no match)".
+
+Measured, in totality for this host: no listener on 8090 (7a), no container publishing or mounting
+anything from either probe project (7a, 7b), no systemd user or system unit (7d), no cron consumer
+(7c — the single string match is an authorization about master001), and no compose definition of
+either probe stack (7e). Volume sizes and the ENOENT retirement decision stand as §1/§3/§5 describe.
+
+The literal clause "a jq pass ... finding no match" is NOT satisfied and cannot be satisfied from this
+lane: the one match is an unrelated, completed, disabled cron job whose prompt refers to another host,
+and making the pass return zero would require editing or deleting that owner's job — a mutation outside
+this row's authority and outside the ops lane charter. This is an unsatisfiable-by-construction
+criterion, not a measurement gap. It needs an owner ruling: either accept the §6+§7 attribution as the
+satisfying evidence for the port-dependency arm, or reword the clause (for example: "no job that names
+either probe project, and any bare-port match attributed to another host"). Until then arm 3 stays
+UNMET on the literal text and the row stays pending.
+
+Retirement is therefore evidenced but NOT confirmed by this fire: `consensus-opsprobe` is retired as a
+stopped scratch stack with no reconstructable recipe (§3) and no measured consumer on this host (§7),
+but the literal acceptance clause above is unmet. No volume was deleted; port 8090 is left unreserved
+because a future consensus deployment on this host would want it (§3).
