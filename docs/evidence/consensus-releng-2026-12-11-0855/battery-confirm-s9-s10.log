@@ -1,0 +1,24 @@
+PROVIDER-HEALTH: OK status=200 body="{\"id\":\"7b96f5ac-8e67-4bc3-a4f6-81d91683e13e\",\"object\":\"chat.completion\",\"created\":1796980008,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"The\"},\"logprobs\":null,\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":36,\"completion_tokens\":1,\"total_tokens\":37,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":1},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":36},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}" base_url=https://api.deepseek.com/v1 model=deepseek-v4-flash
+server up on :18460 (pid 2734771)
+--- s1_write_file (not selected)
+--- s2_read_file (not selected)
+--- s3_bash (not selected)
+--- s4_conversation_loop (not selected)
+--- s5_containment (not selected)
+--- s6_approve_resume (not selected)
+--- s8_restart_durability (not selected)
+--- s9_compaction
+s9: embeddings stub up on :52061 (chat proxied live to https://api.deepseek.com/v1)
+s9: server rebooted behind the stub; compression worker enabled
+s9: seeded compression_queue id=1 event=2 (summarizer model=deepseek-v4-flash)
+{"scenario":"s9_compaction","status":"pass","detail":"tokens_used_in=3427 > context_budget=64 (budget crossed, session survived: idle, work file verified); compaction ran live: queue item 1 completed, memory event 2 has non-empty summary_text + display_modes=compressed (summarizer model deepseek-v4-flash via https://api.deepseek.com/v1; embeddings via the local stand-in); session still idle"}
+s9: shared server restored on the original provider (pid 2738621)
+--- s10_mcp_tool_call
+{"scenario":"s10_mcp_tool_call","status":"fail","detail":"MCP result/idle not observed: token=SCN-S10-MCP-ECHO status=idle matching_results=0 sid=2ea7d518-daa5-46ed-a2d5-68de806e210d; last_tool_error=get_session_status: tool \"get_session_status\" is not registered or enabled; no audit_logs.error_message"}
+--- s13_concurrent_sessions (not selected)
+--- s15_task_completion (not selected)
+=== summary ===
+s9_compaction=PASS
+s10_mcp_tool_call=FAIL
+scenarios run: 2
+failures: 1

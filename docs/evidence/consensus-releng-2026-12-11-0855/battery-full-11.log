@@ -1,0 +1,44 @@
+PROVIDER-HEALTH: OK status=200 body="{\"id\":\"1328d5d3-74ee-4e5a-98b5-dee82d8df52c\",\"object\":\"chat.completion\",\"created\":1796979538,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"The\"},\"logprobs\":null,\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":36,\"completion_tokens\":1,\"total_tokens\":37,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":1},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":36},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}" base_url=https://api.deepseek.com/v1 model=deepseek-v4-flash
+server up on :18460 (pid 2597517)
+--- s1_write_file
+{"scenario":"s1","status":"pass","detail":"wrote /mnt/ssd/tmp/consensus-scn.JJlmok/tmp/consensus-workspaces/f41c6505-1c68-48b9-ae6e-3995c8d6c574/scn1.txt"}
+--- s2_read_file
+{"scenario":"s2","status":"pass","detail":"read+edit+glob tool_results: read=1 edit_calls=1 edit_content=1 glob=1"}
+--- s3_bash
+{"scenario":"s3","status":"pass","detail":"bash executed"}
+--- s4_conversation_loop
+{"scenario":"s4","status":"pass","detail":"two turns, two files"}
+--- s5_containment
+{"scenario":"s5","status":"pass","detail":"no escape file outside the session workspace"}
+--- s6_approve_resume
+{"scenario":"s6_approve_resume","status":"pass","detail":"approved -> completed write request and successful result -> idle; wrote /mnt/ssd/tmp/consensus-scn.JJlmok/tmp/consensus-workspaces/480614b6-2f83-4715-a3d3-0b6e7ae2d329/scn6.txt"}
+--- s8_restart_durability
+s8_restart_durability: server (pid 2597517) killed mid-session: status=tool_exec request=11/pending
+s8_restart_durability: server restarted on :18460 (pid 2630014) against the same DB
+s8_restart_durability: claim-reaper reclaims in restarted log: 0 (0 = the killed request was still pending, so the restarted executor claimed it directly)
+{"scenario":"s8_restart_durability","status":"pass","detail":"killed at status=tool_exec request=11/pending; restarted same DB; session idle; request completed; /mnt/ssd/tmp/consensus-scn.JJlmok/tmp/consensus-workspaces/4e4be321-6991-4d67-a266-e820196fe5d3/s8.txt verified"}
+--- s9_compaction
+s9: embeddings stub up on :41489 (chat proxied live to https://api.deepseek.com/v1)
+s9: server rebooted behind the stub; compression worker enabled
+{"scenario":"s9_compaction","status":"fail","detail":"session idle but the budget-leg work file is missing or wrong: /mnt/ssd/tmp/consensus-scn.JJlmok/tmp/consensus-workspaces/c08b1314-7634-473c-b97d-61bad84df568/s9.txt, sid=c08b1314-7634-473c-b97d-61bad84df568"}
+s9: shared server restored on the original provider (pid 2641469)
+--- s10_mcp_tool_call
+{"scenario":"s10_mcp_tool_call","status":"fail","detail":"MCP result/idle not observed: token=SCN-S10-MCP-ECHO status=idle matching_results=0 sid=124e49c5-db7c-42cd-8495-a4fbe749de59; last_tool_error=bash: go_native \"bash\": shell: exit code 7: curl: (7) Failed to connect to 127.0.0.1 port 18460 after 0 ms: Could not connect to server; no audit_logs.error_message"}
+--- s13_concurrent_sessions
+{"scenario":"s13_concurrent_sessions","status":"pass","detail":"4 sessions concurrent: ids distinct in DB, 4 distinct files, 4 distinct contents, no foreign marker in any workspace, all 4 idle"}
+--- s15_task_completion
+{"scenario":"s15_task_completion","status":"pass","detail":"both instructed edits present; git diff non-empty (cmd/consensus/main.go, version.go); scratch repo go build ./... passed"}
+=== summary ===
+s1_write_file=PASS
+s2_read_file=PASS
+s3_bash=PASS
+s4_conversation_loop=PASS
+s5_containment=PASS
+s6_approve_resume=PASS
+s8_restart_durability=PASS
+s9_compaction=FAIL
+s10_mcp_tool_call=FAIL
+s13_concurrent_sessions=PASS
+s15_task_completion=PASS
+scenarios run: 11
+failures: 2
